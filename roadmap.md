@@ -82,3 +82,9 @@ Themes beyond light and dark in the brand palette. Ads. Tracking.
 
 ## Inbox
 New Apple Notes land here; sort them into a release.
+
+## Ingested 2026-11-23
+
+- [ ] **Keyrate**: Simplify readme + Claude markdowns.
+  - Refresh and update roadmap. Give it a md folder.
+  - Fix and resolve all GitHub issues.
