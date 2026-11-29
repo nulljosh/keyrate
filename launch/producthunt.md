@@ -28,3 +28,5 @@ Links:
 Web: https://keyrate.jaybulb.com
 App Store: https://apps.apple.com/app/id6830043245
 GitHub: https://github.com/nulljosh/keyrate
+
+Post: https://www.producthunt.com/posts/new/NZHX5L6WXDOBTEIN7O3RHZNNOVJNISTBK2 (scheduled Dec 1 2026, 12:01 a.m. PT)
