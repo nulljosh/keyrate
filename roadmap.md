@@ -27,7 +27,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 
 ## 2.8.0: Fast and solid
 - [ ] Landing and test at Lighthouse 100 across the board, no layout shift
-- [ ] Shared jaybulb.com CSS and JS vendored, so the site needs one origin
+- [x] Shared jaybulb.com CSS and JS vendored, so the site needs one origin (web/vendor, CSP no longer allows jaybulb.com, 2026-11-29)
 - [x] CSP and security headers in web/_headers (live, checked 2026-11-29)
 - [x] Works offline as an installable web app (manifest + network-first service worker, 2026-11-29)
 - [ ] CLOUDFLARE_API_TOKEN secret, then deploy on push
