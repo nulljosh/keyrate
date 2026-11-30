@@ -47,6 +47,22 @@ export function missedLine(top) {
 // The keyboard the result draws, a space bar under three letter rows.
 export const KEY_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', ' ']
 
+// Which finger plays each key from the home position, for the lesson guide.
+export const FINGER = Object.fromEntries(Object.entries({ 'left pinky': 'qaz', 'left ring': 'wsx', 'left middle': 'edc', 'left index': 'rfvtgb', 'right index': 'yhnujm', 'right middle': 'ik', 'right ring': 'ol', 'right pinky': 'p', thumb: ' ' }).flatMap(([f, ks]) => [...ks].map(k => [k, f])))
+
+// Lessons: the home row, then the top row, then the bottom row. Each stage drills the newest row's letters.
+export const LESSON_NAMES = ['home row', 'top row', 'bottom row']
+export const LESSON_SETS = ['asdfghjkl', 'asdfghjklqwertyuiop', 'asdfghjklqwertyuiopzxcvbnm']
+// Real words made only of the letters learned so far and holding one from the newest row. The list has too few
+// of those for the home row, so there (or anywhere under 40) it makes up short letter groups instead.
+export function lessonPool(words, stage, random = Math.random) {
+  const all = LESSON_SETS[stage], old = LESSON_SETS[stage - 1] ?? '', fresh = [...all].filter(c => !old.includes(c))
+  const real = words.filter(w => [...w].every(c => all.includes(c)) && [...w].some(c => fresh.includes(c)))
+  if (real.length >= 40) return real
+  const pick = a => a[Math.floor(random() * a.length)]
+  return Array.from({ length: 80 }, () => Array.from({ length: 2 + Math.floor(random() * 4) }, (_, i) => pick(i === 0 || random() < .5 ? fresh : [...all])).join(''))
+}
+
 // Drill: the words that hit your weak keys hardest. Keeps the words holding at least one weak key, most weak letters
 // first, and falls back to the whole list when that leaves fewer than `min` (too few to stay random).
 export function drillPool(words, weak, min = 60) {

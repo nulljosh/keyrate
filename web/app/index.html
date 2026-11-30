@@ -83,12 +83,13 @@
   #result dl { display: flex; gap: 2rem; justify-content: center; margin: 1.5rem 0 0; }
   #result dt { color: var(--dim); font-size: .8rem; } #result dd { margin: 0; font-size: 1.3rem; }
   #best { color: var(--dim); font-size: .9rem; margin-top: 1rem; }
-  #keyboard { margin-top: 1rem; display: grid; gap: 3px; justify-content: center; }
-  #keyboard[hidden] { display: none; }
-  #keyboard div { display: flex; gap: 3px; justify-content: center; }
-  #keyboard span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; font-size: .85rem; background: color-mix(in srgb, var(--text, #111) 8%, transparent); color: var(--dim); }
-  #keyboard .space { width: 160px; }
-  #keyboard .lit { background: var(--bad); color: #fff; font-weight: 600; }
+  :is(#keyboard, #guide) { margin-top: 1rem; display: grid; gap: 3px; justify-content: center; }
+  :is(#keyboard, #guide)[hidden] { display: none; }
+  :is(#keyboard, #guide) div { display: flex; gap: 3px; justify-content: center; }
+  :is(#keyboard, #guide) span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; font-size: .85rem; background: color-mix(in srgb, var(--text, #111) 8%, transparent); color: var(--dim); }
+  :is(#keyboard, #guide) .space { width: 160px; }
+  :is(#keyboard, #guide) .lit { background: var(--bad); color: #fff; font-weight: 600; }
+  #guideText { margin: 0; color: var(--dim); font-size: .9rem; } #guideText[hidden] { display: none; }
   #missed { margin-top: .5rem; color: var(--dim); font-size: .9rem; }
   #curve { margin-top: 1rem; } #curve polyline { fill: none; stroke: var(--accent, #111); stroke-width: 2; }
   #hist { margin-top: .75rem; }
@@ -115,6 +116,7 @@
     <button data-mode="words" data-n="50">50 words</button>
     <button data-mode="quote" data-n="1">quote</button>
     <button data-mode="drill" data-n="25" title="25 words built from the keys you miss most">drill</button>
+    <button data-mode="lesson" data-n="25" title="Learn the keys: home row, then top row, then bottom row, with a finger guide">lesson</button>
     <button data-mode="custom" data-n="1" title="Practise on your own text. It never sets a best">custom</button>
     <span aria-hidden="true">|</span>
     <button id="punct" aria-pressed="false" title="Punctuation and numbers">punct</button>
@@ -129,6 +131,8 @@
   </nav>
   <div id="live" aria-hidden="true">&nbsp;</div>
   <div id="words" aria-hidden="true"><span id="caret"></span></div>
+  <div id="guide" aria-hidden="true" hidden></div>
+  <p id="guideText" aria-hidden="true" hidden></p>
   <p id="hint"></p>
   <div id="result">
     <div class="big"><span id="rWpm"></span><small>wpm</small></div>
@@ -152,13 +156,13 @@
 
 <script type="module">
 import { Session, hasError } from '../session.js'
-import { topMisses, missedLine, KEY_ROWS, drillPool, mergeMisses, weakKeys, seenKeys } from '../score.js'
+import { FINGER, LESSON_NAMES, lessonPool, topMisses, missedLine, KEY_ROWS, drillPool, mergeMisses, weakKeys, seenKeys } from '../score.js'
 import { WORDS, QUOTES } from '../words.js'
 
 const $ = s => document.querySelector(s)
 const wordsEl = $('#words'), caret = $('#caret'), live = $('#live'), sink = $('#sink'), result = $('#result'), hint = $('#hint')
 const HINT = 'Start typing. <kbd>Tab</kbd> restarts, <kbd>Esc</kbd> picks a mode.'
-let kind = 'time', n = 60, punct = false, session, timer = 0, lastQuote = null, shown = 0, drilling = false, doneAt = 0, list = 1000, custom = ''
+let kind = 'time', n = 60, punct = false, session, timer = 0, lastQuote = null, shown = 0, drilling = false, doneAt = 0, list = 1000, custom = '', stage = 0 // stage: the lesson you are on, 0 to 2
 // custom text is whitespace-collapsed; the test needs single spaces between words
 const tidy = t => t.replace(/\s+/g, ' ').trim()
 // a key still in flight when the run ends must not restart it: the result holds for HOLD ms before Enter or Tab count
@@ -170,6 +174,7 @@ let opts = { zen: false, blind: false, stopErr: false, sound: false }
 try { const p = JSON.parse(localStorage.getItem('prefs')); if (p) { ({ kind, n, punct } = p); list = p.list === 200 ? 200 : 1000; custom = typeof p.custom === 'string' ? tidy(p.custom) : ''; Object.assign(opts, p.opts) } } catch {}
 document.querySelectorAll('[data-opt]').forEach(b => b.setAttribute('aria-pressed', !!opts[b.dataset.opt]))
 document.body.classList.toggle('zen', opts.zen)
+try { stage = Math.min(2, Math.max(0, +localStorage.getItem('lesson') || 0)) } catch {}
 const chip = () => [...document.querySelectorAll('#modes button[data-mode]')].find(b => b.dataset.mode === kind && +b.dataset.n === n)
 if (chip()) { document.querySelectorAll('#modes button').forEach(x => x.removeAttribute('aria-pressed')); chip().setAttribute('aria-pressed', 'true') } else { kind = 'time'; n = 60 }
 if (kind === 'custom' && !custom) { kind = 'time'; n = 60; document.querySelectorAll('#modes button').forEach(x => x.removeAttribute('aria-pressed')); chip().setAttribute('aria-pressed', 'true') }
@@ -184,7 +189,9 @@ function reset() {
   let weak = []
   if (kind === 'drill') try { weak = weakKeys(JSON.parse(localStorage.getItem('misses')) || {}, JSON.parse(localStorage.getItem('seen')) || {}) } catch {}
   drilling = kind === 'drill' && weak.length > 0 // no misses saved yet: a plain 25 words, saved as such
-  session = kind === 'custom'
+  session = kind === 'lesson'
+    ? new Session({ kind: 'words', n, words: lessonPool(WORDS, stage), quotes: QUOTES })
+    : kind === 'custom'
     ? new Session({ kind: 'quote', n, words: WORDS, quotes: [custom] })
     : kind === 'drill'
     ? new Session({ kind: 'words', n, punct, words: drillPool(WORDS, weak), quotes: QUOTES })
@@ -192,6 +199,12 @@ function reset() {
   if (kind === 'quote') lastQuote = session.target.join(' ')
   result.classList.remove('show'); wordsEl.classList.remove('blur'); document.body.classList.remove('typing')
   $('#srResult').textContent = ''; hint.innerHTML = HINT
+  const guide = $('#guide'); guide.hidden = $('#guideText').hidden = kind !== 'lesson'
+  if (kind === 'lesson' && !guide.children.length) guide.replaceChildren(...KEY_ROWS.map(row => {
+    const d = document.createElement('div')
+    for (const k of row) { const e = document.createElement('span'); e.dataset.k = k; e.textContent = k === ' ' ? 'space' : k; e.className = k === ' ' ? 'space' : ''; d.append(e) }
+    return d
+  }))
   counter(); sink.value = ''; shown = 0; render(); sink.focus({ preventScroll: true })
 }
 
@@ -222,6 +235,11 @@ function render() {
   const lineH = parseFloat(getComputedStyle(wordsEl).lineHeight)
   const row = Math.round((cur.offsetTop) / lineH)
   wordsEl.scrollTop = Math.max(0, row - 1) * lineH
+  if (kind === 'lesson') { // the guide: the next key lit, and which finger plays it
+    const t = target[i] ?? '', c = typed[i].length < t.length ? t[typed[i].length] : ' '
+    $('#guide').querySelectorAll('span').forEach(e => e.classList.toggle('lit', e.dataset.k === c))
+    $('#guideText').textContent = `${c === ' ' ? 'space' : c}: ${FINGER[c] ?? ''}`
+  }
   caret.style.left = (ci >= chars.length ? r.right : r.left) - box.left + 'px'
   // the caret lives inside the scrolled box, so it scrolls with the words: no scrollTop here (it sat a line high)
   caret.style.top = cur.offsetTop + (lineH - r.height * 1.3) / 2 + 'px'
@@ -258,14 +276,20 @@ function showResult() {
     localStorage.setItem('seen', JSON.stringify(mergeMisses(JSON.parse(localStorage.getItem('seen')), seenKeys(session.target, session.typed.length))))
   } } catch {}
   const k = kind === 'drill' && !drilling ? 'words' : kind
-  const label = (k === 'time' ? n + 's' : k === 'quote' ? 'quote' : k === 'custom' ? 'custom text' : k === 'drill' ? 'drill' : n + ' words' + (kind === 'drill' ? ' · drill starts after your first run' : '')) + (k === 'time' || k === 'words' ? (list === 200 ? ' · top 200' : '') : '')
+  const label = (k === 'lesson' ? `lesson ${stage + 1} of 3, ${LESSON_NAMES[stage]}` : k === 'time' ? n + 's' : k === 'quote' ? 'quote' : k === 'custom' ? 'custom text' : k === 'drill' ? 'drill' : n + ' words' + (kind === 'drill' ? ' · drill starts after your first run' : '')) + (k === 'time' || k === 'words' ? (list === 200 ? ' · top 200' : '') : '')
   const key = `best:${k}:${k === 'quote' ? 1 : n}${(k === 'time' || k === 'words') && list === 200 ? ':200' : ''}` // the easier short list keeps its own best
-  const counts = !session.pasted && !opts.stopErr && kind !== 'custom' // stop on error makes accuracy 100%, so it cannot set a best
+  const counts = !session.pasted && !opts.stopErr && kind !== 'custom' && kind !== 'lesson' // stop on error makes accuracy 100%, so it cannot set a best
   let best = 0; try { best = +localStorage.getItem(key) || 0; if (counts && s.wpm > best) localStorage.setItem(key, best = s.wpm) } catch {}
-  $('#best').textContent = `best ${best} wpm · ${label}${session.pasted ? ' · pasted, not counted' : kind === 'custom' ? ' · custom text, not counted' : opts.stopErr ? ' · stop on error, not counted' : ''}`
+  $('#best').textContent = `best ${best} wpm · ${label}${session.pasted ? ' · pasted, not counted' : kind === 'custom' ? ' · custom text, not counted' : kind === 'lesson' ? ' · lessons do not count' : opts.stopErr ? ' · stop on error, not counted' : ''}`
+  $('#guide').hidden = $('#guideText').hidden = true
+  if (kind === 'lesson') { // 95% accuracy moves you to the next row; a lesson never shows a best
+    const up = s.accuracy >= 95 && stage < 2
+    $('#best').textContent = `${label} · ${s.accuracy >= 95 ? (up ? 'passed, next is the ' + LESSON_NAMES[stage + 1] : 'passed, all three rows done') : 'reach 95% accuracy to move on'}`
+    if (up) { stage++; try { localStorage.setItem('lesson', stage) } catch {} }
+  }
   // ponytail: last 30 runs as a sparkline, localStorage only
   try {
-    const runs = (JSON.parse(localStorage.getItem('runs')) || []).concat(s.wpm).slice(-30)
+    const runs = (JSON.parse(localStorage.getItem('runs')) || []).concat(kind === 'lesson' ? [] : s.wpm).slice(-30)
     localStorage.setItem('runs', JSON.stringify(runs))
     const hist = $('#hist'), max = Math.max(...runs, 1), W = 240, H = 40
     hist.hidden = runs.length < 2

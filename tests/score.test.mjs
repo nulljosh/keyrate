@@ -23,3 +23,14 @@ test('errors lower wpm but not raw', () => {
 test('zero time does not divide by zero', () => {
   assert.doesNotThrow(() => stats([], [], 0))
 })
+
+test('lessonPool: letters stay inside the stage, and the home row makes up groups', async () => {
+  const { lessonPool, LESSON_SETS, FINGER } = await import('../web/score.js')
+  const { WORDS } = await import('../web/words.js')
+  for (const stage of [0, 1, 2]) {
+    const pool = lessonPool(WORDS, stage)
+    assert.ok(pool.length >= 40)
+    assert.ok(pool.every(w => [...w].every(c => LESSON_SETS[stage].includes(c))), `stage ${stage}`)
+  }
+  assert.equal(FINGER.f, 'left index'); assert.equal(FINGER[' '], 'thumb')
+})
