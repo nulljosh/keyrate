@@ -42,7 +42,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] Spanish, French, German and Portuguese word lists from public domain novels, a language picker, translated UI, right-to-left check
 
 ## 3.2.0: Practice
-- [ ] Lessons: home row first, a finger guide on the keyboard
+- [x] Lessons: home row first, a finger guide on the keyboard. Web done 2026-11-29 (home, top, bottom row; 95% accuracy moves on). Native ports open.
 - [x] Test options: stop on error, blind, zen, key sounds (off by default). Web done 2026-11-29; stop on error never sets a best. Native ports still open.
 - [x] Custom text (never sets a best), word list sizes 200 and 1k. Web done 2026-11-29. The 5k list still needs a bigger novel count, and the native ports are open.
 
