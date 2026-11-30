@@ -44,7 +44,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 ## 3.2.0: Practice
 - [ ] Lessons: home row first, a finger guide on the keyboard
 - [x] Test options: stop on error, blind, zen, key sounds (off by default). Web done 2026-11-29; stop on error never sets a best. Native ports still open.
-- [ ] Custom text (never sets a best), word list sizes 200, 1k and 5k
+- [x] Custom text (never sets a best), word list sizes 200 and 1k. Web done 2026-11-29. The 5k list still needs a bigger novel count, and the native ports are open.
 
 ## 4.0.0: Races
 - [ ] Live races and matchmaking on Durable Objects
