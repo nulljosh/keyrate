@@ -33,6 +33,7 @@
   .corner img { border-radius: 7px; display: block; }
   .home { left: clamp(8px, 2vw, 24px); color: var(--text, #111); } .acct { right: clamp(8px, 2vw, 24px); }
   body.typing .corner { opacity: 0; pointer-events: none; }
+  body.zen.typing #live { visibility: hidden; }
   @media (max-width: 600px) { .home span { display: none; } .corner { top: 8px; } }
   #stage { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; max-width: 100%; }
   h1 { font-size: 1rem; font-weight: 600; letter-spacing: .02em; margin: 0; color: var(--dim); }
@@ -112,6 +113,11 @@
     <button data-mode="drill" data-n="25" title="25 words built from the keys you miss most">drill</button>
     <span aria-hidden="true">|</span>
     <button id="punct" aria-pressed="false" title="Punctuation and numbers">punct</button>
+    <span aria-hidden="true">|</span>
+    <button id="zen" data-opt="zen" aria-pressed="false" title="Hide the timer and counter while you type">zen</button>
+    <button id="blind" data-opt="blind" aria-pressed="false" title="Hide which letters are wrong until the run ends">blind</button>
+    <button id="stopErr" data-opt="stopErr" aria-pressed="false" title="A wrong key does not move on. The run does not count toward your best">stop on error</button>
+    <button id="sound" data-opt="sound" aria-pressed="false" title="A soft click on every key">sound</button>
     <button id="restart">restart</button>
     <button id="theme" title="Appearance: auto, light or dark" aria-label="Appearance">auto</button>
   </nav>
@@ -134,7 +140,7 @@
 </main>
 
 <script type="module">
-import { Session } from '../session.js'
+import { Session, hasError } from '../session.js'
 import { topMisses, missedLine, KEY_ROWS, drillPool, mergeMisses, weakKeys, seenKeys } from '../score.js'
 import { WORDS, QUOTES } from '../words.js'
 
@@ -146,11 +152,15 @@ let kind = 'time', n = 60, punct = false, session, timer = 0, lastQuote = null, 
 const HOLD = 800
 
 // the last mode and punct setting survive a reload
-try { const p = JSON.parse(localStorage.getItem('prefs')); if (p) ({ kind, n, punct } = p) } catch {}
+// practice options, all off by default: zen and blind hide things, sound clicks, stopErr refuses wrong keys (and never sets a best)
+let opts = { zen: false, blind: false, stopErr: false, sound: false }
+try { const p = JSON.parse(localStorage.getItem('prefs')); if (p) { ({ kind, n, punct } = p); Object.assign(opts, p.opts) } } catch {}
+document.querySelectorAll('[data-opt]').forEach(b => b.setAttribute('aria-pressed', !!opts[b.dataset.opt]))
+document.body.classList.toggle('zen', opts.zen)
 const chip = () => [...document.querySelectorAll('#modes button[data-mode]')].find(b => b.dataset.mode === kind && +b.dataset.n === n)
 if (chip()) { document.querySelectorAll('#modes button').forEach(x => x.removeAttribute('aria-pressed')); chip().setAttribute('aria-pressed', 'true') } else { kind = 'time'; n = 60 }
 $('#punct').setAttribute('aria-pressed', punct)
-const savePrefs = () => { try { localStorage.setItem('prefs', JSON.stringify({ kind, n, punct })) } catch {} }
+const savePrefs = () => { try { localStorage.setItem('prefs', JSON.stringify({ kind, n, punct, opts })) } catch {} }
 
 function reset() {
   clearInterval(timer); timer = 0
@@ -177,11 +187,12 @@ function render() {
   target.forEach((t, k) => {
     const w = document.createElement('span'); w.className = 'w'
     const ty = typed[k] ?? ''
-    if (k < i && ty !== t) w.classList.add('err')
+    const blind = opts.blind && !session.done // blind: everything typed looks right until the run ends
+    if (k < i && ty !== t && !blind) w.classList.add('err')
     for (let c = 0; c < Math.max(t.length, ty.length); c++) {
       const s = document.createElement('span')
-      if (c >= t.length) { s.className = 'extra'; s.textContent = ty[c] }
-      else { s.textContent = t[c]; if (c < ty.length) s.className = ty[c] === t[c] ? 'ok' : 'bad' }
+      if (c >= t.length) { s.className = blind ? 'ok' : 'extra'; s.textContent = ty[c] }
+      else { s.textContent = t[c]; if (c < ty.length) s.className = blind || ty[c] === t[c] ? 'ok' : 'bad' }
       w.appendChild(s)
     }
     wordsEl.appendChild(w)
@@ -231,8 +242,9 @@ function showResult() {
   const k = kind === 'drill' && !drilling ? 'words' : kind
   const label = k === 'time' ? n + 's' : k === 'quote' ? 'quote' : k === 'drill' ? 'drill' : n + ' words' + (kind === 'drill' ? ' · drill starts after your first run' : '')
   const key = `best:${k}:${k === 'quote' ? 1 : n}`
-  let best = 0; try { best = +localStorage.getItem(key) || 0; if (!session.pasted && s.wpm > best) localStorage.setItem(key, best = s.wpm) } catch {}
-  $('#best').textContent = `best ${best} wpm · ${label}${session.pasted ? ' · pasted, not counted' : ''}`
+  const counts = !session.pasted && !opts.stopErr // stop on error makes accuracy 100%, so it cannot set a best
+  let best = 0; try { best = +localStorage.getItem(key) || 0; if (counts && s.wpm > best) localStorage.setItem(key, best = s.wpm) } catch {}
+  $('#best').textContent = `best ${best} wpm · ${label}${session.pasted ? ' · pasted, not counted' : opts.stopErr ? ' · stop on error, not counted' : ''}`
   // ponytail: last 30 runs as a sparkline, localStorage only
   try {
     const runs = (JSON.parse(localStorage.getItem('runs')) || []).concat(s.wpm).slice(-30)
@@ -247,8 +259,19 @@ function showResult() {
 }
 
 // The input holds every word typed so far; a refused edit (a finished word changed) is put back.
+let audio
+function click() {
+  audio ??= new AudioContext()
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime
+  o.frequency.value = 1100 + Math.random() * 200
+  g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .04)
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .04)
+}
 sink.addEventListener('input', () => {
   if (session.done) return
+  const grew = sink.value.length > session.text.length
+  if (opts.stopErr && grew && hasError(sink.value, session.target)) { sink.value = session.text; return }
+  if (opts.sound && grew) click()
   session.setText(sink.value, Date.now())
   sink.value = session.text
   if (session.startMs && !timer) timer = setInterval(tick, 100)
@@ -274,6 +297,10 @@ sink.addEventListener('focus', () => { if (!session.done) wordsEl.classList.remo
 $('#punct').addEventListener('click', e => {
   punct = !punct; e.currentTarget.setAttribute('aria-pressed', punct); savePrefs(); reset()
 })
+document.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => {
+  const o = b.dataset.opt
+  opts[o] = !opts[o]; b.setAttribute('aria-pressed', opts[o]); document.body.classList.toggle('zen', opts.zen); savePrefs(); reset()
+}))
 $('#restart').addEventListener('click', reset)
 // Appearance: auto follows the system; light and dark stick, for this page and the landing
 {

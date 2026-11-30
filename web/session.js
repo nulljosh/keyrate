@@ -4,6 +4,9 @@ import { stats, consistency, missedKey } from './score.js'
 // autocorrect or a phone keyboard's suggestion stays well under it.
 export const PASTE_MAX = 20
 
+// Stop on error (a web-only practice option): true when `text` holds a wrong character, so the page can refuse it.
+export const hasError = (text, target) => text.split(' ').some((w, i, p) => i < p.length - 1 ? w !== target[i] : !(target[i] ?? '').startsWith(w))
+
 // One test, same rules as kmp/Session.kt and apple/Session.swift. The page feeds it text and clock readings,
 // so it needs no timers or DOM of its own. kind is 'time' (n seconds), 'words' (n words) or 'quote'.
 export class Session {

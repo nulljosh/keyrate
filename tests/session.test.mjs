@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { Session, PASTE_MAX } from '../web/session.js'
+import { Session, PASTE_MAX, hasError } from '../web/session.js'
 import { stats } from '../web/score.js'
 import { WORDS, QUOTES } from '../web/words.js'
 
@@ -143,4 +143,15 @@ test('the curve takes one reading per whole second, and stops at the end of a ti
   assert.deepEqual(s.curve, [stats(s.typed, s.target, 1).wpm, stats(s.typed, s.target, 2).wpm])
   s.tick(9000)
   assert.equal(s.done, true); assert.equal(s.curve.length, 3)
+})
+
+test('hasError: stop on error refuses a wrong key, a short word and a stray space', () => {
+  const t = ['the', 'cat']
+  assert.equal(hasError('t', t), false)
+  assert.equal(hasError('the', t), false)
+  assert.equal(hasError('the c', t), false)
+  assert.equal(hasError('thx', t), true)
+  assert.equal(hasError('th ', t), true)
+  assert.equal(hasError('the dog', t), true)
+  assert.equal(hasError('the cat ', t), false)
 })
