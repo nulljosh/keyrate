@@ -27,24 +27,17 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 
 ## 2.8.0: Fast and solid
 - [ ] Landing and test at Lighthouse 100 across the board, no layout shift
-- [x] Shared jaybulb.com CSS and JS vendored, so the site needs one origin (web/vendor, CSP no longer allows jaybulb.com, 2026-11-29)
-- [x] CSP and security headers in web/_headers (live, checked 2026-11-29)
-- [x] Works offline as an installable web app (manifest + network-first service worker, 2026-11-29)
 - [ ] CLOUDFLARE_API_TOKEN secret, then deploy on push
 
 ## 3.0.0: Online
 - [ ] Bests synced to your account (opt-in; storage format v2, hence the major)
 - [ ] Leaderboards, daily and weekly per mode
 - [ ] Profile and avatar (upload or a generated keycap)
-- [x] Shareable result card. Web done 2026-11-29 (a 1200x630 PNG, shared or saved). Native ports open.
 
 ## 3.1.0: Languages
 - [ ] Spanish, French, German and Portuguese word lists from public domain novels, a language picker, translated UI, right-to-left check
 
 ## 3.2.0: Practice
-- [x] Lessons: home row first, a finger guide on the keyboard. Web done 2026-11-29 (home, top, bottom row; 95% accuracy moves on). Native ports open.
-- [x] Test options: stop on error, blind, zen, key sounds (off by default). Web done 2026-11-29; stop on error never sets a best. Native ports still open.
-- [x] Custom text (never sets a best), word list sizes 200 and 1k. Web done 2026-11-29. The 5k list still needs a bigger novel count, and the native ports are open.
 
 ## 4.0.0: Races
 - [ ] Live races and matchmaking on Durable Objects
