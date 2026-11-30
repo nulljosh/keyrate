@@ -90,6 +90,7 @@
   :is(#keyboard, #guide) .space { width: 160px; }
   :is(#keyboard, #guide) .lit { background: var(--bad); color: #fff; font-weight: 600; }
   #guideText { margin: 0; color: var(--dim); font-size: .9rem; } #guideText[hidden] { display: none; }
+  #share { margin-top: 1rem; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--border, #ddd); background: transparent; color: var(--dim); font: inherit; font-size: .9rem; cursor: pointer; }
   #missed { margin-top: .5rem; color: var(--dim); font-size: .9rem; }
   #curve { margin-top: 1rem; } #curve polyline { fill: none; stroke: var(--accent, #111); stroke-width: 2; }
   #hist { margin-top: .75rem; }
@@ -142,6 +143,7 @@
     <div id="missed"></div>
     <div id="best"></div>
     <svg id="hist" width="240" height="40" role="img" aria-label="Recent runs" hidden></svg>
+    <button id="share" title="Save or share a picture of this result">share result</button>
   </div>
 <!-- inside main so every part of the page sits in a landmark; both are absolutely placed, so the layout is unchanged -->
 <input id="sink" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the words shown" aria-describedby="srWords hint">
@@ -282,6 +284,7 @@ function showResult() {
   let best = 0; try { best = +localStorage.getItem(key) || 0; if (counts && s.wpm > best) localStorage.setItem(key, best = s.wpm) } catch {}
   $('#best').textContent = `best ${best} wpm · ${label}${session.pasted ? ' · pasted, not counted' : kind === 'custom' ? ' · custom text, not counted' : kind === 'lesson' ? ' · lessons do not count' : opts.stopErr ? ' · stop on error, not counted' : ''}`
   $('#guide').hidden = $('#guideText').hidden = true
+  lastRun = { wpm: s.wpm, acc: s.accuracy, cons: session.consistency, label, time: session.elapsed }
   if (kind === 'lesson') { // 95% accuracy moves you to the next row; a lesson never shows a best
     const up = s.accuracy >= 95 && stage < 2
     $('#best').textContent = `${label} · ${s.accuracy >= 95 ? (up ? 'passed, next is the ' + LESSON_NAMES[stage + 1] : 'passed, all three rows done') : 'reach 95% accuracy to move on'}`
@@ -301,6 +304,26 @@ function showResult() {
 }
 
 // The input holds every word typed so far; a refused edit (a finished word changed) is put back.
+let lastRun
+// A 1200x630 picture of the result, drawn in the page's own colours: shared where the browser can, else saved.
+$('#share').addEventListener('click', async () => {
+  if (!lastRun) return
+  const cv = Object.assign(document.createElement('canvas'), { width: 1200, height: 630 }), g = cv.getContext('2d')
+  const body = getComputedStyle(document.body), fg = body.color, font = body.fontFamily, accent = getComputedStyle(caret).backgroundColor
+  g.fillStyle = body.backgroundColor; g.fillRect(0, 0, 1200, 630)
+  g.fillStyle = fg; g.textBaseline = 'alphabetic'
+  g.font = `600 40px ${font}`; g.fillText('Keyrate', 80, 110)
+  g.font = `700 260px ${font}`; g.fillText(String(lastRun.wpm), 80, 380)
+  const w = g.measureText(String(lastRun.wpm)).width
+  g.globalAlpha = .6; g.font = `400 52px ${font}`; g.fillText('wpm', 80 + w + 24, 380)
+  g.font = `400 40px ${font}`; g.fillText(`${lastRun.acc}% accuracy   ${lastRun.cons}% consistency`, 80, 470)
+  g.fillText(lastRun.label + (lastRun.time ? ' · ' + lastRun.time : ''), 80, 530); g.globalAlpha = 1
+  g.fillStyle = accent; g.fillRect(80, 570, 120, 6)
+  g.fillStyle = fg; g.globalAlpha = .6; g.font = `400 32px ${font}`; g.textAlign = 'right'; g.fillText('keyrate.jaybulb.com', 1120, 590)
+  const blob = await new Promise(ok => cv.toBlob(ok, 'image/png')), file = new File([blob], `keyrate-${lastRun.wpm}wpm.png`, { type: 'image/png' })
+  if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: `${lastRun.wpm} wpm on Keyrate` }); return } catch (e) { if (e.name === 'AbortError') return } }
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file.name }); a.click(); URL.revokeObjectURL(a.href)
+})
 let audio
 function click() {
   audio ??= new AudioContext()
