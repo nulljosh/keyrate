@@ -34,6 +34,10 @@
   .home { left: clamp(8px, 2vw, 24px); color: var(--text, #111); } .acct { right: clamp(8px, 2vw, 24px); }
   body.typing .corner { opacity: 0; pointer-events: none; }
   body.zen.typing #live { visibility: hidden; }
+  #customBox { border: 1px solid var(--border, #ddd); border-radius: 16px; background: var(--bg, #fafafa); color: var(--text, #111); padding: 1.25rem; width: min(32rem, 90vw); }
+  #customBox::backdrop { background: rgba(0,0,0,.35); }
+  #customBox form { display: grid; gap: .75rem; } #customBox textarea { font: inherit; width: 100%; box-sizing: border-box; padding: .6rem; border-radius: 10px; border: 1px solid var(--border, #ddd); background: transparent; color: inherit; resize: vertical; }
+  #customBox div { display: flex; gap: .5rem; justify-content: flex-end; } #customBox button { padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--border, #ddd); background: transparent; color: inherit; font: inherit; cursor: pointer; }
   @media (max-width: 600px) { .home span { display: none; } .corner { top: 8px; } }
   #stage { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; max-width: 100%; }
   h1 { font-size: 1rem; font-weight: 600; letter-spacing: .02em; margin: 0; color: var(--dim); }
@@ -111,8 +115,10 @@
     <button data-mode="words" data-n="50">50 words</button>
     <button data-mode="quote" data-n="1">quote</button>
     <button data-mode="drill" data-n="25" title="25 words built from the keys you miss most">drill</button>
+    <button data-mode="custom" data-n="1" title="Practise on your own text. It never sets a best">custom</button>
     <span aria-hidden="true">|</span>
     <button id="punct" aria-pressed="false" title="Punctuation and numbers">punct</button>
+    <button id="list" title="Word list: the 200 or 1,000 most common words">1k list</button>
     <span aria-hidden="true">|</span>
     <button id="zen" data-opt="zen" aria-pressed="false" title="Hide the timer and counter while you type">zen</button>
     <button id="blind" data-opt="blind" aria-pressed="false" title="Hide which letters are wrong until the run ends">blind</button>
@@ -135,6 +141,11 @@
   </div>
 <!-- inside main so every part of the page sits in a landmark; both are absolutely placed, so the layout is unchanged -->
 <input id="sink" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the words shown" aria-describedby="srWords hint">
+<dialog id="customBox"><form method="dialog">
+  <label for="customText">Text to practise. It never sets a best.</label>
+  <textarea id="customText" rows="6" maxlength="2000"></textarea>
+  <div><button value="cancel">Cancel</button><button value="ok">Start</button></div>
+</form></dialog>
 <p id="srWords" class="sr"></p>
 <p id="srResult" class="sr" role="status"></p>
 </main>
@@ -147,20 +158,25 @@ import { WORDS, QUOTES } from '../words.js'
 const $ = s => document.querySelector(s)
 const wordsEl = $('#words'), caret = $('#caret'), live = $('#live'), sink = $('#sink'), result = $('#result'), hint = $('#hint')
 const HINT = 'Start typing. <kbd>Tab</kbd> restarts, <kbd>Esc</kbd> picks a mode.'
-let kind = 'time', n = 60, punct = false, session, timer = 0, lastQuote = null, shown = 0, drilling = false, doneAt = 0
+let kind = 'time', n = 60, punct = false, session, timer = 0, lastQuote = null, shown = 0, drilling = false, doneAt = 0, list = 1000, custom = ''
+// custom text is whitespace-collapsed; the test needs single spaces between words
+const tidy = t => t.replace(/\s+/g, ' ').trim()
 // a key still in flight when the run ends must not restart it: the result holds for HOLD ms before Enter or Tab count
 const HOLD = 800
 
 // the last mode and punct setting survive a reload
 // practice options, all off by default: zen and blind hide things, sound clicks, stopErr refuses wrong keys (and never sets a best)
 let opts = { zen: false, blind: false, stopErr: false, sound: false }
-try { const p = JSON.parse(localStorage.getItem('prefs')); if (p) { ({ kind, n, punct } = p); Object.assign(opts, p.opts) } } catch {}
+try { const p = JSON.parse(localStorage.getItem('prefs')); if (p) { ({ kind, n, punct } = p); list = p.list === 200 ? 200 : 1000; custom = typeof p.custom === 'string' ? tidy(p.custom) : ''; Object.assign(opts, p.opts) } } catch {}
 document.querySelectorAll('[data-opt]').forEach(b => b.setAttribute('aria-pressed', !!opts[b.dataset.opt]))
 document.body.classList.toggle('zen', opts.zen)
 const chip = () => [...document.querySelectorAll('#modes button[data-mode]')].find(b => b.dataset.mode === kind && +b.dataset.n === n)
 if (chip()) { document.querySelectorAll('#modes button').forEach(x => x.removeAttribute('aria-pressed')); chip().setAttribute('aria-pressed', 'true') } else { kind = 'time'; n = 60 }
+if (kind === 'custom' && !custom) { kind = 'time'; n = 60; document.querySelectorAll('#modes button').forEach(x => x.removeAttribute('aria-pressed')); chip().setAttribute('aria-pressed', 'true') }
+$('#list').textContent = list === 200 ? '200 list' : '1k list'
+const words = () => WORDS.slice(0, list)
 $('#punct').setAttribute('aria-pressed', punct)
-const savePrefs = () => { try { localStorage.setItem('prefs', JSON.stringify({ kind, n, punct, opts })) } catch {} }
+const savePrefs = () => { try { localStorage.setItem('prefs', JSON.stringify({ kind, n, punct, opts, list, custom })) } catch {} }
 
 function reset() {
   clearInterval(timer); timer = 0
@@ -168,9 +184,11 @@ function reset() {
   let weak = []
   if (kind === 'drill') try { weak = weakKeys(JSON.parse(localStorage.getItem('misses')) || {}, JSON.parse(localStorage.getItem('seen')) || {}) } catch {}
   drilling = kind === 'drill' && weak.length > 0 // no misses saved yet: a plain 25 words, saved as such
-  session = kind === 'drill'
+  session = kind === 'custom'
+    ? new Session({ kind: 'quote', n, words: WORDS, quotes: [custom] })
+    : kind === 'drill'
     ? new Session({ kind: 'words', n, punct, words: drillPool(WORDS, weak), quotes: QUOTES })
-    : new Session({ kind, n, punct, words: WORDS, quotes: QUOTES, avoid: lastQuote })
+    : new Session({ kind, n, punct, words: words(), quotes: QUOTES, avoid: lastQuote })
   if (kind === 'quote') lastQuote = session.target.join(' ')
   result.classList.remove('show'); wordsEl.classList.remove('blur'); document.body.classList.remove('typing')
   $('#srResult').textContent = ''; hint.innerHTML = HINT
@@ -240,11 +258,11 @@ function showResult() {
     localStorage.setItem('seen', JSON.stringify(mergeMisses(JSON.parse(localStorage.getItem('seen')), seenKeys(session.target, session.typed.length))))
   } } catch {}
   const k = kind === 'drill' && !drilling ? 'words' : kind
-  const label = k === 'time' ? n + 's' : k === 'quote' ? 'quote' : k === 'drill' ? 'drill' : n + ' words' + (kind === 'drill' ? ' · drill starts after your first run' : '')
-  const key = `best:${k}:${k === 'quote' ? 1 : n}`
-  const counts = !session.pasted && !opts.stopErr // stop on error makes accuracy 100%, so it cannot set a best
+  const label = (k === 'time' ? n + 's' : k === 'quote' ? 'quote' : k === 'custom' ? 'custom text' : k === 'drill' ? 'drill' : n + ' words' + (kind === 'drill' ? ' · drill starts after your first run' : '')) + (k === 'time' || k === 'words' ? (list === 200 ? ' · top 200' : '') : '')
+  const key = `best:${k}:${k === 'quote' ? 1 : n}${(k === 'time' || k === 'words') && list === 200 ? ':200' : ''}` // the easier short list keeps its own best
+  const counts = !session.pasted && !opts.stopErr && kind !== 'custom' // stop on error makes accuracy 100%, so it cannot set a best
   let best = 0; try { best = +localStorage.getItem(key) || 0; if (counts && s.wpm > best) localStorage.setItem(key, best = s.wpm) } catch {}
-  $('#best').textContent = `best ${best} wpm · ${label}${session.pasted ? ' · pasted, not counted' : opts.stopErr ? ' · stop on error, not counted' : ''}`
+  $('#best').textContent = `best ${best} wpm · ${label}${session.pasted ? ' · pasted, not counted' : kind === 'custom' ? ' · custom text, not counted' : opts.stopErr ? ' · stop on error, not counted' : ''}`
   // ponytail: last 30 runs as a sparkline, localStorage only
   try {
     const runs = (JSON.parse(localStorage.getItem('runs')) || []).concat(s.wpm).slice(-30)
@@ -318,8 +336,25 @@ $('#restart').addEventListener('click', reset)
 }
 $('#modes').addEventListener('click', e => {
   const b = e.target.closest('button[data-mode]'); if (!b) return
+  if (b.dataset.mode === 'custom') return askCustom(b)
   document.querySelectorAll('#modes button').forEach(x => x.removeAttribute('aria-pressed'))
   b.setAttribute('aria-pressed', 'true'); kind = b.dataset.mode; n = +b.dataset.n; savePrefs(); reset()
+})
+// custom text: a dialog takes the text, then it runs like a quote that never sets a best
+function askCustom(b) {
+  const box = $('#customBox'), ta = $('#customText'); ta.value = custom
+  box.addEventListener('close', () => {
+    const t = tidy(ta.value)
+    if (box.returnValue === 'ok' && t) {
+      custom = t; kind = 'custom'; n = 1
+      document.querySelectorAll('#modes button').forEach(x => x.removeAttribute('aria-pressed')); b.setAttribute('aria-pressed', 'true')
+      savePrefs(); reset()
+    } else sink.focus({ preventScroll: true })
+  }, { once: true })
+  box.showModal(); ta.focus()
+}
+$('#list').addEventListener('click', e => {
+  list = list === 1000 ? 200 : 1000; e.currentTarget.textContent = list === 200 ? '200 list' : '1k list'; savePrefs(); reset()
 })
 // arrow keys walk the mode buttons; Enter or Space picks
 $('#modes').addEventListener('keydown', e => {
