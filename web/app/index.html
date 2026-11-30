@@ -8,6 +8,7 @@
 <title>Keyrate</title>
 <meta name="description" content="A typing test. Type the words, see your speed.">
 <link rel="icon" href="../icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="canonical" href="https://keyrate.jaybulb.com/app">
 <link rel="stylesheet" href="https://jaybulb.com/tokens.css">
 <link rel="stylesheet" href="/palette.css?v=6">
@@ -414,6 +415,7 @@ addEventListener('resize', () => session && !session.done && render())
 // embedded on the landing: tell the page how tall the test is so the frame fits it
 if (parent !== window) new ResizeObserver(() => parent.postMessage({ keyrate: 'height', h: Math.ceil($('#stage').getBoundingClientRect().height) + 64 }, location.origin)).observe($('#stage'))
 reset()
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('/sw.js').catch(() => {}) // offline, see sw.js
 </script>
 </body>
 </html>
