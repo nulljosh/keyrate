@@ -43,7 +43,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 
 ## 3.2.0: Practice
 - [ ] Lessons: home row first, a finger guide on the keyboard
-- [ ] Test options: stop on error, blind, zen, key sounds (off by default)
+- [x] Test options: stop on error, blind, zen, key sounds (off by default). Web done 2026-11-29; stop on error never sets a best. Native ports still open.
 - [ ] Custom text (never sets a best), word list sizes 200, 1k and 5k
 
 ## 4.0.0: Races
