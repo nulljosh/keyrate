@@ -5,24 +5,12 @@ Semver. Each minor ships on the web first, then Apple, Kotlin and the terminal. 
 Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and Linux). Grade 2026-11-19: C+ overall. Web B+, landing B, Mac B, iOS C+, Android D, desktop D, joshuatree/Pi D, docs C.
 
 ## 2.4.0: Landing and web accounts (shipped 2026-11-19)
-- [x] Top bar: logo left, Log in and Sign up right (Account when signed in)
-- [x] /account: email sign up, log in, forgot and reset password, sign out, delete account (jaybulb-api)
-- [x] Hero demo cycles 50, 90, 120 and 200 wpm; the typed line shows under the buttons and the result card shows each run
-- [x] Brand kit: Mark on white and Mark on charcoal render (mark.svg had no #m), cool greys
-- [x] SEO: canonical, Open Graph image, Twitter card, JSON-LD, robots.txt, sitemap.xml
-- [x] Privacy: info@jaybulb.com, accounts section
-- [x] Cool grey palette (web/palette.css) on every page, 8 px rhythm, AA contrast, 40 px tap targets
-- [x] Test: a key in flight when the run ends no longer restarts it (the result holds 800 ms)
 - [ ] Docs: architecture.svg redraw, ARCHITECTURE.md and LOOP-HANDOFF.md refresh, a user help page
 
 ## 2.5.0: Mac and iPhone (shipped 2026-11-19; App Store and signing items wait on Joshua's Mac)
-- [x] Mac UI pass to A+ with QA screenshots (macOS 13 here, 26 upstairs)
-- [x] Settings: account (Apple and email; session in the Keychain), appearance previews; Google and GitHub buttons say soon
-- [x] Progress tab: tiles, trend, best per mode, heat keyboard, leaderboard card; every screen follows the window
 - [ ] Google and GitHub sign-in (OAuth apps under Joshua's accounts, GitHub OAuth in jaybulb-api)
 - [ ] Sign in with Apple entitlement (needs Joshua's team signing)
 - [ ] jaybulb-api: GitHub OAuth
-- [x] Drill mode in the Apple app
 - [ ] History: last 20 runs and the keys you miss across them (also the answer to 4.3(a))
 - [ ] GitHub releases: a notarized Mac .dmg each tag; iOS links to the App Store or TestFlight
 - [ ] App Store: resubmit iOS and Mac with the changes above and a reply to 4.3(a). Expedited review is for urgent bug fixes, not rejections, so it doesn't apply
@@ -30,11 +18,9 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 
 ## 2.6.0: Terminal
 - [ ] `keyrate` TUI made live (tui/, SwiftPM): the test, the result card, the five keys
-- [x] `brew install nulljosh/tap/keyrate` (homebrew-tap e59f11b, builds 2.5.0 from source; keyrate-tui renamed)
 - [ ] Linux build of the TUI (Swift on Linux) for the Pi and servers (CI job tui-linux added)
 
 ## 2.7.0: Everywhere
-- [x] joshuatree: serves the 2.5.0 test as one offline file (scripts/single.mjs), Makefile path fixed
 - [ ] Check it on the Pi itself (`keyrate` in the joshuatree shell, open :8080 from another device)
 - [ ] Android: emulator walk, soft keyboard, release build under 10 MB, Play internal test (Joshua signs in)
 - [ ] Desktop: Linux .deb and Windows .msi built on CI; Wayland, X11 and Windows font checks
