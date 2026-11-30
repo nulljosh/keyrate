@@ -36,7 +36,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] Bests synced to your account (opt-in; storage format v2, hence the major)
 - [ ] Leaderboards, daily and weekly per mode
 - [ ] Profile and avatar (upload or a generated keycap)
-- [ ] Shareable result card
+- [x] Shareable result card. Web done 2026-11-29 (a 1200x630 PNG, shared or saved). Native ports open.
 
 ## 3.1.0: Languages
 - [ ] Spanish, French, German and Portuguese word lists from public domain novels, a language picker, translated UI, right-to-left check
