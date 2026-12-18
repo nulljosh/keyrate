@@ -23,6 +23,7 @@ struct DefaultsStore: Store {
 struct ContentView: View {
     @Environment(\.colorScheme) private var scheme
     @AppStorage("appearance") private var appearance = Appearance.system
+    @ObservedObject private var pro = ProStore.shared
     @State private var mode = modes[2]
     @State private var punct = false
     @State private var session = Session(mode: modes[2])
@@ -178,7 +179,7 @@ struct ContentView: View {
     @ViewBuilder private var barItems: some View {
         Group {
             ForEach(modes.indices, id: \.self) { i in
-                chip(modes[i].label, on: modes[i] == mode) { mode = modes[i]; restart() }
+                chip(modes[i].label, on: modes[i] == mode) { pick(modes[i]) }
                     .keyboardShortcut(KeyEquivalent(Character("\(i + 1)")), modifiers: .command) // Cmd-1 to Cmd-6
                 if i == 2 || i == modes.count - 1 { divider } // time | words and quote | toggles, as on the web
             }
@@ -309,6 +310,12 @@ struct ContentView: View {
     }
     #endif
 
+    /// Drill is Keyrate Pro; every other mode is free.
+    private func pick(_ m: Mode) {
+        if m.kind == .drill && !pro.isPro { pro.showingPlans = true; return }
+        mode = m; restart()
+    }
+
     private func restart() {
         // drill: words built from the five keys you miss most on this device
         let weak = savedMisses(store).sorted { $0.value > $1.value }.prefix(5).map(\.key)
@@ -389,9 +396,9 @@ struct WhatsNew: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             Text("What's new in Keyrate \(version)").font(.system(.title2, weight: .bold))
-            item("scope", "Drill mode", "25 words built from the keys you miss most.")
-            item("person.crop.circle", "Settings and an account", "Log in with Apple or email. Pick light, dark or auto.")
-            item("chart.line.uptrend.xyaxis", "A new Progress tab", "Your bests, your trend and a heat map of the keys you miss.")
+            item("chart.line.uptrend.xyaxis", "A new Progress tab", "Your bests and your trend.")
+            item("scope", "Keyrate Pro", "Drill the keys you miss most, and see them all on a heat map. 3 days free.")
+            item("gearshape", "Settings", "Light, dark or auto, and an optional account.")
             Button("Continue") { dismiss() }.keyboardShortcut(.defaultAction).frame(maxWidth: .infinity)
         }
         .padding(28).frame(width: 420)

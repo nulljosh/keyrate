@@ -1,8 +1,8 @@
 # Keyrate Privacy Policy
 
-*Last updated November 2026*
+*Last updated December 18, 2026*
 
-Keyrate is a typing test. It collects nothing.
+Keyrate is a typing test. Without an account it collects nothing.
 
 ## What stays on your device
 Your best speed for each mode and your last 30 results (the website also remembers the mode you last picked). Nothing else is saved, and it never leaves the device:
@@ -14,10 +14,13 @@ Your best speed for each mode and your last 30 results (the website also remembe
 - **Terminal:** a `.keyrate` file in your home folder.
 
 ## What leaves your device
-Nothing you type and no score. None of the apps make a network call. The website is served by Cloudflare and loads its stylesheet from jaybulb.com; like any web host, they handle the request for the page. There are no analytics and no cookies.
+Nothing you type and no score. The apps only use the network for two things you choose: an account, and Keyrate Pro through the App Store. The website is served by Cloudflare and loads its stylesheet from jaybulb.com; like any web host, they handle the request for the page. There are no analytics and no cookies.
 
-## Accounts (optional, website only)
-You can use Keyrate without one. If you make an account on keyrate.jaybulb.com, we keep your email address, a salted hash of your password and your sign-in sessions at api.jaybulb.com (Cloudflare). We email you only to confirm the address or reset the password. Your results are not uploaded. Delete the account any time on the account page and it is gone.
+## Accounts (optional)
+You can use Keyrate without one. If you make an account on keyrate.jaybulb.com or in the iPhone, iPad or Mac app, we keep your email address, a salted hash of your password and your sign-in sessions at api.jaybulb.com (Cloudflare). We email you only to confirm the address or reset the password. Your results are not uploaded. Delete the account any time on the account page or in the app's Settings and it is gone.
+
+## Keyrate Pro
+Bought through the App Store on iPhone, iPad and Mac. Apple takes the payment; we never see your card, name or address. The app asks Apple on your device whether Pro is active and sends that answer nowhere.
 
 ## What we never do
 No ads. No selling data. No tracking.

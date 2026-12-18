@@ -7,6 +7,7 @@ import SwiftUI
 /// (glassProminent for the main action) and plain capsules before that.
 struct SettingsScreen: View {
     @Environment(\.colorScheme) private var scheme
+    @ObservedObject private var pro = ProStore.shared
     private var p: Palette { scheme == .dark ? .dark : .light }
 
     /// Follows the window: two columns when there's room (account left, appearance slices right), one column
@@ -18,11 +19,12 @@ struct SettingsScreen: View {
                 Group {
                     if wide {
                         HStack(alignment: .top, spacing: 40) {
-                            section("Account") { AccountCard(p: p) }.frame(maxWidth: 560)
+                            VStack(alignment: .leading, spacing: 40) { proSection; section("Account") { AccountCard(p: p) } }.frame(maxWidth: 560)
                             section("Appearance") { AppearancePicker(p: p, vertical: true) }.frame(width: 260)
                         }
                     } else {
                         VStack(alignment: .leading, spacing: 40) {
+                            proSection
                             section("Account") { AccountCard(p: p) }
                             section("Appearance") { AppearancePicker(p: p, vertical: false) }
                         }
@@ -35,6 +37,19 @@ struct SettingsScreen: View {
             }
         }
         .background(p.bg.ignoresSafeArea())
+    }
+
+    @ViewBuilder private var proSection: some View {
+        if ProStore.canSell {
+            section("Keyrate Pro") {
+                VStack(alignment: .leading, spacing: 12) {
+                    ProRow().buttonStyle(.borderedProminent).controlSize(.large)
+                    ProFooter().font(.footnote).foregroundStyle(p.dim).fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(20).frame(maxWidth: .infinity, alignment: .leading)
+                .background(p.chip, in: RoundedRectangle(cornerRadius: 20))
+            }
+        }
     }
 
     private func section<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
@@ -69,6 +84,8 @@ private struct AccountCard: View {
         .background(p.chip, in: RoundedRectangle(cornerRadius: 20))
     }
 
+    private static let otherSignIns = false
+
     private func signedIn(_ who: String) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 12) {
@@ -95,8 +112,8 @@ private struct AccountCard: View {
             }
             .padding(4).background(p.bg.opacity(0.6), in: Capsule())
 
-            // Apple, Google, GitHub
-            VStack(spacing: 8) {
+            // Apple, Google, GitHub: hidden until they work. App Review rejects buttons that don't (2.1).
+            if Self.otherSignIns { VStack(spacing: 8) {
                 // Our own capsule, full width like the rest (the stock button won't stretch on macOS 13); same request
                 Button { startApple() } label: {
                     HStack(spacing: 6) { Image(systemName: "applelogo"); Text(signingUp ? "Sign up with Apple" : "Sign in with Apple").fontWeight(.semibold) }
@@ -113,7 +130,7 @@ private struct AccountCard: View {
                 }
             }
 
-            HStack { line; Text("or with email").font(.caption).foregroundStyle(p.dim); line }
+            HStack { line; Text("or with email").font(.caption).foregroundStyle(p.dim); line } }
 
             VStack(spacing: 8) {
                 field("Email", text: $email, secure: false)

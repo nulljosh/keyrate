@@ -16,7 +16,10 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] App Store: resubmit iOS and Mac with the changes above and a reply to 4.3(a). Expedited review is for urgent bug fixes, not rejections, so it doesn't apply
 - [ ] Real iPhone walk upstairs: keyboard, autocorrect off, rotation, VoiceOver
 
-## 2.6.0: Terminal
+## 2.6.0: Keyrate Pro
+- [ ] Drill and the heat map behind Pro, tested and submitted. Before submitting: the App Privacy label must add email for accounts (it says Data Not Collected), and the review notes must stop saying there are no network calls
+
+## 2.6.x: Terminal
 - [ ] `keyrate` TUI made live (tui/, SwiftPM): the test, the result card, the five keys
 - [ ] Linux build of the TUI (Swift on Linux) for the Pi and servers (CI job tui-linux added)
 

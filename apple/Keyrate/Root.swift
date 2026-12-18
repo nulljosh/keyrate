@@ -4,6 +4,7 @@ import SwiftUI
 /// so it gets the same glass as the mode bar (Liquid Glass on macOS 26, the regular material before) and the content
 /// scrolls under it. Content itself never gets glass.
 struct RootView: View {
+    @ObservedObject private var pro = ProStore.shared
     enum Tab { case test, progress, settings }
     /// `open Keyrate.app --args -openTab settings` (or progress) starts on that tab, for QA screenshots.
     @State private var tab: Tab = { switch UserDefaults.standard.string(forKey: "openTab") { case "settings": .settings; case "progress": .progress; default: .test } }()
@@ -28,6 +29,7 @@ struct RootView: View {
             .glassBar()
             .padding(.bottom, 20)
         }
+        .proPlans($pro.showingPlans)
         #if os(macOS)
         .frame(minWidth: 720, minHeight: 560)
         #endif
