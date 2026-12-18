@@ -23,8 +23,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.keyrate
         SUPPORTED_PLATFORMS: "iphoneos iphonesimulator macosx" # Xcode 15 needs the list spelled out to offer the simulator
-        MARKETING_VERSION: "2.5.1"
-        CURRENT_PROJECT_VERSION: 8
+        MARKETING_VERSION: "2.6.0"
+        CURRENT_PROJECT_VERSION: 9
         CODE_SIGN_STYLE: Automatic
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Keyrate
@@ -44,12 +44,37 @@ targets:
       - KeyrateTests
       - Keyrate/Session.swift
       - Keyrate/Words.swift
+      - Keyrate/AppPro.swift
+      - Keyrate/KeyratePro.swift
       - path: ../tui/Sources/Score.swift
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.keyrate.tests
+  # Buys Keyrate Pro from a local test store. Run by .github/workflows/test.yml.
+  KeyrateUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+        excludes: ["*.storekit"]
+      - path: UITests/Keyrate.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Keyrate
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.keyrate.uitests
+        TEST_TARGET_NAME: Keyrate
 schemes:
+  KeyratePro:
+    build:
+      targets:
+        Keyrate: all
+        KeyrateUITests: [test]
+    test:
+      targets: [KeyrateUITests]
   Keyrate:
     build:
       targets:

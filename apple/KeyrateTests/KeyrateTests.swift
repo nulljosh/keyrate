@@ -168,4 +168,9 @@ final class SessionTests: XCTestCase {
         XCTAssertTrue(s.done)
         XCTAssertEqual(s.curve.count, 3)
     }
+
+    @MainActor func testPeopleFromBeforePlansKeepEverything() {
+        for old in ["2.0.0", "2.2.0", "2.5.1", "4", "7", "8"] { XCTAssertTrue(ProPlan.app.hadItBefore(old), old) }
+        for new in ["2.6.0", "2.10.0", "9", "12"] { XCTAssertFalse(ProPlan.app.hadItBefore(new), new) }
+    }
 }

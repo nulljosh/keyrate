@@ -8,6 +8,9 @@ Typing test that finds the keys you keep missing. One page, no build. Live at ke
 - Native: `kmp/` is the Android and desktop app, `apple/` is the iPhone, iPad and Mac app (xcodegen), `tui/` is the terminal app. All of them must agree on `vectors.json`
 - Roadmap: `roadmap.md`, steps v11 to v100
 
+## Keyrate Pro (Apple apps, from 2.6.0)
+`AppPro.swift` is the same file in every app; `KeyratePro.swift` has this app's words. Pro: drill and the heat map. Keep `apple/UITests/Keyrate.storekit` the same as App Store Connect. Apple, Google and GitHub sign-in stay hidden (`otherSignIns`) until they work. Money: `docs/MONEY.md`.
+
 ## The loop
 
 The `/loop` that works the roadmap is documented in `docs/LOOP-HANDOFF.md`: what it does, where things stand, what comes next, and the restart prompt. Read it before starting a loop run.
