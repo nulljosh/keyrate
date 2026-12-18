@@ -43,7 +43,7 @@ struct SettingsScreen: View {
         if ProStore.canSell {
             section("Keyrate Pro") {
                 VStack(alignment: .leading, spacing: 12) {
-                    ProRow().buttonStyle(.borderedProminent).controlSize(.large).foregroundStyle(pro.isPro ? p.text : .white)
+                    ProRow().buttonStyle(.borderedProminent).controlSize(.large)
                     ProFooter().font(.footnote).foregroundStyle(p.dim).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(20).frame(maxWidth: .infinity, alignment: .leading)
