@@ -1,9 +1,10 @@
 import SwiftUI
 
 /// Progress: what this device has saved, drawn in Keyrate's palette and laid out to the window. Stat tiles, the trend
-/// of recent runs, a best per mode, a heat keyboard of the keys you miss, and the leaderboard that comes with accounts.
+/// of recent runs, a best per mode, and (Keyrate Pro) a heat keyboard of the keys you miss.
 struct ProgressScreen: View {
     @Environment(\.colorScheme) private var scheme
+    @ObservedObject private var pro = ProStore.shared
     private var p: Palette { scheme == .dark ? .dark : .light }
     private let store = DefaultsStore()
 
@@ -42,21 +43,13 @@ struct ProgressScreen: View {
                     }
                     section("Keys you miss") {
                         VStack(spacing: 16) {
-                            if misses.isEmpty { empty("Finish a run and the keys you miss light up here.") }
+                            if !pro.isPro {
+                                empty("Every key you miss, across all your runs, is part of Keyrate Pro.")
+                                ProRow().buttonStyle(.borderedProminent).controlSize(.large)
+                            } else if misses.isEmpty { empty("Finish a run and the keys you miss light up here.") }
                             else { heat(misses, width: min(geo.size.width - 120, 640)) }
                         }
                         .padding(20).frame(maxWidth: .infinity).background(p.chip, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    }
-                    section("Leaderboard") {
-                        HStack(spacing: 12) {
-                            Image(systemName: "trophy").font(.title3).foregroundStyle(p.bad)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Daily and weekly boards, per mode").font(.system(.subheadline, weight: .semibold)).foregroundStyle(p.text)
-                                Text("Coming with synced accounts. Your runs stay on this device until then.").font(.footnote).foregroundStyle(p.dim)
-                            }
-                            Spacer(minLength: 0)
-                        }
-                        .padding(20).background(p.chip, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                     }
                 }
                 .frame(maxWidth: 960)
