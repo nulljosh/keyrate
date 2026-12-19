@@ -5,7 +5,7 @@
 Keyrate is a typing test. Without an account it collects nothing.
 
 ## What stays on your device
-Your best speed for each mode and your last 30 results (the website also remembers the mode you last picked). Nothing else is saved, and it never leaves the device:
+Your best speed for each mode and your last 30 results (the website also remembers the settings you last picked, the text you pasted to practise on, and the keys you missed). Nothing else is saved, and it never leaves the device:
 
 - **Web:** your browser's local storage for keyrate.jaybulb.com. Clear the site's data and it's gone.
 - **iPhone, iPad and Mac:** the app's own settings on that device.
