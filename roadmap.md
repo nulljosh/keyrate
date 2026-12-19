@@ -13,7 +13,6 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] jaybulb-api: GitHub OAuth
 - [ ] History: last 20 runs and the keys you miss across them (also the answer to 4.3(a))
 - [ ] GitHub releases: a notarized Mac .dmg each tag; iOS links to the App Store or TestFlight
-- [ ] App Store: resubmit iOS and Mac with the changes above and a reply to 4.3(a). Expedited review is for urgent bug fixes, not rejections, so it doesn't apply
 - [ ] Real iPhone walk upstairs: keyboard, autocorrect off, rotation, VoiceOver
 
 ## 2.6.0: Keyrate Pro
