@@ -5,13 +5,11 @@ Semver. Each minor ships on the web first, then Apple, Kotlin and the terminal. 
 Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and Linux). Grade 2026-11-19: C+ overall. Web B+, landing B, Mac B, iOS C+, Android D, desktop D, joshuatree/Pi D, docs C.
 
 ## 2.4.0: Landing and web accounts (shipped 2026-11-19)
-- [ ] Docs: architecture.svg redraw, ARCHITECTURE.md and LOOP-HANDOFF.md refresh, a user help page
 
 ## 2.5.0: Mac and iPhone (shipped 2026-11-19; App Store and signing items wait on Joshua's Mac)
 - [ ] Google and GitHub sign-in (OAuth apps under Joshua's accounts, GitHub OAuth in jaybulb-api)
 - [ ] Sign in with Apple entitlement (needs Joshua's team signing)
 - [ ] jaybulb-api: GitHub OAuth
-- [ ] History: last 20 runs and the keys you miss across them (also the answer to 4.3(a))
 - [ ] GitHub releases: a notarized Mac .dmg each tag; iOS links to the App Store or TestFlight
 - [ ] Real iPhone walk upstairs: keyboard, autocorrect off, rotation, VoiceOver
 
@@ -37,7 +35,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] Profile and avatar (upload or a generated keycap)
 
 ## 3.1.0: Languages
-- [ ] Spanish, French, German and Portuguese word lists from public domain novels, a language picker, translated UI, right-to-left check
+- [ ] The four new languages and the 5k list in the Apple, Kotlin and terminal apps (on the web since 2026-12-18)
 
 ## 3.2.0: Practice
 

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const t=localStorage.getItem("keyrate.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyrate help</title>
+<meta name="description" content="How to use Keyrate: the modes, the numbers on the result, languages, history and shortcuts.">
+<link rel="canonical" href="https://keyrate.jaybulb.com/help">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/vendor/tokens.css">
+<link rel="stylesheet" href="palette.css?v=6">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+body{margin:0;background:var(--bg);color:var(--text);font:17px/26px var(--font-body)}
+main{max-width:640px;margin:0 auto;padding:48px 24px 96px}
+h1{font-size:34px;line-height:40px;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:20px;line-height:28px;margin:32px 0 8px}
+p,dl{margin:0 0 12px} a{color:inherit}
+dt{font-weight:600;margin-top:12px} dd{margin:0;color:var(--text2)}
+kbd{font:inherit;font-size:.9em;border:1px solid var(--border);border-radius:4px;padding:0 .35em}
+</style>
+</head>
+<body><main>
+<p><a href="/">Keyrate</a></p>
+<h1>Help</h1>
+<p>Open <a href="/app">the test</a> and start typing. The clock starts with your first key. When the run ends, the keys you missed most light up in blue.</p>
+
+<h2>Keys</h2>
+<dl>
+<dt><kbd>Tab</kbd></dt><dd>Start over, any time.</dd>
+<dt><kbd>Enter</kbd></dt><dd>Go again after a result.</dd>
+<dt><kbd>Esc</kbd></dt><dd>Jump to the modes. The arrow keys walk them.</dd>
+<dt><kbd>Backspace</kbd></dt><dd>Fix the word you are on, or step back into the last word if it was wrong.</dd>
+</dl>
+
+<h2>Modes</h2>
+<dl>
+<dt>15, 30, 60</dt><dd>Seconds. Type until the time runs out.</dd>
+<dt>25 words, 50 words</dt><dd>Ends when you finish the last word.</dd>
+<dt>Quote</dt><dd>A saying, with its capitals and marks.</dd>
+<dt>Drill</dt><dd>25 words picked because they hold the keys you miss most. It needs one finished run first.</dd>
+<dt>Lesson</dt><dd>The home row, then the top row, then the bottom row, with the next key lit and the finger that plays it. Reach 95% accuracy to move on.</dd>
+<dt>Custom</dt><dd>Your own text. It never sets a best.</dd>
+</dl>
+
+<h2>Options</h2>
+<dl>
+<dt>Punct</dt><dd>Adds capitals, marks and a few numbers.</dd>
+<dt>List</dt><dd>Draws from the 200, 1,000 or 5,000 most common words. Each list keeps its own best.</dd>
+<dt>Zen, blind, stop on error, sound</dt><dd>Hide the counter, hide mistakes until the end, refuse a wrong key, or click on every key. A stop on error run never sets a best.</dd>
+<dt>Language</dt><dd>English, Spanish, French, German or Portuguese. It changes the words and every label. Accents count, so set your keyboard to the language you type in. The 5,000 word list is English only.</dd>
+</dl>
+
+<h2>The numbers</h2>
+<dl>
+<dt>wpm</dt><dd>Words per minute, counting only what you got right. A word is five characters, spaces included.</dd>
+<dt>Raw</dt><dd>The same, with mistakes left in.</dd>
+<dt>Accuracy</dt><dd>How much of the finished text is right. A slip you fixed is forgiven.</dd>
+<dt>Keys</dt><dd>How many of your key presses were right. A slip you fixed still counts here.</dd>
+<dt>Consistency</dt><dd>How even your speed was, second by second.</dd>
+</dl>
+
+<h2>History</h2>
+<p>History shows your last 20 runs and the keys you miss across all of them. It stays in this browser. Clearing the site's data clears it. A pasted run is listed but never sets a best.</p>
+
+<h2>Something wrong?</h2>
+<p>Write to <a href="mailto:info@jaybulb.com?subject=Keyrate">info@jaybulb.com</a>. See also <a href="/privacy">privacy</a>.</p>
+</main></body>
+</html>
