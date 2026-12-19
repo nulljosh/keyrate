@@ -94,3 +94,10 @@ export function mergeMisses(saved, run) {
   for (const [k, v] of Object.entries(run || {})) out[k] = (out[k] || 0) + v
   return out
 }
+
+// Misses added up over saved runs, every run counting the same: the history's "keys you miss".
+export function sumMisses(runs) {
+  const out = {}
+  for (const r of runs) for (const [k, v] of Object.entries(r.misses || {})) out[k] = (out[k] || 0) + v
+  return out
+}

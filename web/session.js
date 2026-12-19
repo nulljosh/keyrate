@@ -10,8 +10,8 @@ export const hasError = (text, target) => text.split(' ').some((w, i, p) => i < 
 // One test, same rules as kmp/Session.kt and apple/Session.swift. The page feeds it text and clock readings,
 // so it needs no timers or DOM of its own. kind is 'time' (n seconds), 'words' (n words) or 'quote'.
 export class Session {
-  constructor({ kind = 'time', n = 60, punct = false, words, quotes, random = Math.random, avoid = null }) {
-    Object.assign(this, { kind, n, punct, words, random })
+  constructor({ kind = 'time', n = 60, punct = false, words, quotes, random = Math.random, avoid = null, possessive = true }) {
+    Object.assign(this, { kind, n, punct, words, random, possessive })
     this.typed = ['']
     this.done = false
     this.result = null
@@ -127,7 +127,7 @@ export class Session {
     if (r < .04) return String(this.int(1000))
     if (r < .16) w = w[0].toUpperCase() + w.slice(1)
     const e = this.random()
-    if (e < .04) return w + "'s"
+    if (e < .04 && this.possessive) return w + "'s" // English only
     if (e < .07) return w + '-' + this.words[this.int(this.words.length)]
     return w + (e < .17 ? '.' : e < .27 ? ',' : e < .30 ? '?' : e < .32 ? '!' : '')
   }

@@ -10,6 +10,7 @@
 <link rel="icon" href="../icon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="canonical" href="https://keyrate.jaybulb.com/app">
+<link rel="preload" href="/fonts/KeyrateSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/vendor/tokens.css">
 <link rel="stylesheet" href="/palette.css?v=6">
 <style>
@@ -20,30 +21,35 @@
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bad: #0a84ff; } }
   :root[data-theme="dark"] { --bad: #0a84ff; }
-  html, body { height: 100%; }
+  html { height: 100%; } body { min-height: 100%; }
   body {
     margin: 0; background: var(--bg, #fafafa); color: var(--text, #111);
     font-family: var(--font-body, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 2rem; box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+    padding: 4.5rem 2rem 2rem; box-sizing: border-box; /* the top is the corner links' row */
   }
   /* home and account in the corners; they fade out while a run is going, so nothing moves near the words */
-  .corner { position: fixed; top: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  .corner { position: absolute; top: 16px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
             border-radius: 999px; color: var(--text2, #666); text-decoration: none; font-size: .9375rem; font-weight: 600; transition: opacity .25s; }
   .corner:hover { color: var(--text, #111); } .corner:focus-visible { outline: 2px solid var(--miss, #007aff); outline-offset: 2px; }
   .corner img { border-radius: 7px; display: block; }
-  .home { left: clamp(8px, 2vw, 24px); color: var(--text, #111); } .acct { right: clamp(8px, 2vw, 24px); }
+  .home { inset-inline-start: clamp(8px, 2vw, 24px); color: var(--text, #111); } .acct { inset-inline-end: clamp(8px, 2vw, 24px); }
   body.typing .corner { opacity: 0; pointer-events: none; }
   body.zen.typing #live { visibility: hidden; }
-  #customBox { border: 1px solid var(--border, #ddd); border-radius: 16px; background: var(--bg, #fafafa); color: var(--text, #111); padding: 1.25rem; width: min(32rem, 90vw); }
-  #customBox::backdrop { background: rgba(0,0,0,.35); }
-  #customBox form { display: grid; gap: .75rem; } #customBox textarea { font: inherit; width: 100%; box-sizing: border-box; padding: .6rem; border-radius: 10px; border: 1px solid var(--border, #ddd); background: transparent; color: inherit; resize: vertical; }
-  #customBox div { display: flex; gap: .5rem; justify-content: flex-end; } #customBox button { padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--border, #ddd); background: transparent; color: inherit; font: inherit; cursor: pointer; }
-  @media (max-width: 600px) { .home span { display: none; } .corner { top: 8px; } }
+  #customBox, #historyBox { border: 1px solid var(--border, #ddd); border-radius: 16px; background: var(--bg, #fafafa); color: var(--text, #111); padding: 1.25rem; width: min(32rem, 90vw); box-sizing: border-box; }
+  #customBox::backdrop, #historyBox::backdrop { background: rgba(0,0,0,.35); }
+  #customBox form, #historyBox form { display: grid; gap: .75rem; } #customBox textarea { font: inherit; width: 100%; box-sizing: border-box; padding: .6rem; border-radius: 10px; border: 1px solid var(--border, #ddd); background: transparent; color: inherit; resize: vertical; }
+  #customBox div, #historyBox form > div:last-child { display: flex; gap: .5rem; justify-content: flex-end; } #customBox button, #historyBox button { padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--border, #ddd); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  #historyBox h2 { font-size: 1.25rem; margin: 0; } #historyBox h3 { font-size: .9rem; margin: .5rem 0 0; } #historyBox p { margin: 0; color: var(--dim); font-size: .9rem; } #historyBox .fine { font-size: .8rem; }
+  #hRuns { max-height: 40vh; overflow-y: auto; } #hRuns table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  #hRuns th { text-align: start; font-weight: 400; color: var(--dim); font-size: .8rem; position: sticky; top: 0; background: var(--bg, #fafafa); } #hRuns :is(td, th) { padding: .35rem .5rem .35rem 0; } #hRuns td { border-top: 1px solid var(--border, #ddd); }
+  #hRuns :is(td, th):nth-child(n+2) { text-align: end; white-space: nowrap; }
+  #lang { font: inherit; font-size: .9rem; color: var(--dim); background: transparent; border: 0; border-radius: 999px; padding: .3rem .5rem; cursor: pointer; } #lang:focus-visible { outline: 2px solid var(--text, #111); outline-offset: 2px; } #lang option { color: #111; background: #fff; }
+  @media (max-width: 600px) { #customBox, #historyBox { width: 94vw; padding: 1rem; } .home span { display: none; } .corner { top: 8px; } }
   #stage { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; max-width: 100%; }
   h1 { font-size: 1rem; font-weight: 600; letter-spacing: .02em; margin: 0; color: var(--dim); }
   nav {
-    position: sticky; top: .75rem; z-index: 2; padding: .3rem; border-radius: var(--radius-pill, 999px);
+    position: sticky; top: .75rem; z-index: 2; padding: .3rem; border-radius: 1.5rem;
     background: rgba(255,255,255,.26); backdrop-filter: blur(30px) saturate(190%) brightness(1.3); -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.3);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 16px rgba(0,0,0,.08);
   }
@@ -80,21 +86,23 @@
   #result { display: none; text-align: center; }
   #result.show { display: block; }
   #result .big { font-size: 4rem; font-weight: 600; line-height: 1; }
-  #result .big small { font-size: 1rem; font-weight: 400; color: var(--dim); margin-left: .5rem; }
+  #result .big small { font-size: 1rem; font-weight: 400; color: var(--dim); margin-inline-start: .5rem; }
   #result dl { display: flex; gap: 2rem; justify-content: center; margin: 1.5rem 0 0; }
   #result dt { color: var(--dim); font-size: .8rem; } #result dd { margin: 0; font-size: 1.3rem; }
   #best { color: var(--dim); font-size: .9rem; margin-top: 1rem; }
-  :is(#keyboard, #guide) { margin-top: 1rem; display: grid; gap: 3px; justify-content: center; }
-  :is(#keyboard, #guide)[hidden] { display: none; }
-  :is(#keyboard, #guide) div { display: flex; gap: 3px; justify-content: center; }
-  :is(#keyboard, #guide) span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; font-size: .85rem; background: color-mix(in srgb, var(--text, #111) 8%, transparent); color: var(--dim); }
-  :is(#keyboard, #guide) .space { width: 160px; }
-  :is(#keyboard, #guide) .lit { background: var(--bad); color: #fff; font-weight: 600; }
+  :is(#keyboard, #guide, #hKeyboard) { margin-top: 1rem; display: grid; gap: 3px; justify-content: center; }
+  :is(#keyboard, #guide, #hKeyboard)[hidden] { display: none; }
+  :is(#keyboard, #guide, #hKeyboard) div { display: flex; gap: 3px; justify-content: center; }
+  :is(#keyboard, #guide, #hKeyboard) span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; font-size: .85rem; background: color-mix(in srgb, var(--text, #111) 8%, transparent); color: var(--dim); }
+  :is(#keyboard, #guide, #hKeyboard) { direction: ltr; } /* a keyboard is not mirrored */
+  :is(#keyboard, #guide, #hKeyboard) .space { width: 160px; }
+  :is(#keyboard, #guide, #hKeyboard) .lit { background: var(--bad); color: #fff; font-weight: 600; }
   #guideText { margin: 0; color: var(--dim); font-size: .9rem; } #guideText[hidden] { display: none; }
-  #share { margin-top: 1rem; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--border, #ddd); background: transparent; color: var(--dim); font: inherit; font-size: .9rem; cursor: pointer; }
+  svg[hidden] { display: none; } /* the browser only hides html elements by itself */
+  #share { display: block; margin: 1rem auto 0; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--border, #ddd); background: transparent; color: var(--dim); font: inherit; font-size: .9rem; cursor: pointer; }
   #missed { margin-top: .5rem; color: var(--dim); font-size: .9rem; }
   #curve { margin-top: 1rem; } #curve polyline { fill: none; stroke: var(--accent, #111); stroke-width: 2; }
-  #hist { margin-top: .75rem; }
+  #hist { display: block; margin: .75rem auto 0; }
   #hist polyline { fill: none; stroke: var(--accent, #111); stroke-width: 1.5; }
   input#sink { position: absolute; opacity: 0; pointer-events: none; }
   .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -114,44 +122,55 @@
     <button data-mode="time" data-n="30">30</button>
     <button data-mode="time" data-n="60" aria-pressed="true">60</button>
     <span aria-hidden="true">|</span>
-    <button data-mode="words" data-n="25">25 words</button>
-    <button data-mode="words" data-n="50">50 words</button>
-    <button data-mode="quote" data-n="1">quote</button>
-    <button data-mode="drill" data-n="25" title="25 words built from the keys you miss most">drill</button>
-    <button data-mode="lesson" data-n="25" title="Learn the keys: home row, then top row, then bottom row, with a finger guide">lesson</button>
-    <button data-mode="custom" data-n="1" title="Practise on your own text. It never sets a best">custom</button>
+    <button data-mode="words" data-n="25" data-t="words">25 words</button>
+    <button data-mode="words" data-n="50" data-t="words">50 words</button>
+    <button data-mode="quote" data-n="1" data-t="quote">quote</button>
+    <button data-t="drill" data-tt="tDrill" data-mode="drill" data-n="25" title="25 words built from the keys you miss most">drill</button>
+    <button data-t="lesson" data-tt="tLesson" data-mode="lesson" data-n="25" title="Learn the keys: home row, then top row, then bottom row, with a finger guide">lesson</button>
+    <button data-t="custom" data-tt="tCustom" data-mode="custom" data-n="1" title="Practise on your own text. It never sets a best">custom</button>
     <span aria-hidden="true">|</span>
-    <button id="punct" aria-pressed="false" title="Punctuation and numbers">punct</button>
-    <button id="list" title="Word list: the 200 or 1,000 most common words">1k list</button>
+    <button id="punct" data-t="punct" data-tt="tPunct" aria-pressed="false" title="Punctuation and numbers">punct</button>
+    <button id="list" data-tt="tList" title="How many of the most common words to draw from">1k list</button>
     <span aria-hidden="true">|</span>
-    <button id="zen" data-opt="zen" aria-pressed="false" title="Hide the timer and counter while you type">zen</button>
-    <button id="blind" data-opt="blind" aria-pressed="false" title="Hide which letters are wrong until the run ends">blind</button>
-    <button id="stopErr" data-opt="stopErr" aria-pressed="false" title="A wrong key does not move on. The run does not count toward your best">stop on error</button>
-    <button id="sound" data-opt="sound" aria-pressed="false" title="A soft click on every key">sound</button>
-    <button id="restart">restart</button>
-    <button id="theme" title="Appearance: auto, light or dark" aria-label="Appearance">auto</button>
+    <button id="zen" data-opt="zen" data-t="zen" data-tt="tZen" aria-pressed="false" title="Hide the timer and counter while you type">zen</button>
+    <button id="blind" data-opt="blind" data-t="blind" data-tt="tBlind" aria-pressed="false" title="Hide which letters are wrong until the run ends">blind</button>
+    <button id="stopErr" data-opt="stopErr" data-t="stopErr" data-tt="tStopErr" aria-pressed="false" title="A wrong key does not move on. The run does not count toward your best">stop on error</button>
+    <button id="sound" data-opt="sound" data-t="sound" data-tt="tSound" aria-pressed="false" title="A soft click on every key">sound</button>
+    <button id="history" data-t="history" data-tt="tHistory" title="Your last 20 runs and the keys you miss across them">history</button>
+    <button id="restart" data-t="restart">restart</button>
+    <button id="theme" data-tt="tTheme" title="Appearance: auto, light or dark" aria-label="Appearance: auto, light or dark">auto</button>
+    <select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option></select>
   </nav>
   <div id="live" aria-hidden="true">&nbsp;</div>
   <div id="words" aria-hidden="true"><span id="caret"></span></div>
   <div id="guide" aria-hidden="true" hidden></div>
   <p id="guideText" aria-hidden="true" hidden></p>
-  <p id="hint"></p>
+  <p id="hint">Start typing. <kbd>Tab</kbd> restarts, <kbd>Esc</kbd> picks a mode.</p>
   <div id="result">
-    <div class="big"><span id="rWpm"></span><small>wpm</small></div>
-    <dl><div><dt>accuracy</dt><dd id="rAcc"></dd></div><div><dt>keys</dt><dd id="rKeys"></dd></div><div><dt>raw</dt><dd id="rRaw"></dd></div><div><dt>chars</dt><dd id="rChars"></dd></div><div><dt>consistency</dt><dd id="rCons"></dd></div></dl>
+    <div class="big"><span id="rWpm"></span><small data-t="wpm">wpm</small></div>
+    <dl><div><dt data-t="accuracy">accuracy</dt><dd id="rAcc"></dd></div><div><dt data-t="keys">keys</dt><dd id="rKeys"></dd></div><div><dt data-t="raw">raw</dt><dd id="rRaw"></dd></div><div><dt data-t="chars">chars</dt><dd id="rChars"></dd></div><div><dt data-t="consistency">consistency</dt><dd id="rCons"></dd></div></dl>
     <svg id="curve" width="320" height="64" role="img" aria-label="Words per minute over the run" hidden></svg>
     <div id="keyboard" aria-hidden="true" hidden></div>
     <div id="missed"></div>
     <div id="best"></div>
     <svg id="hist" width="240" height="40" role="img" aria-label="Recent runs" hidden></svg>
-    <button id="share" title="Save or share a picture of this result">share result</button>
+    <button id="share" data-t="share" data-tt="tShare" title="Save or share a picture of this result">share result</button>
   </div>
 <!-- inside main so every part of the page sits in a landmark; both are absolutely placed, so the layout is unchanged -->
 <input id="sink" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the words shown" aria-describedby="srWords hint">
 <dialog id="customBox"><form method="dialog">
-  <label for="customText">Text to practise. It never sets a best.</label>
+  <label for="customText" data-t="customLabel">Text to practise. It never sets a best.</label>
   <textarea id="customText" rows="6" maxlength="2000"></textarea>
-  <div><button value="cancel">Cancel</button><button value="ok">Start</button></div>
+  <div><button value="cancel" data-t="cancel">Cancel</button><button value="ok" data-t="start">Start</button></div>
+</form></dialog>
+<dialog id="historyBox" aria-labelledby="hTitle"><form method="dialog">
+  <h2 id="hTitle"></h2>
+  <div id="hRuns"></div>
+  <h3 id="hKeysTitle" data-t="hKeys"></h3>
+  <div id="hKeyboard" aria-hidden="true"></div>
+  <p id="hKeysLine"></p>
+  <p class="fine" data-t="hStays"></p>
+  <div><button value="ok" data-t="done">Done</button></div>
 </form></dialog>
 <p id="srWords" class="sr"></p>
 <p id="srResult" class="sr" role="status"></p>
@@ -159,12 +178,52 @@
 
 <script type="module">
 import { Session, hasError } from '../session.js'
-import { FINGER, LESSON_NAMES, lessonPool, topMisses, missedLine, KEY_ROWS, drillPool, mergeMisses, weakKeys, seenKeys } from '../score.js'
+import { FINGER, lessonPool, topMisses, sumMisses, KEY_ROWS, drillPool, mergeMisses, weakKeys, seenKeys } from '../score.js'
 import { WORDS, QUOTES } from '../words.js'
+import { LANGS, UI, fill } from '../lang.js'
 
 const $ = s => document.querySelector(s)
 const wordsEl = $('#words'), caret = $('#caret'), live = $('#live'), sink = $('#sink'), result = $('#result'), hint = $('#hint')
-const HINT = 'Start typing. <kbd>Tab</kbd> restarts, <kbd>Esc</kbd> picks a mode.'
+const KEYS = { tab: '<kbd>Tab</kbd>', esc: '<kbd>Esc</kbd>', enter: '<kbd>Enter</kbd>' }
+// the language you type in is the language you read: the words, the proverbs and every label
+let lang = 'en', bank = { words: WORDS, quotes: QUOTES }, loading = 0
+const tr = (k, v) => { const s = UI[lang]?.[k] ?? UI.en[k]; return typeof s === 'string' ? fill(s, v) : s }
+const WHOLE = typeof SINGLE === 'undefined' // the one-file build (scripts/single.mjs) has no lists to load, so English only
+// best first: the sizes the list button walks. Only English has 5,000 words
+const SIZES = { 200: '200', 1000: '1k', 5000: '5k' }
+const sizes = () => lang === 'en' && WHOLE ? [1000, 5000, 200] : [1000, 200]
+async function load() { // fetches what the language and list size need; offline and never seen, it goes back to the 1k English list
+  const mine = ++loading
+  try {
+    const more = lang !== 'en' ? await import(`../words/${lang}.js`) : list === 5000 ? await import('../words/en5k.js') : null
+    if (mine !== loading) return false
+    bank = lang !== 'en' ? { words: more.WORDS, quotes: more.QUOTES } : { words: more ? [...WORDS, ...more.MORE] : WORDS, quotes: QUOTES }
+    return true
+  } catch {
+    if (mine !== loading) return false
+    const why = tr('offline'); lang = 'en'; list = 1000; bank = { words: WORDS, quotes: QUOTES }
+    setTimeout(() => { hint.textContent = why })
+    return true
+  }
+}
+function label() { // every label on the page, in the language picked
+  document.documentElement.lang = lang
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tr(e.dataset.t, { n: e.dataset.n }) })
+  document.querySelectorAll('[data-tt]').forEach(e => { e.title = tr(e.dataset.tt) })
+  $('#modes').setAttribute('aria-label', tr('modes')); sink.setAttribute('aria-label', tr('sink')); $('#lang')?.setAttribute('aria-label', tr('language')); $('#theme').setAttribute('aria-label', tr('tTheme'))
+  $('#curve').setAttribute('aria-label', tr('curve')); $('#hist').setAttribute('aria-label', tr('recent'))
+  if ($('#lang')) $('#lang').value = lang
+  $('#list').textContent = tr('list', { n: SIZES[list] })
+  const acct = $('#acct'); if (acct) { let on; try { on = JSON.parse(localStorage.getItem('sb-spark-auth-token'))?.user } catch {} acct.textContent = tr(on ? 'account' : 'login') }
+  $('#theme').textContent = tr(document.documentElement.dataset.theme || 'auto')
+}
+const missLine = top => top.length ? tr('missed', { keys: top.map(([k, n]) => `${k === ' ' ? tr('space') : k} ${Math.round(n)}`).join(' · ') }) : tr('none')
+// the keyboard the result, the lesson and the history draw; `lit` holds the keys to colour
+const drawKeys = (box, lit) => box.replaceChildren(...KEY_ROWS.map(row => {
+  const d = document.createElement('div')
+  for (const k of row) { const e = document.createElement('span'); e.dataset.k = k; e.textContent = k === ' ' ? tr('space') : k; e.className = (k === ' ' ? 'space ' : '') + (lit.has(k) ? 'lit' : ''); d.append(e) }
+  return d
+}))
 let kind = 'time', n = 60, punct = false, session, timer = 0, lastQuote = null, shown = 0, drilling = false, doneAt = 0, list = 1000, custom = '', stage = 0 // stage: the lesson you are on, 0 to 2
 // custom text is whitespace-collapsed; the test needs single spaces between words
 const tidy = t => t.replace(/\s+/g, ' ').trim()
@@ -174,17 +233,17 @@ const HOLD = 800
 // the last mode and punct setting survive a reload
 // practice options, all off by default: zen and blind hide things, sound clicks, stopErr refuses wrong keys (and never sets a best)
 let opts = { zen: false, blind: false, stopErr: false, sound: false }
-try { const p = JSON.parse(localStorage.getItem('prefs')); if (p) { ({ kind, n, punct } = p); list = p.list === 200 ? 200 : 1000; custom = typeof p.custom === 'string' ? tidy(p.custom) : ''; Object.assign(opts, p.opts) } } catch {}
+try { const p = JSON.parse(localStorage.getItem('prefs')); if (p) { ({ kind, n, punct } = p); list = SIZES[p.list] ? p.list : 1000; if (WHOLE && LANGS[p.lang]) lang = p.lang; if (!sizes().includes(list)) list = 1000; custom = typeof p.custom === 'string' ? tidy(p.custom) : ''; Object.assign(opts, p.opts) } } catch {}
 document.querySelectorAll('[data-opt]').forEach(b => b.setAttribute('aria-pressed', !!opts[b.dataset.opt]))
 document.body.classList.toggle('zen', opts.zen)
 try { stage = Math.min(2, Math.max(0, +localStorage.getItem('lesson') || 0)) } catch {}
 const chip = () => [...document.querySelectorAll('#modes button[data-mode]')].find(b => b.dataset.mode === kind && +b.dataset.n === n)
 if (chip()) { document.querySelectorAll('#modes button').forEach(x => x.removeAttribute('aria-pressed')); chip().setAttribute('aria-pressed', 'true') } else { kind = 'time'; n = 60 }
 if (kind === 'custom' && !custom) { kind = 'time'; n = 60; document.querySelectorAll('#modes button').forEach(x => x.removeAttribute('aria-pressed')); chip().setAttribute('aria-pressed', 'true') }
-$('#list').textContent = list === 200 ? '200 list' : '1k list'
-const words = () => WORDS.slice(0, list)
+if (!WHOLE) $('#lang').remove()
+const words = () => bank.words.slice(0, list)
 $('#punct').setAttribute('aria-pressed', punct)
-const savePrefs = () => { try { localStorage.setItem('prefs', JSON.stringify({ kind, n, punct, opts, list, custom })) } catch {} }
+const savePrefs = () => { try { localStorage.setItem('prefs', JSON.stringify({ kind, n, punct, opts, list, custom, lang })) } catch {} }
 
 function reset() {
   clearInterval(timer); timer = 0
@@ -193,21 +252,17 @@ function reset() {
   if (kind === 'drill') try { weak = weakKeys(JSON.parse(localStorage.getItem('misses')) || {}, JSON.parse(localStorage.getItem('seen')) || {}) } catch {}
   drilling = kind === 'drill' && weak.length > 0 // no misses saved yet: a plain 25 words, saved as such
   session = kind === 'lesson'
-    ? new Session({ kind: 'words', n, words: lessonPool(WORDS, stage), quotes: QUOTES })
+    ? new Session({ kind: 'words', n, words: lessonPool(bank.words, stage), quotes: bank.quotes })
     : kind === 'custom'
-    ? new Session({ kind: 'quote', n, words: WORDS, quotes: [custom] })
+    ? new Session({ kind: 'quote', n, words: bank.words, quotes: [custom] })
     : kind === 'drill'
-    ? new Session({ kind: 'words', n, punct, words: drillPool(WORDS, weak), quotes: QUOTES })
-    : new Session({ kind, n, punct, words: words(), quotes: QUOTES, avoid: lastQuote })
+    ? new Session({ kind: 'words', n, punct, possessive: lang === 'en', words: drillPool(bank.words, weak), quotes: bank.quotes })
+    : new Session({ kind, n, punct, possessive: lang === 'en', words: words(), quotes: bank.quotes, avoid: lastQuote })
   if (kind === 'quote') lastQuote = session.target.join(' ')
   result.classList.remove('show'); wordsEl.classList.remove('blur'); document.body.classList.remove('typing')
-  $('#srResult').textContent = ''; hint.innerHTML = HINT
+  $('#srResult').textContent = ''; hint.innerHTML = tr('hint', KEYS)
   const guide = $('#guide'); guide.hidden = $('#guideText').hidden = kind !== 'lesson'
-  if (kind === 'lesson' && !guide.children.length) guide.replaceChildren(...KEY_ROWS.map(row => {
-    const d = document.createElement('div')
-    for (const k of row) { const e = document.createElement('span'); e.dataset.k = k; e.textContent = k === ' ' ? 'space' : k; e.className = k === ' ' ? 'space' : ''; d.append(e) }
-    return d
-  }))
+  if (kind === 'lesson') drawKeys(guide, new Set())
   counter(); sink.value = ''; shown = 0; render(); sink.focus({ preventScroll: true })
 }
 
@@ -241,9 +296,10 @@ function render() {
   if (kind === 'lesson') { // the guide: the next key lit, and which finger plays it
     const t = target[i] ?? '', c = typed[i].length < t.length ? t[typed[i].length] : ' '
     $('#guide').querySelectorAll('span').forEach(e => e.classList.toggle('lit', e.dataset.k === c))
-    $('#guideText').textContent = `${c === ' ' ? 'space' : c}: ${FINGER[c] ?? ''}`
+    $('#guideText').textContent = `${c === ' ' ? tr('space') : c}: ${tr('fingers')[FINGER[c]] ?? ''}`
   }
-  caret.style.left = (ci >= chars.length ? r.right : r.left) - box.left + 'px'
+  const rtl = getComputedStyle(wordsEl).direction === 'rtl', after = ci >= chars.length // the caret sits before the next letter, whichever way the script runs
+  caret.style.left = (after !== rtl ? r.right : r.left) - box.left + 'px'
   // the caret lives inside the scrolled box, so it scrolls with the words: no scrollTop here (it sat a line high)
   caret.style.top = cur.offsetTop + (lineH - r.height * 1.3) / 2 + 'px'
 }
@@ -263,34 +319,29 @@ function showResult() {
   if (curve.length > 2) cv.innerHTML = `<polyline points="${curve.map((v, i) => `${i / (curve.length - 1) * 316 + 2},${62 - (v - cl) / cr * 60}`).join(' ')}"/>`
   const top = topMisses(session.misses), lit = new Set(top.map(([k]) => k)), board = $('#keyboard')
   board.hidden = !top.length
-  board.replaceChildren(...KEY_ROWS.map(row => {
-    const r = document.createElement('div')
-    for (const k of row) {
-      const key = document.createElement('span')
-      key.textContent = k === ' ' ? 'space' : k
-      key.className = (k === ' ' ? 'space ' : '') + (lit.has(k) ? 'lit' : '')
-      r.append(key)
-    }
-    return r
-  }))
-  $('#missed').textContent = missedLine(top)
+  drawKeys(board, lit)
+  $('#missed').textContent = missLine(top)
   try { if (!session.pasted) {
     localStorage.setItem('misses', JSON.stringify(mergeMisses(JSON.parse(localStorage.getItem('misses')), session.misses)))
     localStorage.setItem('seen', JSON.stringify(mergeMisses(JSON.parse(localStorage.getItem('seen')), seenKeys(session.target, session.typed.length))))
   } } catch {}
   const k = kind === 'drill' && !drilling ? 'words' : kind
-  const label = (k === 'lesson' ? `lesson ${stage + 1} of 3, ${LESSON_NAMES[stage]}` : k === 'time' ? n + 's' : k === 'quote' ? 'quote' : k === 'custom' ? 'custom text' : k === 'drill' ? 'drill' : n + ' words' + (kind === 'drill' ? ' · drill starts after your first run' : '')) + (k === 'time' || k === 'words' ? (list === 200 ? ' · top 200' : '') : '')
-  const key = `best:${k}:${k === 'quote' ? 1 : n}${(k === 'time' || k === 'words') && list === 200 ? ':200' : ''}` // the easier short list keeps its own best
+  const sized = k === 'time' || k === 'words', row = tr('rows')[stage]
+  const label = k === 'lesson' ? tr('lessonOf', { n: stage + 1, row }) : k === 'custom' ? tr('customText') : k === 'quote' || k === 'drill' ? tr(k)
+    : (k === 'time' ? n + 's' : tr('words', { n })) + (kind === 'drill' ? ' · ' + tr('drillFirst') : '') + (list !== 1000 ? ' · ' + tr('top', { n: list === 5000 ? '5k' : list }) : '')
+  const key = `best:${k}:${k === 'quote' ? 1 : n}${sized && list !== 1000 ? ':' + list : ''}${lang === 'en' ? '' : ':' + lang}` // every list and language keeps its own best
   const counts = !session.pasted && !opts.stopErr && kind !== 'custom' && kind !== 'lesson' // stop on error makes accuracy 100%, so it cannot set a best
   let best = 0; try { best = +localStorage.getItem(key) || 0; if (counts && s.wpm > best) localStorage.setItem(key, best = s.wpm) } catch {}
-  $('#best').textContent = `best ${best} wpm · ${label}${session.pasted ? ' · pasted, not counted' : kind === 'custom' ? ' · custom text, not counted' : kind === 'lesson' ? ' · lessons do not count' : opts.stopErr ? ' · stop on error, not counted' : ''}`
+  const why = session.pasted ? 'noPaste' : kind === 'custom' ? 'noCustom' : opts.stopErr ? 'noStop' : ''
+  $('#best').textContent = [tr('best', { n: best }), label, why && tr(why)].filter(Boolean).join(' · ')
   $('#guide').hidden = $('#guideText').hidden = true
   lastRun = { wpm: s.wpm, acc: s.accuracy, cons: session.consistency, label, time: session.elapsed }
   if (kind === 'lesson') { // 95% accuracy moves you to the next row; a lesson never shows a best
     const up = s.accuracy >= 95 && stage < 2
-    $('#best').textContent = `${label} · ${s.accuracy >= 95 ? (up ? 'passed, next is the ' + LESSON_NAMES[stage + 1] : 'passed, all three rows done') : 'reach 95% accuracy to move on'}`
+    $('#best').textContent = `${label} · ${s.accuracy >= 95 ? (up ? tr('passed', { row: tr('rows')[stage + 1] }) : tr('passedAll')) : tr('reach')}`
     if (up) { stage++; try { localStorage.setItem('lesson', stage) } catch {} }
   }
+  saveRun({ t: Date.now(), label: lang === 'en' ? label : `${label} · ${LANGS[lang]}`, wpm: s.wpm, acc: s.accuracy, misses: session.misses })
   // ponytail: last 30 runs as a sparkline, localStorage only
   try {
     const runs = (JSON.parse(localStorage.getItem('runs')) || []).concat(kind === 'lesson' ? [] : s.wpm).slice(-30)
@@ -300,9 +351,31 @@ function showResult() {
     if (runs.length > 1) hist.innerHTML = `<polyline points="${runs.map((v, i) => `${i / (runs.length - 1) * (W - 4) + 2},${H - 2 - v / max * (H - 4)}`).join(' ')}"/>`
   } catch {}
   wordsEl.classList.add('blur'); result.classList.add('show'); live.textContent = session.elapsed
-  hint.innerHTML = '<kbd>Enter</kbd> or <kbd>Tab</kbd> restarts.'
-  $('#srResult').textContent = `${s.wpm} words per minute, ${s.accuracy} percent accuracy, ${session.keyAccuracy} percent of keys right, ${label}. Best ${best}. ${missedLine(top).replaceAll(' · ', ', ')}.`
+  hint.innerHTML = tr('again', KEYS)
+  $('#srResult').textContent = tr('said', { wpm: s.wpm, acc: s.accuracy, keys: session.keyAccuracy, label, best, missed: missLine(top).replaceAll(' · ', ', ') })
 }
+
+// The last 20 runs and the keys missed across them, in this browser only.
+const RUNS = 20
+const savedRuns = () => { try { const h = JSON.parse(localStorage.getItem('history')); return Array.isArray(h) ? h : [] } catch { return [] } }
+function saveRun(r) { try { localStorage.setItem('history', JSON.stringify([...savedRuns(), r].slice(-RUNS))) } catch {} }
+function showHistory() {
+  const runs = savedRuns().reverse(), rows = $('#hRuns')
+  $('#hTitle').textContent = tr('hTitle', { n: RUNS })
+  if (!runs.length) rows.textContent = tr('hEmpty')
+  else {
+    const table = document.createElement('table'), line = (tag, cells) => { const l = document.createElement('tr'); for (const c of cells) { const e = document.createElement(tag); e.textContent = c; if (tag === 'th') e.scope = 'col'; l.append(e) } return l }
+    const when = new Intl.DateTimeFormat(lang, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+    table.append(line('th', [tr('hMode'), tr('wpm'), tr('accuracy'), '']), ...runs.map(r => line('td', [r.label, r.wpm, r.acc + '%', when.format(r.t)])))
+    rows.replaceChildren(table)
+  }
+  const top = topMisses(sumMisses(runs))
+  $('#hKeysTitle').hidden = $('#hKeyboard').hidden = $('#hKeysLine').hidden = !runs.length
+  drawKeys($('#hKeyboard'), new Set(top.map(([k]) => k))); $('#hKeysLine').textContent = missLine(top)
+  $('#historyBox').addEventListener('close', () => sink.focus({ preventScroll: true }), { once: true })
+  $('#historyBox').showModal()
+}
+$('#history').addEventListener('click', showHistory)
 
 // The input holds every word typed so far; a refused edit (a finished word changed) is put back.
 let lastRun
@@ -316,8 +389,8 @@ $('#share').addEventListener('click', async () => {
   g.font = `600 40px ${font}`; g.fillText('Keyrate', 80, 110)
   g.font = `700 260px ${font}`; g.fillText(String(lastRun.wpm), 80, 380)
   const w = g.measureText(String(lastRun.wpm)).width
-  g.globalAlpha = .6; g.font = `400 52px ${font}`; g.fillText('wpm', 80 + w + 24, 380)
-  g.font = `400 40px ${font}`; g.fillText(`${lastRun.acc}% accuracy   ${lastRun.cons}% consistency`, 80, 470)
+  g.globalAlpha = .6; g.font = `400 52px ${font}`; g.fillText(tr('wpm'), 80 + w + 24, 380)
+  g.font = `400 40px ${font}`; g.fillText(`${lastRun.acc}% ${tr('accuracy')}   ${lastRun.cons}% ${tr('consistency')}`, 80, 470)
   g.fillText(lastRun.label + (lastRun.time ? ' · ' + lastRun.time : ''), 80, 530); g.globalAlpha = 1
   g.fillStyle = accent; g.fillRect(80, 570, 120, 6)
   g.fillStyle = fg; g.globalAlpha = .6; g.font = `400 32px ${font}`; g.textAlign = 'right'; g.fillText('keyrate.jaybulb.com', 1120, 590)
@@ -333,8 +406,9 @@ function click() {
   g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .04)
   o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .04)
 }
-sink.addEventListener('input', () => {
+sink.addEventListener('input', e => {
   if (session.done) return
+  if (e.isComposing && /^[´`^¨~'"]$/.test(e.data ?? '')) return // a dead key waiting for its letter: ´ then e makes é
   const grew = sink.value.length > session.text.length
   if (opts.stopErr && grew && hasError(sink.value, session.target)) { sink.value = session.text; return }
   if (opts.sound && grew) click()
@@ -353,6 +427,7 @@ document.addEventListener('visibilitychange', () => {
 })
 // Tab and Enter restart only while typing, so Tab still walks the page from the mode buttons.
 document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]')) return // Esc closes the dialog, Tab walks it
   const typing = document.activeElement === sink || document.activeElement === document.body
   if (e.key === 'Escape') { e.preventDefault(); document.querySelector('#modes button[data-mode][aria-pressed="true"]')?.focus() }
   else if (typing && (e.key === 'Tab' || (session.done && e.key === 'Enter'))) { e.preventDefault(); if (!session.done || Date.now() - doneAt > HOLD) reset() }
@@ -372,7 +447,7 @@ $('#restart').addEventListener('click', reset)
 {
   const order = ['auto', 'light', 'dark'], btn = $('#theme')
   let cur = document.documentElement.dataset.theme || 'auto'
-  const show = () => { btn.textContent = cur; btn.setAttribute('aria-pressed', cur === 'auto' ? 'false' : 'true') }
+  const show = () => { btn.textContent = tr(cur); btn.setAttribute('aria-pressed', cur === 'auto' ? 'false' : 'true') }
   show()
   btn.addEventListener('click', () => {
     cur = order[(order.indexOf(cur) + 1) % order.length]
@@ -401,9 +476,12 @@ function askCustom(b) {
   }, { once: true })
   box.showModal(); ta.focus()
 }
-$('#list').addEventListener('click', e => {
-  list = list === 1000 ? 200 : 1000; e.currentTarget.textContent = list === 200 ? '200 list' : '1k list'; savePrefs(); reset()
+$('#list').addEventListener('click', () => {
+  const all = sizes(); list = all[(all.indexOf(list) + 1) % all.length]; change()
 })
+// a new list or language: fetch its words, then relabel and start over
+async function change() { if (await load()) { label(); savePrefs(); reset() } }
+$('#lang')?.addEventListener('change', e => { lang = e.target.value; if (!sizes().includes(list)) list = 1000; change() })
 // arrow keys walk the mode buttons; Enter or Space picks
 $('#modes').addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
@@ -414,7 +492,8 @@ $('#modes').addEventListener('keydown', e => {
 addEventListener('resize', () => session && !session.done && render())
 // embedded on the landing: tell the page how tall the test is so the frame fits it
 if (parent !== window) new ResizeObserver(() => parent.postMessage({ keyrate: 'height', h: Math.ceil($('#stage').getBoundingClientRect().height) + 64 }, location.origin)).observe($('#stage'))
-reset()
+label(); reset()
+if (lang !== 'en' || list === 5000) change()
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('/sw.js').catch(() => {}) // offline, see sw.js
 </script>
 </body>

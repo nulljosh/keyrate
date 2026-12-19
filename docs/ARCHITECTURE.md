@@ -1,21 +1,39 @@
 # Architecture
 
-Typing test that finds the keys you keep missing. Type the words, and the result draws a keyboard with your five worst keys and a line of your speed. No account, no settings, no theme picker. Static pages, no build.
+A typing test that finds the keys you keep missing. Static pages on the web, no build step, and three native apps that follow the same rules. An account is optional and scores never leave the device.
 
-## How it runs
+## One set of rules
 
-`app/index.html` is the test. A hidden input holds every word typed so far and hands its whole text to `Session.setText()` in `session.js`; the visible words are rebuilt from the typed and target arrays on every input, and a finished run goes through `stats()` in `score.js`. Best per mode and the last 30 runs go to `localStorage`. `index.html` is the landing page and embeds `/app` in an iframe under the hero.
+`web/session.js` decides what a keystroke does and `web/score.js` turns a finished run into numbers. Neither touches the page. `apple/`, `kmp/` and `tui/` port both, and every port runs the cases in `tests/vectors.json`, so a score means the same thing everywhere. `scripts/vectors.mjs` writes the Swift and Kotlin test files from that one list; `scripts/wordlist.mjs` does the same for the words.
 
-| File | What it owns |
+## How the web test runs
+
+A hidden input holds every word typed so far. On each input the page hands the whole text to `Session.setText()`, which accepts it or refuses it, and redraws the words. A finished run goes through `stats()`. Bests, settings, the last 20 runs and the keys missed go to `localStorage`.
+
+The page starts with the 1,000 English words. Picking the 5k list or another language fetches that list, and the service worker keeps it for offline use.
+
+| Web file | What it owns |
 |---|---|
-| `index.html` | Landing page. Hero, the embedded test, platform cards, footer. |
-| `app/index.html` | The test: modes (15/30/60s, 25/50 words, quote), punct toggle, caret, result, best, sparkline. |
-| `session.js` | One test's rules: the typed words, backspace into a wrong word, the timed clamp, the word stream. No DOM. `kmp/` and `apple/` port it. |
-| `session.test.mjs` | Ten cases for `Session`. |
-| `words.js` | The thousand words and the quotes. |
-| `score.js` | Pure scoring: wpm, raw, accuracy, correct words. Shared by the page and the tests. |
-| `score.test.mjs` | Three cases for `stats()`. `node --test`. |
-| `tui/` | Terminal companion. SwiftPM + SwiftTUI. `Score.swift` is a line-for-line port of `score.js`, `Checks.swift` mirrors the tests. Scores one attempt, not a live test. |
-| `kmp/` | Native Android and desktop app. `shared/` ports `score.js` and the word stream with the same tests, `composeApp/` is the UI. |
-| `apple/` | iOS, iPadOS and macOS app. SwiftUI, one xcodegen target for both destinations. `Session.swift` ports the test rules, `Score.swift` is shared with `tui/`. |
-| `wrangler.toml` | Cloudflare Workers static assets. `.assetsignore` keeps docs and tests off the edge. |
+| `web/index.html`, `hero.js`, `hero.css` | The landing page. |
+| `web/app/index.html` | The test: modes, options, result, history, lessons, share picture. |
+| `web/session.js` | One run's rules. |
+| `web/score.js` | Speed, accuracy, consistency, missed keys, drill and lesson words. |
+| `web/words.js` | The 1,000 English words and the quotes. |
+| `web/words/` | The other 4,000 English words, and Spanish, French, German and Portuguese. Each file names its source novels. |
+| `web/lang.js` | Every label, in five languages. |
+| `web/account/index.html`, `spark.js` | Optional account at api.jaybulb.com. |
+| `web/sw.js` | Offline: network first, cache when there is none. |
+| `web/help.html`, `privacy.html` | Help and privacy. |
+
+| Elsewhere | What it owns |
+|---|---|
+| `apple/` | iPhone, iPad and Mac app. SwiftUI, one xcodegen target. Keyrate Pro lives here. |
+| `kmp/` | Android and desktop app. `shared/` has the rules, `composeApp/` the screens. |
+| `tui/` | The test in a terminal, on macOS and Linux. Shares the Swift rules. |
+| `scripts/single.mjs` | The web test as one file, English only, for JoshuaTree on the Pi. |
+| `scripts/check.sh` | Every check before a push. |
+| `wrangler.toml` | Cloudflare static assets: only `web/` is served. |
+
+## Word lists
+
+Counted for Keyrate from public domain novels on Project Gutenberg, never copied from another typing app. Every book weighs the same, a word has to turn up in several books, and names, archaic words and grim words are left out. The Gutenberg numbers are at the top of each file.
