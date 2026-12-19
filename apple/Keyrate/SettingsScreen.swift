@@ -210,7 +210,7 @@ private struct AccountCard: View {
             Task { do { try await account.signInWithApple(idToken: token, nonce: nonce, fullName: name); message = nil } catch { say(error.localizedDescription, bad: true) } }
         case .failure(let e):
             if (e as? ASAuthorizationError)?.code == .canceled { return }
-            say("Sign in with Apple isn't available in this build yet. Use email for now.", bad: true)
+            say("Sign in with Apple isn't available on this device right now. Use email instead.", bad: true)
         }
     }
 
