@@ -17,8 +17,6 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] Drill and the heat map behind Pro, tested and submitted. Before submitting: the App Privacy label must add email for accounts (it says Data Not Collected), and the review notes must stop saying there are no network calls
 
 ## 2.6.x: Terminal
-- [ ] `keyrate` TUI made live (tui/, SwiftPM): the test, the result card, the five keys
-- [ ] Linux build of the TUI (Swift on Linux) for the Pi and servers (CI job tui-linux added)
 
 ## 2.7.0: Everywhere
 - [ ] Check it on the Pi itself (`keyrate` in the joshuatree shell, open :8080 from another device)
