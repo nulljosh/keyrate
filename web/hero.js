@@ -87,7 +87,7 @@ function score(chars, slips, ms, stamps, misses, target) {
   const worst = Object.entries(misses).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => k);
   card.classList.add('swap');
   setTimeout(() => {
-    card.querySelector('.shot-num').firstChild.textContent = wpm;
+    card.querySelector('.shot-num b').textContent = wpm;
     card.querySelector('.shot-num span').textContent = acc + '%';
     card.querySelector('.shot-line polyline').setAttribute('points', poly);
     card.querySelectorAll('.shot-kb span').forEach((s) => s.classList.toggle('lit', worst.includes(s.textContent)));

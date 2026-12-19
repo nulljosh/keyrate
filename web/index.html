@@ -24,12 +24,13 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/fonts/KeyrateSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/vendor/tokens.css">
 <link rel="stylesheet" href="palette.css?v=6">
 <link rel="stylesheet" href="/vendor/landing.css">
 <script defer src="/vendor/landing.js" data-shape="bars"></script>
-<link rel="stylesheet" href="hero.css?v=5">
-<script type="module" src="hero.js?v=5"></script>
+<link rel="stylesheet" href="hero.css?v=6">
+<script type="module" src="hero.js?v=6"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -48,6 +49,9 @@
   .shot-num { font-size: 4.5rem; font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   .shot-num small { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--text2); margin-left: .35rem; }
   .shot-num span { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; color: var(--text2); margin-left: 1rem; }
+  /* room for the widest result, so the demo's new scores move nothing */
+  .shot-num b { display: inline-block; min-width: 3ch; text-align: right; font-weight: inherit; }
+  .shot-num span { display: inline-block; min-width: 4.5ch; text-align: left; }
   .shot-line { display: block; width: 100%; height: 56px; margin: 1.25rem 0; }
   .shot-line polyline { fill: none; stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
   .shot-kb { display: grid; gap: 5px; justify-content: center; }
@@ -109,8 +113,8 @@
   </div>
 </header>
 <section id="test" class="show lp-reveal">
-  <div class="shot" aria-label="A sample result: 92 words per minute, 97 percent accuracy, the keys e, t, a, h and n missed most">
-    <p class="shot-num">92<small>wpm</small><span>97%</span></p>
+  <div class="shot" role="group" aria-label="A sample result: 92 words per minute, 97 percent accuracy, the keys e, t, a, h and n missed most">
+    <p class="shot-num"><b>92</b><small>wpm</small><span>97%</span></p>
     <svg class="shot-line" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,44 20,30 40,34 60,22 80,26 100,18 120,28 140,20 160,14 180,24 200,16 220,12 240,20 260,10 280,14 300,8"/></svg>
     <div class="shot-kb" aria-hidden="true"><div><span>q</span><span>w</span><span class="lit">e</span><span>r</span><span class="lit">t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div><span class="lit">a</span><span>s</span><span>d</span><span>f</span><span>g</span><span class="lit">h</span><span>j</span><span>k</span><span>l</span></div><div><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span class="lit">n</span><span>m</span></div><div><span class="space"></span></div></div>
     <p class="shot-cap" aria-hidden="true">A sample result.</p>

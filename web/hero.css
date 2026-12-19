@@ -66,7 +66,7 @@
 @media (max-width: 380px) { .tb-brand span { display: none; } }
 
 /* the demo readout: the speed it is typing at, and the line as it comes out */
-.lp-hero .demo { margin-top: 32px; display: flex; align-items: center; gap: 12px; max-width: min(92vw, 640px);
+.lp-hero .demo { margin-top: 32px; display: flex; align-items: center; gap: 12px; width: min(92vw, 30rem); /* fixed, so typing never slides the line */
                  font-size: 1rem; color: var(--text2); white-space: nowrap; }
 .demo-wpm { flex: none; font-variant-numeric: tabular-nums; padding: 4px 10px; border-radius: 999px; font-size: .8125rem;
             background: color-mix(in srgb, var(--miss) 12%, transparent); color: var(--miss-ink); font-weight: 600; }
