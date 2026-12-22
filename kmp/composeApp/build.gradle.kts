@@ -38,6 +38,15 @@ android {
         versionCode = 1
         versionName = "2.5.1"
     }
+
+    buildTypes {
+        // R8 drops the unused parts of Compose, to keep the release under 10 MB. The libraries bring their own keep rules.
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
 }
 
 compose.desktop {
