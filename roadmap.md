@@ -10,7 +10,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] Google and GitHub sign-in (OAuth apps under Joshua's accounts, GitHub OAuth in jaybulb-api)
 - [ ] Sign in with Apple entitlement (needs Joshua's team signing)
 - [ ] jaybulb-api: GitHub OAuth
-- [ ] GitHub releases: a notarized Mac .dmg each tag; iOS links to the App Store or TestFlight
+- [ ] GitHub releases: a notarized Mac .dmg each tag (needs Joshua's signing secrets; the README and landing link to the App Store)
 - [ ] Real iPhone walk upstairs: keyboard, autocorrect off, rotation, VoiceOver
 
 ## 2.6.0: Keyrate Pro
