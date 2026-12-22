@@ -24,6 +24,17 @@ test('zero time does not divide by zero', () => {
   assert.doesNotThrow(() => stats([], [], 0))
 })
 
+test('readBests: old per-mode items and format v2 are read together, the higher best wins', async () => {
+  const { readBests } = await import('../web/score.js')
+  const store = (o) => ({ length: Object.keys(o).length, key: i => Object.keys(o)[i], getItem: k => o[k] ?? null })
+  const old = { 'best:time:60': '82', 'best:words:25:5000:es': '70', runs: '[82]' }
+  assert.deepEqual(readBests(store({})), {})
+  assert.deepEqual(readBests(store(old)), { 'time:60': 82, 'words:25:5000:es': 70 })
+  assert.deepEqual(readBests(store({ ...old, bests: JSON.stringify({ v: 2, bests: { 'time:60': 90, 'words:25:5000:es': 60, 'quote:1': 75 } }) })),
+    { 'time:60': 90, 'words:25:5000:es': 70, 'quote:1': 75 })
+  assert.deepEqual(readBests(store({ ...old, bests: 'broken' })), { 'time:60': 82, 'words:25:5000:es': 70 })
+})
+
 test('lessonPool: letters stay inside the stage, and the home row makes up groups', async () => {
   const { lessonPool, LESSON_SETS, FINGER } = await import('../web/score.js')
   const { WORDS } = await import('../web/words.js')
