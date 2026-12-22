@@ -81,7 +81,9 @@ struct ContentView: View {
                     #if os(iOS)
                     .textInputAutocapitalization(.never)
                     #endif
-                    .onChange(of: input) { new in
+                    .onChange(of: input) { typed in
+                        // Smart punctuation is separate from autocorrect: the iPhone keyboard can send ’ where the words have '
+                        let new = typed.replacingOccurrences(of: "[‘’]", with: "'", options: .regularExpression)
                         if new != session.text { session.setText(new, nowMs: nowMs) }
                         if input != session.text { input = session.text } // a refused edit puts the old text back
                         clock += 1
@@ -144,6 +146,7 @@ struct ContentView: View {
         .onTapGesture { focus = true }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Words to type")
+        .accessibilityValue(session.target.dropFirst(session.typed.count - 1).joined(separator: " ")) // from the current word on
     }
 
     private func attributed(_ k: Int) -> AttributedString {
