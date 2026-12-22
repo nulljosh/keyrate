@@ -24,8 +24,15 @@ kotlin {
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
         }
+        val desktopTest by getting
+        desktopTest.dependencies {
+            implementation(kotlin("test"))
+        }
     }
 }
+
+// Each installer is built on its own system, so the font check runs there first.
+tasks.matching { it.name == "packageDeb" || it.name == "packageMsi" }.configureEach { dependsOn("desktopTest") }
 
 android {
     namespace = "com.nulljosh.keyrate"

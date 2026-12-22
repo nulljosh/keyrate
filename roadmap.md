@@ -21,7 +21,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 ## 2.7.0: Everywhere
 - [ ] Check it on the Pi itself (`keyrate` in the joshuatree shell, open :8080 from another device)
 - [ ] Android: emulator walk, soft keyboard, release build under 10 MB, Play internal test (Joshua signs in)
-- [ ] Desktop: Linux .deb and Windows .msi built on CI; Wayland, X11 and Windows font checks
+- [ ] Desktop: look at the text on a real Wayland, X11 and Windows screen (CI builds the .deb and .msi, and checks the system fonts first)
 
 ## 2.8.0: Fast and solid
 - [ ] Landing and test at Lighthouse 100 across the board, no layout shift
