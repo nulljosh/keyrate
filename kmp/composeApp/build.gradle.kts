@@ -24,8 +24,15 @@ kotlin {
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
         }
+        val desktopTest by getting
+        desktopTest.dependencies {
+            implementation(kotlin("test"))
+        }
     }
 }
+
+// Each installer is built on its own system, so the font check runs there first.
+tasks.matching { it.name == "packageDeb" || it.name == "packageMsi" }.configureEach { dependsOn("desktopTest") }
 
 android {
     namespace = "com.nulljosh.keyrate"
@@ -37,6 +44,15 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "2.5.1"
+    }
+
+    buildTypes {
+        // R8 drops the unused parts of Compose, to keep the release under 10 MB. The libraries bring their own keep rules.
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
     }
 }
 

@@ -10,7 +10,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] Google and GitHub sign-in (OAuth apps under Joshua's accounts, GitHub OAuth in jaybulb-api)
 - [ ] Sign in with Apple entitlement (needs Joshua's team signing)
 - [ ] jaybulb-api: GitHub OAuth
-- [ ] GitHub releases: a notarized Mac .dmg each tag; iOS links to the App Store or TestFlight
+- [ ] GitHub releases: a notarized Mac .dmg each tag (needs Joshua's signing secrets; the README and landing link to the App Store)
 - [ ] Real iPhone walk upstairs: keyboard, autocorrect off, rotation, VoiceOver
 
 ## 2.6.0: Keyrate Pro
@@ -21,14 +21,14 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 ## 2.7.0: Everywhere
 - [ ] Check it on the Pi itself (`keyrate` in the joshuatree shell, open :8080 from another device)
 - [ ] Android: emulator walk, soft keyboard, release build under 10 MB, Play internal test (Joshua signs in)
-- [ ] Desktop: Linux .deb and Windows .msi built on CI; Wayland, X11 and Windows font checks
+- [ ] Desktop: look at the text on a real Wayland, X11 and Windows screen (CI builds the .deb and .msi, and checks the system fonts first)
 
 ## 2.8.0: Fast and solid
 - [ ] Landing and test at Lighthouse 100 across the board, no layout shift
 - [ ] CLOUDFLARE_API_TOKEN secret, then deploy on push
 
 ## 3.0.0: Online
-- [ ] Bests synced to your account (opt-in; storage format v2, hence the major)
+- [ ] Bests synced to your account (opt-in; storage format v2, hence the major). Format v2 is in on the web; still to do: the opt-in upload, and the privacy policy, which says results are not uploaded
 - [ ] Leaderboards, daily and weekly per mode
 - [ ] Profile and avatar (upload or a generated keycap)
 

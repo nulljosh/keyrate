@@ -32,7 +32,8 @@ The page starts with the 1,000 English words. Picking the 5k list or another lan
 | `tui/` | The test in a terminal, on macOS and Linux. Shares the Swift rules. |
 | `scripts/single.mjs` | The web test as one file, English only, for JoshuaTree on the Pi. |
 | `scripts/check.sh` | Every check before a push. |
-| `wrangler.toml` | Cloudflare static assets: only `web/` is served. |
+| `worker/index.js` | Live races on Durable Objects: matchmaking and the race clock, a WebSocket at `/race/ws`. No page uses it yet. |
+| `wrangler.toml` | Cloudflare: only `web/` is served as files, and the race Worker. |
 
 ## Word lists
 

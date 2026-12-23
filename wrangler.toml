@@ -1,9 +1,23 @@
 name = "keyrate"
 compatibility_date = "2025-01-01"
+main = "worker/index.js" # live races; every other request is a static file
 
 [assets]
 directory = "./web"
+binding = "ASSETS"
 not_found_handling = "404-page"
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+[[durable_objects.bindings]]
+name = "RACE"
+class_name = "Race"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby", "Race"]
 
 [[routes]]
 pattern = "keyrate.jaybulb.com"
