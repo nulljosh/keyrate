@@ -38,6 +38,14 @@ android {
         versionCode = 1
         versionName = "2.5.1"
     }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
 }
 
 compose.desktop {
