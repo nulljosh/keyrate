@@ -144,6 +144,7 @@ struct ContentView: View {
         .onTapGesture { focus = true }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Words to type")
+        .accessibilityValue(session.target.dropFirst(session.typed.count - 1).joined(separator: " ")) // from the current word on
     }
 
     private func attributed(_ k: Int) -> AttributedString {
