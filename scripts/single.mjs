@@ -14,15 +14,15 @@ const body = (f) => read(f).replace(/^import .*$/gm, '').replace(/^export (?=(co
 let html = read('app/index.html')
 const modules = ['words.js', 'lang.js', 'score.js', 'session.js'].map((f) => `// ${f}\n${body(f)}`).join('\n')
 html = html.replace(/<script type="module">\n(import .*\n)+/, () => `<script type="module">\nconst SINGLE = true // English only: the other word lists are not in this file\n${modules}\n// app\n`)
-// the palette inline, plus the token names the shared jaybulb.com stylesheet would have defined
+// the palette inline, plus the token names the shared stylesheet (vendor/tokens.css) would have defined
 const tokens = ':root{--bg:var(--color-bg);--bg2:var(--color-bg2);--text:var(--color-text);--text2:var(--color-secondary);--border:var(--color-hairline);--font-body:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}'
-html = html.replace(/<link rel="stylesheet" href="https:\/\/jaybulb\.com\/tokens\.css">\n?/, '')
+html = html.replace(/<link rel="stylesheet" href="\/vendor\/tokens\.css[^"]*">\n?/, '')
 html = html.replace(/<link rel="stylesheet" href="\/palette\.css[^"]*">/, () => `<style>${tokens}\n${read('palette.css')}</style>`)
 html = html.replace(/<link rel="(stylesheet|preload)" href="\/fonts\/[^>]*>\n?/g, '')
-// links to pages this file doesn't come with: home, account, the canonical and the icon
+// links to pages this file doesn't come with: home, account, the canonical, the icon and the manifest
 html = html.replace(/<a class="corner[^\n]*\n/g, '').replace(/<script>\/\* signed in on this browser[^\n]*\n/, '')
-html = html.replace(/<link rel="(canonical|icon)"[^>]*>\n?/g, '')
-if (/from '\.\.?\//.test(html) || /https?:\/\/jaybulb/.test(html)) throw new Error('single.mjs: an import or remote file is left')
+html = html.replace(/<link rel="(canonical|icon|manifest)"[^>]*>\n?/g, '')
+if (/from '\.\.?\//.test(html) || /https?:\/\/jaybulb/.test(html) || /<link /.test(html)) throw new Error('single.mjs: an import, a linked file or a remote file is left')
 mkdirSync(dirname(out), { recursive: true })
 writeFileSync(out, html)
 console.log(`${out} ${(html.length / 1024).toFixed(1)} KB`)
