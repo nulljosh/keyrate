@@ -28,7 +28,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] CLOUDFLARE_API_TOKEN secret, then deploy on push
 
 ## 3.0.0: Online
-- [ ] Bests synced to your account (opt-in; storage format v2, hence the major)
+- [ ] Bests synced to your account (opt-in; storage format v2, hence the major). Built for the web in `web/sync.js` and hidden. Left: Joshua updates the privacy policy, try it against the live api, set `ON` to true, then the Apple app
 - [ ] Leaderboards, daily and weekly per mode
 - [ ] Profile and avatar (upload or a generated keycap)
 

@@ -84,9 +84,10 @@ button.danger { background: transparent; color: #d70015; border: 1px solid color
 
 <section id="v-me" hidden>
   <h1>Your account</h1>
-  <div class="who"><b id="me-email"></b><p>Your results still stay on this device. Syncing your bests to your account comes in a later update.</p></div>
+  <div class="who"><b id="me-email"></b><p id="me-about">Your results still stay on this device. Syncing your bests to your account comes in a later update.</p></div>
   <div class="row">
     <a href="/app"><button type="button" style="width:100%">Start typing</button></a>
+    <button type="button" class="ghost" id="sync" hidden>Sync my bests</button>
     <button type="button" class="ghost" id="out">Log out</button>
     <button type="button" class="danger" id="del">Delete account</button>
   </div>
@@ -98,6 +99,7 @@ button.danger { background: transparent; color: #d70015; border: 1px solid color
 
 <script type="module">
 import { createClient } from '/spark.js';
+import { ON, isSyncing, turnOn, turnOff } from '/sync.js';
 const sb = createClient('https://api.jaybulb.com');
 const $ = (id) => document.getElementById(id);
 const views = ['auth', 'forgot', 'reset', 'me'];
@@ -116,7 +118,7 @@ let mode = 'login', session = null, recovering = false;
 
 function route() {
   if (recovering) return show('reset');
-  if (session) { $('me-email').textContent = session.user?.email || 'Signed in'; return show('me'); }
+  if (session) { $('me-email').textContent = session.user?.email || 'Signed in'; if (ON) syncCard(); return show('me'); }
   const h = location.hash.slice(1);
   if (h === 'forgot') { $('email2').value = $('email').value; return show('forgot'); }
   mode = h === 'signup' ? 'signup' : 'login';
@@ -176,6 +178,20 @@ $('f-reset').addEventListener('submit', async (e) => {
   recovering = false; say('Password saved. You are logged in.', 'good'); route();
 });
 $('out').addEventListener('click', async () => { await sb.auth.signOut(); say('Logged out.'); location.hash = 'login'; });
+function syncCard() {
+  const on = isSyncing(localStorage, session.user);
+  $('sync').hidden = false; $('sync').textContent = on ? 'Stop syncing my bests' : 'Sync my bests';
+  $('me-about').textContent = on
+    ? 'Your best speeds are saved to your account. Everything else stays on this device. If you stop, they are removed from your account and stay here.'
+    : 'Your results stay on this device. Turn on sync to save your best speeds to your account and see them in your other browsers. Nothing else is sent.';
+}
+$('sync').addEventListener('click', async () => {
+  const on = isSyncing(localStorage, session.user);
+  $('sync').disabled = true; say(on ? 'Stopping...' : 'Syncing...');
+  const r = await (on ? turnOff : turnOn)(sb.auth, localStorage);
+  $('sync').disabled = false; route();
+  say(r.error ? human(r.error) : on ? 'Sync is off. Your bests are off your account.' : 'Sync is on. Your bests are saved to your account.', r.error ? 'bad' : 'good');
+});
 let armed = 0; // two taps to delete, no browser dialog
 $('del').addEventListener('click', async () => {
   if (Date.now() - armed > 4000) { armed = Date.now(); $('del').textContent = 'Tap again to delete for good'; setTimeout(() => ($('del').textContent = 'Delete account'), 4000); return; }

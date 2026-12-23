@@ -331,7 +331,7 @@ function showResult() {
     : (k === 'time' ? n + 's' : tr('words', { n })) + (kind === 'drill' ? ' · ' + tr('drillFirst') : '') + (list !== 1000 ? ' · ' + tr('top', { n: list === 5000 ? '5k' : list }) : '')
   const key = `best:${k}:${k === 'quote' ? 1 : n}${sized && list !== 1000 ? ':' + list : ''}${lang === 'en' ? '' : ':' + lang}` // every list and language keeps its own best
   const counts = !session.pasted && !opts.stopErr && kind !== 'custom' && kind !== 'lesson' // stop on error makes accuracy 100%, so it cannot set a best
-  let best = 0; try { best = +localStorage.getItem(key) || 0; if (counts && s.wpm > best) localStorage.setItem(key, best = s.wpm) } catch {}
+  let best = 0; try { best = +localStorage.getItem(key) || 0; if (counts && s.wpm > best) { localStorage.setItem(key, best = s.wpm); sync() } } catch {}
   const why = session.pasted ? 'noPaste' : kind === 'custom' ? 'noCustom' : opts.stopErr ? 'noStop' : ''
   $('#best').textContent = [tr('best', { n: best }), label, why && tr(why)].filter(Boolean).join(' · ')
   $('#guide').hidden = $('#guideText').hidden = true
@@ -354,6 +354,9 @@ function showResult() {
   hint.innerHTML = tr('again', KEYS)
   $('#srResult').textContent = tr('said', { wpm: s.wpm, acc: s.accuracy, keys: session.keyAccuracy, label, best, missed: missLine(top).replaceAll(' · ', ', ') })
 }
+
+// Bests go to the account only if that was turned on at /account/; nothing is fetched otherwise. See sync.js.
+async function sync() { try { if (WHOLE && navigator.onLine && localStorage.getItem('sync')) await (await import('../sync.js')).syncNow() } catch {} }
 
 // The last 20 runs and the keys missed across them, in this browser only.
 const RUNS = 20
@@ -492,7 +495,7 @@ $('#modes').addEventListener('keydown', e => {
 addEventListener('resize', () => session && !session.done && render())
 // embedded on the landing: tell the page how tall the test is so the frame fits it
 if (parent !== window) new ResizeObserver(() => parent.postMessage({ keyrate: 'height', h: Math.ceil($('#stage').getBoundingClientRect().height) + 64 }, location.origin)).observe($('#stage'))
-label(); reset()
+label(); reset(); sync()
 if (lang !== 'en' || list === 5000) change()
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('/sw.js').catch(() => {}) // offline, see sw.js
 </script>
