@@ -36,12 +36,17 @@ jobs:
         working-directory: kmp
 
   # The Swift port (iPhone, iPad, Mac) and the terminal app against the same vectors.
+  # An Intel Mac: GitHub is short of its Apple silicon ones, and these start within the hour. No simulator, so nothing is lost.
   swift:
-    runs-on: macos-15
-    timeout-minutes: 25
+    runs-on: macos-15-intel
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen
+      - name: XcodeGen, ready built (Homebrew would compile it on Intel)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"; echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - run: xcodegen generate -q && xcodebuild test -quiet -scheme Keyrate -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
         working-directory: apple
       - run: swift build -c release
