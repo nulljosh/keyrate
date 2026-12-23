@@ -1,9 +1,20 @@
 name = "keyrate"
 compatibility_date = "2025-01-01"
+main = "server/worker.js"
 
 [assets]
 directory = "./web"
 not_found_handling = "404-page"
+binding = "ASSETS"
+
+# Live races (server/worker.js)
+[[durable_objects.bindings]]
+name = "RACES"
+class_name = "Races"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Races"]
 
 [[routes]]
 pattern = "keyrate.jaybulb.com"
