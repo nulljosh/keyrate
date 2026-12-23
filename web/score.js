@@ -95,6 +95,16 @@ export function mergeMisses(saved, run) {
   return out
 }
 
+// Bests, storage format v2: one `bests` item, { v: 2, bests: { 'time:60': 82 } }. Format v1 kept an item per mode
+// (`best:time:60`); those are still read and never removed, and the higher number wins.
+export function readBests(store) {
+  const out = {}
+  const add = (k, v) => { if (+v > (out[k] || 0)) out[k] = +v }
+  for (let i = 0; i < store.length; i++) { const k = store.key(i); if (k.startsWith('best:')) add(k.slice(5), store.getItem(k)) }
+  try { for (const [k, v] of Object.entries(JSON.parse(store.getItem('bests'))?.bests || {})) add(k, v) } catch {}
+  return out
+}
+
 // Misses added up over saved runs, every run counting the same: the history's "keys you miss".
 export function sumMisses(runs) {
   const out = {}

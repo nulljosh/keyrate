@@ -178,7 +178,7 @@
 
 <script type="module">
 import { Session, hasError } from '../session.js'
-import { FINGER, lessonPool, topMisses, sumMisses, KEY_ROWS, drillPool, mergeMisses, weakKeys, seenKeys } from '../score.js'
+import { FINGER, lessonPool, topMisses, sumMisses, KEY_ROWS, drillPool, mergeMisses, weakKeys, seenKeys, readBests } from '../score.js'
 import { WORDS, QUOTES } from '../words.js'
 import { LANGS, UI, fill } from '../lang.js'
 
@@ -329,9 +329,9 @@ function showResult() {
   const sized = k === 'time' || k === 'words', row = tr('rows')[stage]
   const label = k === 'lesson' ? tr('lessonOf', { n: stage + 1, row }) : k === 'custom' ? tr('customText') : k === 'quote' || k === 'drill' ? tr(k)
     : (k === 'time' ? n + 's' : tr('words', { n })) + (kind === 'drill' ? ' · ' + tr('drillFirst') : '') + (list !== 1000 ? ' · ' + tr('top', { n: list === 5000 ? '5k' : list }) : '')
-  const key = `best:${k}:${k === 'quote' ? 1 : n}${sized && list !== 1000 ? ':' + list : ''}${lang === 'en' ? '' : ':' + lang}` // every list and language keeps its own best
+  const key = `${k}:${k === 'quote' ? 1 : n}${sized && list !== 1000 ? ':' + list : ''}${lang === 'en' ? '' : ':' + lang}` // every list and language keeps its own best
   const counts = !session.pasted && !opts.stopErr && kind !== 'custom' && kind !== 'lesson' // stop on error makes accuracy 100%, so it cannot set a best
-  let best = 0; try { best = +localStorage.getItem(key) || 0; if (counts && s.wpm > best) localStorage.setItem(key, best = s.wpm) } catch {}
+  let best = 0; try { const bests = readBests(localStorage); best = bests[key] || 0; if (counts && s.wpm > best) { bests[key] = best = s.wpm; localStorage.setItem('bests', JSON.stringify({ v: 2, bests })) } } catch {}
   const why = session.pasted ? 'noPaste' : kind === 'custom' ? 'noCustom' : opts.stopErr ? 'noStop' : ''
   $('#best').textContent = [tr('best', { n: best }), label, why && tr(why)].filter(Boolean).join(' · ')
   $('#guide').hidden = $('#guideText').hidden = true
