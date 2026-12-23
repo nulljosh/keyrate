@@ -39,6 +39,7 @@ button.danger { background: transparent; color: #d70015; border: 1px solid color
 .msg { min-height: 1.5em; font-size: .9375rem; margin-top: 16px; }
 .msg.bad { color: #d70015; } .msg.good { color: var(--miss-ink); }
 .who { padding: 18px; border-radius: 16px; background: var(--bg2); margin-bottom: 20px; }
+.cap { display: block; margin-bottom: 12px; }
 .who b { display: block; word-break: break-all; }
 .who p { color: var(--text2); font-size: .9375rem; margin-top: 6px; }
 .row { display: grid; gap: 10px; }
@@ -84,7 +85,10 @@ button.danger { background: transparent; color: #d70015; border: 1px solid color
 
 <section id="v-me" hidden>
   <h1>Your account</h1>
-  <div class="who"><b id="me-email"></b><p>Your results still stay on this device. Syncing your bests to your account comes in a later update.</p></div>
+  <div class="who">
+    <svg class="cap" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect id="cap-side" x="2" y="2" width="60" height="60" rx="14"/><rect id="cap-top" x="9" y="6" width="46" height="46" rx="10"/><text id="cap-key" x="32" y="29" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="650" fill="#fff"></text></svg>
+    <b id="me-email"></b><p>Your results still stay on this device. Syncing your bests to your account comes in a later update.</p>
+  </div>
   <div class="row">
     <a href="/app"><button type="button" style="width:100%">Start typing</button></a>
     <button type="button" class="ghost" id="out">Log out</button>
@@ -114,9 +118,17 @@ const human = (e) => {
 };
 let mode = 'login', session = null, recovering = false;
 
+// The avatar is a keycap made from the email: its first letter, in a teal-to-blue shade. Nothing is stored or uploaded.
+function keycap(email) {
+  const hue = 185 + [...email].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 0) % 45;
+  $('cap-side').setAttribute('fill', `hsl(${hue} 70% 22%)`);
+  $('cap-top').setAttribute('fill', `hsl(${hue} 70% 32%)`);
+  $('cap-key').textContent = (email.match(/[\p{L}\p{N}]/u)?.[0] || 'K').toUpperCase();
+}
+
 function route() {
   if (recovering) return show('reset');
-  if (session) { $('me-email').textContent = session.user?.email || 'Signed in'; return show('me'); }
+  if (session) { $('me-email').textContent = session.user?.email || 'Signed in'; keycap(session.user?.email || ''); return show('me'); }
   const h = location.hash.slice(1);
   if (h === 'forgot') { $('email2').value = $('email').value; return show('forgot'); }
   mode = h === 'signup' ? 'signup' : 'login';
