@@ -85,10 +85,9 @@ button.danger { background: transparent; color: #d70015; border: 1px solid color
 
 <section id="v-me" hidden>
   <h1>Your account</h1>
-  <div class="who"><span class="cap" id="me-cap" aria-hidden="true"></span><b id="me-email"></b><p id="sync-note">Your results still stay on this device. Syncing your bests to your account comes in a later update.</p></div>
+  <div class="who"><span class="cap" id="me-cap" aria-hidden="true"></span><b id="me-email"></b><p>Your results still stay on this device. Syncing your bests to your account comes in a later update.</p></div>
   <div class="row">
     <a href="/app"><button type="button" style="width:100%">Start typing</button></a>
-    <button type="button" class="ghost" id="sync" hidden>Sync my bests</button>
     <button type="button" class="ghost" id="out">Log out</button>
     <button type="button" class="danger" id="del">Delete account</button>
   </div>
@@ -100,7 +99,6 @@ button.danger { background: transparent; color: #d70015; border: 1px solid color
 
 <script type="module">
 import { createClient } from '/spark.js';
-import { SYNC_OPEN, isOn, turnOn, turnOff, syncBests } from '/sync.js';
 const sb = createClient('https://api.jaybulb.com');
 const $ = (id) => document.getElementById(id);
 const views = ['auth', 'forgot', 'reset', 'me'];
@@ -123,14 +121,6 @@ function route() {
     const email = session.user?.email;
     $('me-email').textContent = email || 'Signed in';
     $('me-cap').textContent = (email || 'K')[0].toUpperCase(); // the avatar: a keycap drawn here, nothing uploaded or stored
-    if (SYNC_OPEN) {
-      const on = isOn(localStorage, session.user);
-      $('sync').hidden = false;
-      $('sync').textContent = on ? 'Stop syncing' : 'Sync my bests';
-      $('sync-note').textContent = on
-        ? 'Your best speed for each mode is saved to your account. If you stop, the saved copy stays until you delete your account.'
-        : 'Your results stay on this device. Turn on syncing to save your best speed for each mode to your account.';
-    }
     return show('me');
   }
   const h = location.hash.slice(1);
@@ -190,15 +180,6 @@ $('f-reset').addEventListener('submit', async (e) => {
   busy(e.target, false);
   if (r.error) return say(human(r.error), 'bad');
   recovering = false; say('Password saved. You are logged in.', 'good'); route();
-});
-$('sync').addEventListener('click', async () => {
-  if (isOn(localStorage, session.user)) { turnOff(localStorage); route(); return say('Syncing is off in this browser.'); }
-  $('sync').disabled = true; say('Syncing your bests...');
-  const r = await syncBests(sb, localStorage);
-  $('sync').disabled = false;
-  if (r.error) return say(human(r.error), 'bad');
-  if (!session) return; // logged out while it ran
-  turnOn(localStorage, session.user); route(); say('Your bests are synced.', 'good');
 });
 $('out').addEventListener('click', async () => { await sb.auth.signOut(); say('Logged out.'); location.hash = 'login'; });
 let armed = 0; // two taps to delete, no browser dialog

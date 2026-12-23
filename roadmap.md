@@ -28,7 +28,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] CLOUDFLARE_API_TOKEN secret, then deploy on push
 
 ## 3.0.0: Online
-- [ ] Bests synced to your account (opt-in; storage format v2, hence the major). Format v2 and the opt-in upload are in on the web, but the switch is hidden (`SYNC_OPEN` in `web/sync.js`). Still to do: the privacy policy, which says results are not uploaded (Joshua's words), a try against the live api.jaybulb.com, then show the switch; after that the Apple apps
+- [ ] Bests synced to your account (opt-in; storage format v2, hence the major). Format v2 is in on the web; still to do: the opt-in upload, and the privacy policy, which says results are not uploaded
 - [ ] Leaderboards, daily and weekly per mode
 - [ ] Profile and avatar (upload or a generated keycap)
 

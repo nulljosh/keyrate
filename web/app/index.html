@@ -331,7 +331,7 @@ function showResult() {
     : (k === 'time' ? n + 's' : tr('words', { n })) + (kind === 'drill' ? ' · ' + tr('drillFirst') : '') + (list !== 1000 ? ' · ' + tr('top', { n: list === 5000 ? '5k' : list }) : '')
   const key = `${k}:${k === 'quote' ? 1 : n}${sized && list !== 1000 ? ':' + list : ''}${lang === 'en' ? '' : ':' + lang}` // every list and language keeps its own best
   const counts = !session.pasted && !opts.stopErr && kind !== 'custom' && kind !== 'lesson' // stop on error makes accuracy 100%, so it cannot set a best
-  let best = 0; try { const bests = readBests(localStorage); best = bests[key] || 0; if (counts && s.wpm > best) { bests[key] = best = s.wpm; localStorage.setItem('bests', JSON.stringify({ v: 2, bests })); sync() } } catch {}
+  let best = 0; try { const bests = readBests(localStorage); best = bests[key] || 0; if (counts && s.wpm > best) { bests[key] = best = s.wpm; localStorage.setItem('bests', JSON.stringify({ v: 2, bests })) } } catch {}
   const why = session.pasted ? 'noPaste' : kind === 'custom' ? 'noCustom' : opts.stopErr ? 'noStop' : ''
   $('#best').textContent = [tr('best', { n: best }), label, why && tr(why)].filter(Boolean).join(' · ')
   $('#guide').hidden = $('#guideText').hidden = true
@@ -353,13 +353,6 @@ function showResult() {
   wordsEl.classList.add('blur'); result.classList.add('show'); live.textContent = session.elapsed
   hint.innerHTML = tr('again', KEYS)
   $('#srResult').textContent = tr('said', { wpm: s.wpm, acc: s.accuracy, keys: session.keyAccuracy, label, best, missed: missLine(top).replaceAll(' · ', ', ') })
-}
-
-// Bests go to your account only if you turned that on there (sync.js); one sync at a time, and offline waits for the next one.
-let syncing = Promise.resolve()
-function sync() {
-  try { if (!WHOLE || !navigator.onLine || !localStorage.getItem('sync')) return } catch { return }
-  syncing = syncing.then(() => import('../sync.js')).then(m => m.autoSync()).catch(() => {})
 }
 
 // The last 20 runs and the keys missed across them, in this browser only.
@@ -499,7 +492,7 @@ $('#modes').addEventListener('keydown', e => {
 addEventListener('resize', () => session && !session.done && render())
 // embedded on the landing: tell the page how tall the test is so the frame fits it
 if (parent !== window) new ResizeObserver(() => parent.postMessage({ keyrate: 'height', h: Math.ceil($('#stage').getBoundingClientRect().height) + 64 }, location.origin)).observe($('#stage'))
-label(); reset(); sync()
+label(); reset()
 if (lang !== 'en' || list === 5000) change()
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('/sw.js').catch(() => {}) // offline, see sw.js
 </script>

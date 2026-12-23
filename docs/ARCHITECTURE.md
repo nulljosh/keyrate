@@ -22,7 +22,7 @@ The page starts with the 1,000 English words. Picking the 5k list or another lan
 | `web/words/` | The other 4,000 English words, and Spanish, French, German and Portuguese. Each file names its source novels. |
 | `web/lang.js` | Every label, in five languages. |
 | `web/account/index.html`, `spark.js` | Optional account at api.jaybulb.com. |
-| `web/sync.js` | Opt-in syncing of bests to the account. Hidden until the privacy policy covers it. |
+| `web/sync.js` | Opt-in syncing of bests to the account. Not wired up yet: nothing imports it. |
 | `web/sw.js` | Offline: network first, cache when there is none. |
 | `web/help.html`, `privacy.html` | Help and privacy. |
 

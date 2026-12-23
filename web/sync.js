@@ -1,11 +1,7 @@
 // Bests in your account, opt-in. They sit in the account's own data under `keyrate`, in the v2 format score.js reads,
 // so deleting the account deletes them. Only the best per mode goes up: no runs, no missed keys, nothing typed.
+// Nothing imports this yet: the account page has no switch, and the test page does not upload.
 import { readBests } from './score.js'
-import { createClient } from './spark.js'
-
-// The switch on the account page stays hidden until docs/PRIVACY.md and web/privacy.html say bests can be uploaded
-// (today they say results are not). Turn this on in the same change as those words.
-export const SYNC_OPEN = false
 
 // Opt-in is per browser and per account: `sync` holds the id of the account that turned it on.
 const who = user => String(user?.id || user?.email || '')
@@ -35,10 +31,4 @@ export async function syncBests(sb, store) {
   const r = await sb.auth.updateUser({ data: { ...user.user_metadata, keyrate: { v: 2, bests } } })
   if (r.error) return { error: r.error }
   return { error: adds(bests, r.data.user?.user_metadata?.keyrate?.bests) ? new Error('Your bests were not saved') : null }
-}
-
-// The test page calls this on load and after a new best. A new client each time, so a log out in another tab counts.
-export async function autoSync(store = localStorage) {
-  const sb = createClient('https://api.jaybulb.com'), { data: { session } } = await sb.auth.getSession()
-  if (isOn(store, session?.user)) await syncBests(sb, store)
 }
