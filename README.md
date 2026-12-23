@@ -32,7 +32,7 @@ A typing test that shows you which keys slow you down. Free at [keyrate.jaybulb.
 | Where | Folder | Status |
 |---|---|---|
 | Web | `web/` | Live, 2.4.0 |
-| iPhone, iPad, Mac | `apple/` | 2.6.0 next, 2.2.0 on the App Store |
+| iPhone, iPad, Mac | `apple/` | 2.6.0 next, [2.2.0 on the App Store](https://apps.apple.com/app/id6830043245) |
 | Android, Windows, Linux | `kmp/` | Builds, not released |
 | Terminal | `tui/` | Builds |
 
