@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const t=localStorage.getItem("keyrate.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- not linked from the site until the privacy policy covers races -->
+<title>Keyrate race</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/vendor/tokens.css">
+<link rel="stylesheet" href="/palette.css?v=6">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  body { margin: 0; background: var(--bg, #fafafa); color: var(--text, #111); font-family: var(--font-body, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif); }
+  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.5rem; }
+  a { color: inherit; }
+  h1 { font-size: 1.5rem; }
+  #text { font-size: 1.5rem; line-height: 1.6; }
+  #done { color: var(--text2, #666); } #text u { text-underline-offset: .25em; }
+  textarea { font: inherit; font-size: 1.1rem; width: 100%; box-sizing: border-box; padding: .6rem; border-radius: 10px; border: 1px solid var(--border, #ddd); background: transparent; color: inherit; resize: none; }
+  textarea.wrong { border-color: var(--miss, #007aff); }
+  ul { list-style: none; padding: 0; font-variant-numeric: tabular-nums; }
+  progress { width: 100%; accent-color: var(--miss, #007aff); }
+  button { font: inherit; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--border, #ddd); background: transparent; color: inherit; cursor: pointer; }
+</style>
+</head>
+<body><main>
+<p><a href="/">Keyrate</a></p>
+<h1>Race</h1>
+<p id="status" role="status">Connecting.</p>
+<p id="text"><span id="done"></span><u id="next"></u><span id="rest"></span></p>
+<textarea id="typed" rows="3" aria-label="Type the text shown" aria-describedby="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<ul id="players"></ul>
+<button id="again">New race</button>
+</main>
+<script type="module">
+// The server (worker/index.js) picks the room and the text and runs the clock. Only the count of correct characters is sent.
+const $ = s => document.querySelector(s)
+const typed = $('#typed'), status = $('#status')
+let ws, text = '', startsAt = 0, sent = 0, me, players = [], closed = ''
+
+const on = () => !closed && startsAt > 0 && Date.now() >= startsAt
+// phones swap in curly quotes; the text has straight ones
+const plain = s => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+const right = () => { const v = plain(typed.value), t = plain(text); let n = 0; while (n < v.length && n < t.length && v[n] === t[n]) n++; return n }
+
+function say() {
+  const mine = players.find(p => p.id === me)
+  const s = closed || (mine?.place ? `You finished ${['1st', '2nd', '3rd', '4th', '5th'][mine.place - 1]} at ${mine.wpm} wpm.`
+    : !text ? 'Connecting.' : !startsAt ? 'Waiting for another player.'
+    : on() ? 'Go.' : `Starting in ${Math.ceil((startsAt - Date.now()) / 1000)}.`)
+  if (status.textContent !== s) status.textContent = s
+}
+
+function draw() {
+  const n = right()
+  $('#done').textContent = text.slice(0, n); $('#next').textContent = text.slice(n, n + 1); $('#rest').textContent = text.slice(n + 1)
+  typed.classList.toggle('wrong', typed.value.length > n)
+  $('#players').replaceChildren(...players.map((p, i) => {
+    const li = document.createElement('li'), bar = document.createElement('progress'), name = p.id === me ? 'You' : `Player ${i + 1}`
+    bar.max = text.length; bar.value = p.chars; bar.setAttribute('aria-label', name)
+    li.append(`${name}: ${p.wpm} wpm${p.place ? `, place ${p.place}` : ''}`, bar)
+    return li
+  }))
+  say()
+}
+
+function join() {
+  ws?.close()
+  text = closed = ''; startsAt = sent = 0; players = []; typed.value = ''; typed.readOnly = false
+  const socket = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/race/ws`)
+  socket.onmessage = e => {
+    if (socket !== ws) return
+    const m = JSON.parse(e.data)
+    ;({ text, players, you: me } = m)
+    startsAt = m.startsIn === null ? 0 : Date.now() + m.startsIn
+    draw()
+  }
+  socket.onclose = () => {
+    if (socket !== ws) return
+    closed = text ? 'This race is over.' : 'Could not connect. Try a new race.'
+    typed.readOnly = true; say()
+  }
+  draw(); typed.focus()
+}
+
+typed.addEventListener('input', () => {
+  if (!on()) { typed.value = ''; return }
+  const n = right()
+  if (n > sent) ws.send(JSON.stringify({ chars: sent = n }))
+  if (n === text.length) typed.readOnly = true
+  draw()
+})
+for (const type of ['paste', 'drop']) typed.addEventListener(type, e => e.preventDefault())
+typed.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault() })
+$('#again').addEventListener('click', join)
+setInterval(say, 200) // the countdown
+join()
+</script>
+</body>
+</html>
