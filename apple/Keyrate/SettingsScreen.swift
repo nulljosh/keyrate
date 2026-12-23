@@ -87,10 +87,15 @@ private struct AccountCard: View {
     private static let otherSignIns = false
 
     private func signedIn(_ who: String) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        let cap = RoundedRectangle(cornerRadius: 7, style: .continuous)
+        return VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 12) {
-                Text(String(who.prefix(1)).uppercased()).font(.system(.title3, weight: .semibold)).foregroundStyle(.white)
-                    .frame(width: 40, height: 40).background(p.bad, in: Circle())
+                // the avatar: a keycap drawn here, as on the website; nothing uploaded or stored
+                Text(String(who.prefix(1)).uppercased()).font(.system(.title3, weight: .bold)).foregroundStyle(p.text)
+                    .frame(width: 40, height: 40).background(p.bg, in: cap)
+                    .overlay(cap.stroke(p.dim.opacity(0.25)))
+                    .background(cap.fill(p.dim.opacity(0.25)).offset(y: 3))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(who).font(.system(.subheadline, weight: .semibold)).foregroundStyle(p.text)
                     Text("Your results stay on this device. Syncing bests comes later.").font(.footnote).foregroundStyle(p.dim)
