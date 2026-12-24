@@ -11,7 +11,6 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] Sign in with Apple entitlement (needs Joshua's team signing)
 - [ ] jaybulb-api: GitHub OAuth
 - [ ] GitHub releases: a notarized Mac .dmg each tag (needs Joshua's signing secrets; the README and landing link to the App Store)
-- [ ] Real iPhone walk upstairs: keyboard, autocorrect off, rotation, VoiceOver
 
 ## 2.6.0: Keyrate Pro
 - [ ] Drill and the heat map behind Pro, tested and submitted. Before submitting: the App Privacy label must add email for accounts (it says Data Not Collected), and the review notes must stop saying there are no network calls
