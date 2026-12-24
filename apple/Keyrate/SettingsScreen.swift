@@ -130,8 +130,8 @@ private struct AccountCard: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(signingUp ? "Sign up with Apple" : "Sign in with Apple")
                 HStack(spacing: 8) {
-                    GlassButton("Google", icon: "g.circle", p: p, soon: true) {}
-                    GlassButton("GitHub", icon: "chevron.left.forwardslash.chevron.right", p: p, soon: true) {}
+                    GlassButton("Google", icon: "g.circle", p: p) { startWeb("google", "Signed in with Google") }
+                    GlassButton("GitHub", icon: "chevron.left.forwardslash.chevron.right", p: p) { startWeb("github", "Signed in with GitHub") }
                 }
             }
 
@@ -219,6 +219,23 @@ private struct AccountCard: View {
         }
     }
 
+    @State private var webFlow: WebFlow?
+    private func startWeb(_ provider: String, _ label: String) {
+        var c = URLComponents(string: "https://api.jaybulb.com/auth/authorize")!
+        c.queryItems = [URLQueryItem(name: "provider", value: provider), URLQueryItem(name: "redirect_to", value: "keyrate://sign-in")]
+        let flow = WebFlow()
+        webFlow = flow
+        flow.run(c.url!) { result in
+            switch result {
+            case .success(let callback):
+                Task { do { try await account.signInWithOAuth(callback: callback, label: label); message = nil } catch { say(error.localizedDescription, bad: true) } }
+            case .failure(let e):
+                if e is CancellationError { return }
+                say("Sign in isn't available on this device right now. Use email instead.", bad: true)
+            }
+        }
+    }
+
     private func reset() {
         Task {
             do { try await account.resetPassword(email: email.trimmingCharacters(in: .whitespaces)); say("If there is an account for that email, a reset link is on its way.") }
@@ -245,6 +262,28 @@ private final class AppleFlow: NSObject, ASAuthorizationControllerDelegate, ASAu
     func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization a: ASAuthorization) { done(.success(a)) }
     func authorizationController(controller: ASAuthorizationController, didCompleteWithError e: Error) { done(.failure(e)) }
     func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+        #if os(macOS)
+        NSApp.keyWindow ?? NSApp.windows.first ?? ASPresentationAnchor()
+        #else
+        UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first ?? ASPresentationAnchor()
+        #endif
+    }
+}
+
+/// Runs one Google or GitHub sign-in in the system web sheet and hands back the keyrate:// callback; held in state until it finishes.
+private final class WebFlow: NSObject, ASWebAuthenticationPresentationContextProviding {
+    private var session: ASWebAuthenticationSession?
+    func run(_ url: URL, done: @escaping (Result<URL, Error>) -> Void) {
+        let s = ASWebAuthenticationSession(url: url, callbackURLScheme: "keyrate") { callback, error in
+            if let callback { return done(.success(callback)) }
+            let failure: Error = (error as? ASWebAuthenticationSessionError)?.code == .canceledLogin ? CancellationError() : (error ?? CancellationError())
+            done(.failure(failure))
+        }
+        s.presentationContextProvider = self
+        session = s
+        s.start()
+    }
+    func presentationAnchor(for _: ASWebAuthenticationSession) -> ASPresentationAnchor {
         #if os(macOS)
         NSApp.keyWindow ?? NSApp.windows.first ?? ASPresentationAnchor()
         #else
