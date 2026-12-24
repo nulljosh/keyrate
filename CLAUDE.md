@@ -9,7 +9,7 @@ Typing test that finds the keys you keep missing. One page, no build. Live at ke
 - Roadmap: `roadmap.md`, steps v11 to v100
 
 ## Keyrate Pro (Apple apps, from 2.6.0)
-`AppPro.swift` is the same file in every app; `KeyratePro.swift` has this app's words. Pro: drill and the heat map. Keep `apple/UITests/Keyrate.storekit` the same as App Store Connect. Apple, Google and GitHub sign-in stay hidden (`otherSignIns`) until they work. Money: `docs/MONEY.md`.
+`AppPro.swift` is the same file in every app; `KeyratePro.swift` has this app's words. Pro: drill and the heat map. Keep `apple/UITests/Keyrate.storekit` the same as App Store Connect. Apple (`appleSignIn`), Google and GitHub (`otherSignIns`) sign-in stay hidden until they work. Money: `docs/MONEY.md`.
 
 ## The loop
 

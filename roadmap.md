@@ -8,7 +8,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 
 ## 2.5.0: Mac and iPhone (shipped 2026-11-19; App Store and signing items wait on Joshua's Mac)
 - [ ] Google and GitHub sign-in (OAuth apps under Joshua's accounts, GitHub OAuth in jaybulb-api)
-- [ ] Sign in with Apple entitlement (needs Joshua's team signing)
+- [ ] Sign in with Apple entitlement (needs Joshua's team signing), then set `appleSignIn` to true in `SettingsScreen.swift`. The sign-in code is in
 - [ ] jaybulb-api: GitHub OAuth
 - [ ] GitHub releases: a notarized Mac .dmg each tag (needs Joshua's signing secrets; the README and landing link to the App Store)
 - [ ] Real iPhone walk upstairs: keyboard, autocorrect off, rotation, VoiceOver

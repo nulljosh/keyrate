@@ -84,6 +84,9 @@ private struct AccountCard: View {
         .background(p.chip, in: RoundedRectangle(cornerRadius: 20))
     }
 
+    /// Turn on once the app is signed with the Sign in with Apple entitlement; without it every request fails.
+    private static let appleSignIn = false
+    /// Google and GitHub, which have no sign-in code yet.
     private static let otherSignIns = false
 
     private func signedIn(_ who: String) -> some View {
@@ -118,9 +121,9 @@ private struct AccountCard: View {
             .padding(4).background(p.bg.opacity(0.6), in: Capsule())
 
             // Apple, Google, GitHub: hidden until they work. App Review rejects buttons that don't (2.1).
-            if Self.otherSignIns { VStack(spacing: 8) {
+            if Self.appleSignIn || Self.otherSignIns { VStack(spacing: 8) {
                 // Our own capsule, full width like the rest (the stock button won't stretch on macOS 13); same request
-                Button { startApple() } label: {
+                if Self.appleSignIn { Button { startApple() } label: {
                     HStack(spacing: 6) { Image(systemName: "applelogo"); Text(signingUp ? "Sign up with Apple" : "Sign in with Apple").fontWeight(.semibold) }
                         .font(.subheadline).foregroundStyle(scheme == .dark ? Color.black : Color.white)
                         .frame(maxWidth: .infinity, minHeight: 40)
@@ -128,11 +131,11 @@ private struct AccountCard: View {
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(signingUp ? "Sign up with Apple" : "Sign in with Apple")
-                HStack(spacing: 8) {
+                .accessibilityLabel(signingUp ? "Sign up with Apple" : "Sign in with Apple") }
+                if Self.otherSignIns { HStack(spacing: 8) {
                     GlassButton("Google", icon: "g.circle", p: p, soon: true) {}
                     GlassButton("GitHub", icon: "chevron.left.forwardslash.chevron.right", p: p, soon: true) {}
-                }
+                } }
             }
 
             HStack { line; Text("or with email").font(.caption).foregroundStyle(p.dim); line } }
