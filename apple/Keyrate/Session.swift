@@ -114,6 +114,8 @@ final class Session {
     @discardableResult
     func setText(_ text: String, nowMs: Int64) -> Bool {
         if done { return false }
+        // The iPhone keyboard's smart punctuation curls apostrophes; the words use straight ones.
+        let text = text.replacingOccurrences(of: "’", with: "'").replacingOccurrences(of: "‘", with: "'")
         let p = text.split(separator: " ", omittingEmptySubsequences: false).map(String.init)
         let c = min(p.count, typed.count) - 1 // words that must be untouched
         guard p.count <= target.count || (p.count == target.count + 1 && p.last!.isEmpty),

@@ -70,8 +70,16 @@ compose.desktop {
             description = "A typing test that shows which keys you miss."
             // Made from brand/icon-1024.png: a rounded tile on Apple's 824 point grid for the Mac, a fuller one elsewhere.
             macOS { iconFile.set(project.file("icons/Keyrate.icns")) }
-            windows { iconFile.set(project.file("icons/Keyrate.ico")) }
-            linux { iconFile.set(project.file("icons/Keyrate.png")) }
+            // Both default to no launcher: without these the app installs but is missing from the Start menu and the Linux app list.
+            windows {
+                iconFile.set(project.file("icons/Keyrate.ico"))
+                menu = true
+                menuGroup = "Keyrate"
+            }
+            linux {
+                iconFile.set(project.file("icons/Keyrate.png"))
+                shortcut = true
+            }
         }
     }
 }

@@ -94,6 +94,16 @@ final class SessionTests: XCTestCase {
         XCTAssertEqual(s.typed, [a, b, ""])
     }
 
+    func testCurlyApostrophesFromThePhoneKeyboardCount() {
+        for typed in ["don’t", "don‘t"] {
+            let s = Session(mode: Mode(kind: .words, n: 1), pool: ["don't"])
+            XCTAssertTrue(s.setText(typed, nowMs: 1_000))
+            XCTAssertEqual(s.text, "don't")
+            XCTAssertTrue(s.done)
+            XCTAssertEqual(s.keyAccuracy, 100)
+        }
+    }
+
     func testTimedRunStopsAtNSecondsAndScoresOnN() {
         let s = Session(mode: Mode(kind: .time, n: 15), dice: .seeded(3))
         typeAll(s, Array(s.target.prefix(10)))
