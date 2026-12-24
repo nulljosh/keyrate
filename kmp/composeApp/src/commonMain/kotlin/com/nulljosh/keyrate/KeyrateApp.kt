@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -65,6 +66,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
@@ -135,6 +137,7 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
         }
     }
     val done = rev.let { session.done }
+    LaunchedEffect(done) { if (done) keyboard?.hide() } // the soft keyboard would cover the result
     LaunchedEffect(done) { if (done) best = if (session.pasted) (store.get(mode.key)?.toIntOrNull() ?: 0) else recordRun(store, mode, session.result!!.wpm) }
 
     val lineHeight = 42.sp
@@ -181,7 +184,8 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
                 // the input holds every word typed; a refused edit puts the old text back
                 if (!session.done) {
                     session.setText(nv.text, nowMs())
-                    field = TextFieldValue(session.text, TextRange(session.text.length))
+                    // Keep the soft keyboard's composing range: dropping it restarts the keyboard's input on every key.
+                    field = TextFieldValue(session.text, TextRange(session.text.length), if (session.text == nv.text) nv.composition else null)
                     rev++
                 }
             },
@@ -193,7 +197,10 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
                 },
             textStyle = TextStyle(color = Color.Transparent),
             cursorBrush = SolidColor(Color.Transparent),
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Go),
+            // One line, so Enter on a soft keyboard is an action and never a wrong character in the word.
+            keyboardActions = KeyboardActions(onAny = { if (session.done) round++ }),
+            singleLine = true,
         )
         val result = session.result
         if (result != null) {
@@ -213,10 +220,10 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
                 MissedKeys(topMisses(session.misses), p)
                 Text("best $best wpm · ${if (mode.kind == Kind.Time) "${mode.n}s" else mode.label}", color = p.dim, fontSize = 14.sp)
                 Sparkline(runs(store), p)
-                Text("Enter restarts.", color = p.dim, fontSize = 13.sp)
+                Text("Tap restart or press Enter to go again.", color = p.dim, fontSize = 13.sp)
             }
         } else {
-            Text("Start typing. Tab restarts.", color = p.dim, fontSize = 14.sp, textAlign = TextAlign.Center)
+            Text("Start typing. Tap restart or press Tab to start over.", color = p.dim, fontSize = 14.sp, textAlign = TextAlign.Center)
         }
     }
 }
