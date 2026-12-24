@@ -58,6 +58,48 @@ final class PaywallTests: XCTestCase {
         waitFor("Drill: 25 words")
     }
 
+    /// The iPhone walk: typing lands as typed (autocorrect would make "teh" into "the"), a run survives turning the
+    /// phone, and VoiceOver gets the words left and the mode that is on.
+    func testTypingRotationAndVoiceOver() throws {
+        launch(["-shot", "typing"])
+        waitFor("Words to type")
+        XCTAssertTrue(try find("25 words").isSelected, "VoiceOver is not told which mode is on")
+        XCTAssertFalse(try find("50 words").isSelected, "VoiceOver is told the wrong mode is on")
+        picture("keyboard")
+        try typeWrongWord()
+
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(3)
+        picture("landscape")
+        let frame = try app.snapshot().frame
+        XCTAssertGreaterThan(frame.width, frame.height, "the app did not turn")
+        try typeWrongWord()
+    }
+
+    override func tearDown() async throws { XCUIDevice.shared.orientation = .portrait }
+
+    /// Types "teh " into the run: the field keeps it as typed, and the words read out move on by one.
+    private func typeWrongWord() throws {
+        let typed = try value("Type the words shown"), left = try value("Words to type")
+        app.typeText("teh ")
+        sleep(2)
+        XCTAssertEqual(try value("Type the words shown"), typed + "teh ")
+        XCTAssertEqual(try value("Words to type"), left.split(separator: " ").dropFirst().joined(separator: " "))
+    }
+
+    private func value(_ label: String) throws -> String {
+        try XCTUnwrap(find(label).value as? String, "\(label) has no value")
+    }
+
+    private func find(_ label: String) throws -> XCUIElementSnapshot {
+        func search(_ element: XCUIElementSnapshot) -> XCUIElementSnapshot? {
+            if element.label == label { return element }
+            for child in element.children { if let hit = search(child) { return hit } }
+            return nil
+        }
+        return try XCTUnwrap(search(app.snapshot()), "\(label) is not on the screen")
+    }
+
     private func launch(_ arguments: [String]) {
         app.terminate()
         app.launchArguments = arguments
