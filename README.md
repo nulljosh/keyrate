@@ -48,6 +48,13 @@ scripts/check.sh                   # node, Kotlin, Xcode and README links
 
 CI runs the web, Kotlin, Swift and terminal checks on every push. A pushed `vX.Y.Z` tag becomes a GitHub release. Deploy: `npx wrangler deploy`.
 
+Deploy on push is written but not switched on. To turn it on:
+
+1. In Cloudflare, make an API token from the "Edit Cloudflare Workers" template, limited to the account and the jaybulb.com zone.
+2. In the GitHub repo, under Settings, Secrets and variables, Actions, add it as `CLOUDFLARE_API_TOKEN`, and add the account ID as `CLOUDFLARE_ACCOUNT_ID`.
+3. Run the `deploy` workflow once by hand from the Actions tab and check the site.
+4. In `.github/workflows/deploy.yml`, add back the `workflow_run` line from the comment at the top, under `on:`. Each push to main then deploys once the tests pass.
+
 iPhone, iPad and Mac: `cd apple && xcodegen generate && open Keyrate.xcodeproj`. Android and desktop: `cd kmp && ./gradlew :composeApp:run`. Terminal: `swift run --package-path tui keyrate-tui`.
 
 ## Architecture
