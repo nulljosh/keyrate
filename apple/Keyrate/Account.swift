@@ -42,6 +42,22 @@ import SwiftUI
         self.email = s.user?.email ?? "Signed in with Apple"
     }
 
+    /// Google or GitHub sign-in: the web sheet (WebFlow in SettingsScreen) ends on keyrate://sign-in, and the server has
+    /// put the session in the URL fragment as access_token and refresh_token. Needs the server's /auth/authorize redirect
+    /// and the OAuth apps (Joshua's accounts) before the buttons are shown.
+    func signInWithOAuth(callback: URL, label: String) async throws {
+        let values = URLComponents(string: "?" + (callback.fragment ?? ""))?.queryItems ?? []
+        func value(_ name: String) -> String? { values.first { $0.name == name }?.value }
+        guard let access = value("access_token"), let refresh = value("refresh_token") else {
+            throw AccountError("Sign in didn't finish. Try again.")
+        }
+        let me = try? await call("/auth/user", nil, method: "GET", token: access)
+        let user = me.flatMap { try? JSONDecoder().decode(User.self, from: $0) }
+        let data = try JSONEncoder().encode(Session(access_token: access, refresh_token: refresh, user: user))
+        Keychain.write(keychainKey, data)
+        self.email = user?.email ?? label
+    }
+
     func resetPassword(email: String) async throws {
         _ = try await call("/auth/recover", ["email": email, "redirect_to": "https://keyrate.jaybulb.com/account/"])
     }
