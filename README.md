@@ -46,7 +46,7 @@ cd web && python3 -m http.server   # the site at localhost:8000
 scripts/check.sh                   # node, Kotlin, Xcode and README links
 ```
 
-CI runs the web, Kotlin, Swift and terminal checks on every push. A pushed `vX.Y.Z` tag becomes a GitHub release. Deploy: `npx wrangler deploy`.
+CI runs the web, Kotlin, Swift and terminal checks on every push. A pushed `vX.Y.Z` tag becomes a GitHub release. To add the signed Mac .dmg, check out the tag on the Mac that has the signing certificate and run `sh scripts/dmg.sh vX.Y.Z`. Deploy: `npx wrangler deploy`.
 
 Deploy on push is written but not switched on. To turn it on:
 

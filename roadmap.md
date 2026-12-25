@@ -10,7 +10,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] Google and GitHub sign-in (OAuth apps under Joshua's accounts, GitHub OAuth in jaybulb-api)
 - [ ] Sign in with Apple entitlement (needs Joshua's team signing), then set `appleSignIn` to true in `SettingsScreen.swift`. The sign-in code is in
 - [ ] jaybulb-api: GitHub OAuth
-- [ ] GitHub releases: a notarized Mac .dmg each tag (needs Joshua's signing secrets; the README and landing link to the App Store)
+- [ ] GitHub releases: a notarized Mac .dmg each tag (the README and landing link to the App Store; `scripts/dmg.sh` makes and attaches it, still to do: run it on Joshua's Mac, or add signing secrets so CI can)
 
 ## 2.6.0: Keyrate Pro
 - [ ] Drill and the heat map behind Pro, tested and submitted. Before submitting: the App Privacy label must add email for accounts (it says Data Not Collected), and the review notes must stop saying there are no network calls
