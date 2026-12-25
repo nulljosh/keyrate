@@ -34,6 +34,19 @@ kotlin {
 // Each installer is built on its own system, so the font check runs there first.
 tasks.matching { it.name == "packageDeb" || it.name == "packageMsi" }.configureEach { dependsOn("desktopTest") }
 
+// ./gradlew :composeApp:assembleRelease prints the size of the release APK, and fails at 10 MB or more.
+tasks.matching { it.name == "assembleRelease" }.configureEach {
+    val apkDir = layout.buildDirectory.dir("outputs/apk/release")
+    doLast {
+        val apks = apkDir.get().asFile.listFiles().orEmpty().filter { it.extension == "apk" }
+        check(apks.isNotEmpty()) { "No release APK to measure" }
+        apks.forEach {
+            println("${it.name}: ${it.length() / 1000} KB")
+            check(it.length() < 10_000_000) { "${it.name} is not under 10 MB" }
+        }
+    }
+}
+
 android {
     namespace = "com.nulljosh.keyrate"
     compileSdk = 36
