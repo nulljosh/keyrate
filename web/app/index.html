@@ -341,7 +341,7 @@ function showResult() {
     $('#best').textContent = `${label} · ${s.accuracy >= 95 ? (up ? tr('passed', { row: tr('rows')[stage + 1] }) : tr('passedAll')) : tr('reach')}`
     if (up) { stage++; try { localStorage.setItem('lesson', stage) } catch {} }
   }
-  saveRun({ t: Date.now(), label: lang === 'en' ? label : `${label} · ${LANGS[lang]}`, wpm: s.wpm, acc: s.accuracy, misses: session.misses })
+  saveRun({ t: Date.now(), key: counts ? key : undefined, label: lang === 'en' ? label : `${label} · ${LANGS[lang]}`, wpm: s.wpm, acc: s.accuracy, misses: session.misses })
   // ponytail: last 30 runs as a sparkline, localStorage only
   try {
     const runs = (JSON.parse(localStorage.getItem('runs')) || []).concat(kind === 'lesson' ? [] : s.wpm).slice(-30)

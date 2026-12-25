@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import worker, { Board, MAX_WPM, period } from '../worker/index.js'
+import { bestToday } from '../web/score.js'
 
 const storage = () => {
   const saved = new Map()
@@ -65,6 +66,14 @@ test('nothing is stored without a log in or for an impossible score', async t =>
   for (const run of [{ mode: 'custom:1', wpm: 70, acc: 97 }, { mode: 'time:60', wpm: MAX_WPM + 1, acc: 97 }, { mode: 'time:60', wpm: '70', acc: 97 }, { mode: 'time:60', wpm: 70, acc: 101 }, null])
     assert.equal((await post('ann', run)).status, 400)
   assert.equal(boards.size, 0)
+})
+
+test('the run offered is the fastest one today, in that mode, that can set a best', () => {
+  const now = Date.UTC(2026, 11, 24, 12), today = Date.UTC(2026, 11, 24)
+  const run = { t: today, key: 'time:60', wpm: 70, acc: 97 }
+  const others = [{ ...run, wpm: 60 }, { ...run, t: today - 1, wpm: 99 }, { ...run, key: 'time:60:5000', wpm: 99 }, { ...run, key: undefined, wpm: 99 }]
+  assert.equal(bestToday([...others, run], 'time:60', now), run)
+  assert.equal(bestToday(others, 'time:15', now), null)
 })
 
 test('boards are off unless switched on', async t => {

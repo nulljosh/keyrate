@@ -35,6 +35,7 @@ The page starts with the 1,000 English words. Picking the 5k list or another lan
 | `scripts/check.sh` | Every check before a push. |
 | `worker/index.js` | Live races on Durable Objects: matchmaking and the race clock, a WebSocket at `/race/ws`. |
 | `web/race/index.html` | The race page at `/race/`. Not linked from the site until the privacy policy covers races. |
+| `web/leaderboards/index.html` | The leaderboards page at `/leaderboards/`. Not linked from the site until the privacy policy covers leaderboards. |
 | `wrangler.toml` | Cloudflare: only `web/` is served as files, and the race Worker. |
 
 ## Word lists
