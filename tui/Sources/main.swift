@@ -2,8 +2,8 @@ import Foundation
 
 // keyrate-tui: the typing test in a terminal. Raw mode, a redraw on every key and every tenth of a second, the same
 // Session as the iPhone and Mac app (Session.swift and Words.swift are symlinks to apple/Keyrate).
-// Keys: type to start, Tab restarts, Enter restarts after a result, Left and Right change the mode, Esc quits.
-// Bests per mode live in ~/.keyrate, one `key=value` per line.
+// Keys: type to start, Tab restarts, Enter restarts after a result, Left and Right change the mode, Up and Down the
+// words, Esc quits. Bests per mode and word list live in ~/.keyrate, one `key=value` per line.
 
 let args = Array(CommandLine.arguments.dropFirst())
 if args.first == "--check" { runChecks(); exit(0) }
@@ -12,8 +12,9 @@ if args.first == "--help" || args.first == "-h" {
     print("""
     keyrate: a typing test that shows which keys you miss.
       keyrate [mode]    start in a mode: 15, 30, 60, 25, 50, quote or drill
+      keyrate es 200    pick the words: en, es, fr, de or pt, then 200, 1k or 5k (5k is English only)
       keyrate --check   run the scoring checks
-    Keys: type to start, Tab restarts, Left and Right change the mode, Esc quits.
+    Keys: type to start, Tab restarts, Left and Right change the mode, Up and Down the words, Esc quits.
     Bests live in ~/.keyrate. NO_COLOR=1 turns colour off.
     """)
     exit(0)
@@ -58,14 +59,25 @@ signal(SIGTERM) { _ in restore(); exit(0) }
 print("\u{1B}[?1049h\u{1B}[?25l", terminator: "")
 
 let store = FileStore()
-var modeIndex = args.first.flatMap { a in modes.firstIndex { $0.label == a || $0.label == "\(a) words" } } ?? 2
-var session = Session(mode: modes[modeIndex])
-var best = Int(store.get(modes[modeIndex].key) ?? "") ?? 0
+var modeIndex = args.compactMap { a in modes.firstIndex { $0.label == a || $0.label == "\(a) words" } }.first ?? 2
+/// Every language in every size, the ring Up and Down walk.
+let lists = Lang.allCases.flatMap { l in WordList(lang: l).sizes.map { WordList(lang: l, size: $0) } }
+var list = WordList(saved: store.get("list") ?? "")
+if let l = args.compactMap({ Lang(rawValue: $0) }).first { list = WordList(lang: l) }
+if let l = lists.first(where: { $0.lang == list.lang && args.contains($0.sizeLabel) }) { list = l }
+var session = Session(mode: modes[modeIndex], list: list)
+var best = Int(store.get(list.key(modes[modeIndex])) ?? "") ?? 0
 
 func restart(_ index: Int? = nil) {
     if let index { modeIndex = (index + modes.count) % modes.count }
-    session = Session(mode: modes[modeIndex], avoid: session.mode.kind == .quote ? session.target.joined(separator: " ") : nil)
-    best = Int(store.get(modes[modeIndex].key) ?? "") ?? 0
+    session = Session(mode: modes[modeIndex], list: list, avoid: session.mode.kind == .quote ? session.target.joined(separator: " ") : nil)
+    best = Int(store.get(list.key(modes[modeIndex])) ?? "") ?? 0
+}
+
+func changeList(_ step: Int) {
+    list = lists[(lists.firstIndex(of: list)! + step + lists.count) % lists.count]
+    store.put("list", list.saved)
+    restart()
 }
 
 func width() -> Int {
@@ -112,25 +124,25 @@ func curveLine(_ c: [Int]) -> String {
 func draw() {
     var out = "\u{1B}[H\u{1B}[2J\n  \u{1B}[1mkeyrate\u{1B}[0m   "
     out += modes.enumerated().map { i, m in i == modeIndex ? "\u{1B}[7m \(m.label) \u{1B}[0m" : "\u{1B}[2m \(m.label) \u{1B}[0m" }.joined()
-    out += "\n\n"
+    out += "\n  \u{1B}[2mwords: \(list.name)\u{1B}[0m\n\n"
     if let r = session.result {
         out += "  \u{1B}[1m\(r.wpm) wpm\u{1B}[0m   \(r.raw) raw   \(session.keyAccuracy)% accuracy   \(session.consistency)% consistency   \(session.elapsed)\n"
         out += "  best \(best) wpm\(session.pasted ? "   (pasted, not counted)" : "")\n"
         out += "  \(missedLine(topMisses(session.misses)))\n"
         if session.curve.count > 2 { out += "  \(curveLine(session.curve))\n" }
         out += "\n"
-        out += "  \u{1B}[2mEnter or Tab for another, Left and Right change the mode, Esc quits\u{1B}[0m\n"
+        out += "  \u{1B}[2mEnter or Tab for another, Left and Right: mode, Up and Down: words, Esc quits\u{1B}[0m\n"
     } else {
         let counter = session.mode.kind == .time ? "\(session.remaining(nowMs: nowMs()))" : "\(max(0, session.typed.count - 1))/\(session.total)"
         out += "  \(accent)\(counter)\u{1B}[0m\n\n"
         out += wordLines().map { "  \($0)\n" }.joined()
-        out += "\n  \u{1B}[2m\(session.started ? "Tab restarts, Esc quits" : "Start typing. Tab restarts, Left and Right change the mode, Esc quits")\u{1B}[0m\n"
+        out += "\n  \u{1B}[2m\(session.started ? "Tab restarts, Esc quits" : "Start typing. Tab restarts, Left and Right: mode, Up and Down: words, Esc quits")\u{1B}[0m\n"
     }
     FileHandle.standardOutput.write(out.data(using: .utf8)!)
 }
 
 func finished() {
-    if let r = session.result, !session.pasted { best = recordRun(store, session.mode, r.wpm) }
+    if let r = session.result, !session.pasted { best = recordRun(store, session.mode, r.wpm, list: session.list) }
 }
 
 var pending: [UInt8] = []
@@ -143,13 +155,14 @@ loop: while true {
         if n > 0 { pending += buf[0..<n] }
     }
     let wasDone = session.done
-    while !pending.isEmpty {
+    keys: while !pending.isEmpty {
         let b = pending.removeFirst()
         switch b {
-        case 27: // Esc alone quits; Esc [ C / D are the arrows
+        case 27: // Esc alone quits; Esc [ A / B / C / D are the arrows
             if pending.count >= 2, pending[0] == 91 {
                 let k = pending[1]; pending.removeFirst(2)
                 if k == 67 { restart(modeIndex + 1) } else if k == 68 { restart(modeIndex - 1) }
+                else if k == 65 { changeList(-1) } else if k == 66 { changeList(1) }
             } else { break loop }
         case 3: break loop // Ctrl-C
         case 9: restart() // Tab
@@ -159,6 +172,13 @@ loop: while true {
             if !t.isEmpty { t.removeLast(); session.setText(t, nowMs: nowMs()) }
         default:
             if b >= 32 && b < 127 { session.setText(session.text + String(UnicodeScalar(b)), nowMs: nowMs()) }
+            else if b >= 0xC2 && b < 0xF5 { // an accented letter comes as two to four bytes (UTF-8)
+                let rest = b < 0xE0 ? 1 : b < 0xF0 ? 2 : 3
+                if pending.count < rest { pending.insert(b, at: 0); break keys } // wait for the others
+                let bytes: [UInt8] = [b] + Array(pending.prefix(rest))
+                pending.removeFirst(rest)
+                session.setText(session.text + String(decoding: bytes, as: UTF8.self), nowMs: nowMs())
+            }
         }
     }
     session.tick(nowMs: nowMs())

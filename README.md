@@ -14,7 +14,7 @@ A typing test that shows you which keys slow you down. Free at [keyrate.jaybulb.
 - **Your five worst keys, lit.** The result draws a keyboard with the keys you miss most in blue. A slip you fixed still counts.
 - **Speed, second by second.** A line of your words per minute across the run, with raw speed beside it.
 - **Words of its own.** The thousand most common words across twenty public domain novels, plus quotes from writers long out of copyright.
-- **Five languages on the web.** English, Spanish, French, German and Portuguese, each with its own words from old novels, its own proverbs and its own bests.
+- **Five languages.** English, Spanish, French, German and Portuguese, each with its own words from old novels, its own proverbs and its own bests.
 - **Your last 20 runs.** Speed, accuracy and the keys you miss across all of them.
 - **Plenty of modes.** 15, 30 or 60 seconds, 25 or 50 words, a quote, a drill built from the keys you miss most, or your own pasted text. Punctuation and numbers optional, with the 200, 1,000 or 5,000 most common words.
 - **Learn the keys.** Lessons walk the home row, then the top and bottom rows, with a finger guide on a keyboard. Zen, blind, stop on error and key sounds are off until you want them.

@@ -11,7 +11,8 @@ struct ProgressScreen: View {
     var body: some View {
         let recent = runs(store), misses = savedMisses(store)
         let tests = max(Int(store.get("count") ?? "") ?? 0, recent.count) // older builds counted runs without misses
-        let bests = modes.compactMap { m in Int(store.get(m.key) ?? "").map { (m, $0) } }
+        let list = WordList(saved: store.get("list") ?? "") // bests are kept per language and list size
+        let bests = modes.compactMap { m in Int(store.get(list.key(m)) ?? "").map { (m, $0) } }
         GeometryReader { geo in
             ScrollView {
                 VStack(alignment: .leading, spacing: 32) {
@@ -27,10 +28,10 @@ struct ProgressScreen: View {
                         }
                         .padding(20).frame(maxWidth: .infinity).background(p.chip, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                     }
-                    section("Best per mode") {
+                    section(list == WordList() ? "Best per mode" : "Best per mode, \(list.name)") {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 116), spacing: 12)], spacing: 12) { // all seven modes on one row when wide
                             ForEach(modes.indices, id: \.self) { i in
-                                let m = modes[i], v = Int(store.get(m.key) ?? "")
+                                let m = modes[i], v = Int(store.get(list.key(m)) ?? "")
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(m.kind == .time ? "\(m.n) seconds" : m.label).font(.footnote).foregroundStyle(p.dim)
                                     Text(v.map { "\($0) wpm" } ?? "not yet").font(.system(.title3, weight: v == nil ? .regular : .semibold))
