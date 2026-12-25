@@ -1,7 +1,10 @@
 // Bests in your account, opt-in. They sit in the account's own data under `keyrate`, in the v2 format score.js reads,
 // so deleting the account deletes them. Only the best per mode goes up: no runs, no missed keys, nothing typed.
-// Nothing imports this yet: the account page has no switch, and the test page does not upload.
+// Switched off until the privacy policy covers it: see docs/SYNC-PRIVACY-DRAFT.md.
 import { readBests } from './score.js'
+
+// false hides the switch on the account page and stops the test page from uploading
+export const SYNC_ON = false
 
 // Opt-in is per browser and per account: `sync` holds the id of the account that turned it on.
 const who = user => String(user?.id || user?.email || '')
