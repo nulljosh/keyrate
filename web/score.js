@@ -105,6 +105,13 @@ export function readBests(store) {
   return out
 }
 
+// The fastest saved run in a mode since the day began (UTC, like the leaderboards), or null. Runs that cannot set a
+// best are saved without a `key`, so they never match.
+export function bestToday(runs, mode, now) {
+  const start = now - now % 86400000
+  return runs.filter(r => r.key === mode && r.t >= start && r.wpm > 0).sort((a, b) => b.wpm - a.wpm || b.acc - a.acc)[0] ?? null
+}
+
 // Misses added up over saved runs, every run counting the same: the history's "keys you miss".
 export function sumMisses(runs) {
   const out = {}

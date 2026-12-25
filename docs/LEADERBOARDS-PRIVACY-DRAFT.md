@@ -4,6 +4,10 @@ Waiting for Joshua's approval. Nothing here is published. The policy people read
 
 ## Changes to the policy
 
+Under **What stays on your device**, replace "Nothing else is saved, and it never leaves the device:" with:
+
+> Nothing else is saved, and it stays on the device unless you put a result on a leaderboard:
+
 Under **What leaves your device**, replace "Nothing you type and no score. The apps only use the network for two things you choose: an account, and Keyrate Pro through the App Store." with:
 
 > Nothing you type. A score leaves your device only if you are logged in and choose to put it on a leaderboard. The apps only use the network for things you choose: an account, leaderboards, and Keyrate Pro through the App Store.
@@ -21,4 +25,6 @@ Add a new section after **Accounts (optional)**:
 
 1. Copy the wording into `PRIVACY.md` and `web/privacy.html`, with a new date.
 2. Check that the App Store privacy answers cover scores linked to an account.
-3. Add `BOARDS = "on"` under `[vars]` in `wrangler.toml`, then deploy.
+3. Link `/leaderboards/` from the test and the landing page, and take the `noindex` line out of `web/leaderboards/index.html`.
+4. Change the lines that say results stay on the device: the account page, and `hStays` in `web/lang.js`.
+5. Add `BOARDS = "on"` under `[vars]` in `wrangler.toml`, then deploy.

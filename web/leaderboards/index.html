@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const t=localStorage.getItem("keyrate.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- not linked from the site until the privacy policy covers leaderboards -->
+<title>Keyrate leaderboards</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/vendor/tokens.css">
+<link rel="stylesheet" href="/palette.css?v=6">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  body { margin: 0; background: var(--bg, #fff); color: var(--text, #111); font-family: var(--font-body, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif); }
+  main { max-width: 36rem; margin: 0 auto; padding: 3rem 1.5rem; }
+  a { color: inherit; }
+  h1 { font-size: 1.5rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+  button { font: inherit; padding: .4rem 1rem; border-radius: 999px; border: 1px solid var(--border, #ddd); background: transparent; color: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--text, #111); color: var(--bg, #fff); }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--miss, #007aff); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: start; font-weight: 400; font-size: .875rem; color: var(--text2, #666); }
+  :is(td, th) { padding: .5rem .5rem .5rem 0; } td { border-top: 1px solid var(--border, #ddd); }
+  .you { font-weight: 700; }
+  .fine { color: var(--text2, #666); font-size: .875rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body><main>
+<p><a href="/">Keyrate</a></p>
+<h1>Leaderboards</h1>
+<nav id="spans" aria-label="Day or week"><button data-span="day">Today</button><button data-span="week">This week</button></nav>
+<nav id="modes" aria-label="Test mode"><button data-mode="time:15">15 seconds</button><button data-mode="time:30">30 seconds</button><button data-mode="time:60">60 seconds</button><button data-mode="words:25">25 words</button><button data-mode="words:50">50 words</button><button data-mode="quote:1">Quote</button></nav>
+<p id="status" role="status">Loading.</p>
+<table id="board" hidden>
+  <thead><tr><th scope="col">Place</th><th scope="col">Words per minute</th><th scope="col">Accuracy</th><th scope="col"><span aria-hidden="true">&nbsp;</span></th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div id="mine" hidden>
+  <p id="run"></p>
+  <button id="add" hidden>Add my run</button>
+  <p class="fine">Adding a run puts it on today's and this week's leaderboards. Other people see your speed and accuracy, not your email address. Only English tests with the 1k word list count.</p>
+</div>
+</main>
+<script type="module">
+// The server is worker/index.js. A run is only sent when you press the button.
+import { createClient } from '/spark.js'
+import { bestToday } from '/score.js'
+const $ = s => document.querySelector(s)
+const sb = createClient('https://api.jaybulb.com')
+let span = 'day', mode = 'time:60', turn = 0, best = null
+
+const token = async () => (await sb.auth.getSession()).data.session?.access_token
+const headers = t => (t ? { Authorization: `Bearer ${t}` } : {})
+const say = s => { $('#status').textContent = s }
+const history = () => { try { const h = JSON.parse(localStorage.getItem('history')); return Array.isArray(h) ? h : [] } catch { return [] } }
+
+function draw({ top, rank, ends }, signedIn) {
+  const until = new Intl.DateTimeFormat('en', { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(ends)
+  say(`${top.length ? '' : 'No runs yet. '}${rank ? `You are number ${rank}. ` : ''}Starts over ${until}.`)
+  $('#rows').replaceChildren(...top.map((s, i) => {
+    const tr = document.createElement('tr')
+    if (s.you) tr.className = 'you'
+    for (const c of [i + 1, s.wpm, `${s.acc}%`, s.you ? 'You' : '']) { const td = document.createElement('td'); td.textContent = c; tr.append(td) }
+    return tr
+  }))
+  $('#board').hidden = !top.length
+  best = bestToday(history(), mode, Date.now())
+  const mine = top.find(s => s.you), on = !!mine && !!best && mine.wpm >= best.wpm
+  $('#add').hidden = !signedIn || !best || on
+  if (!signedIn) { const a = document.createElement('a'); a.href = '/account/'; a.textContent = 'Log in'; $('#run').replaceChildren(a, ' to add your run.') }
+  else $('#run').textContent = !best ? 'Finish a run in this mode today, then come back to add it.'
+    : on ? 'Your best run is on this leaderboard.' : `Your best run today: ${best.wpm} words per minute, ${best.acc}% accuracy.`
+  $('#mine').hidden = false
+}
+
+async function load() {
+  const now = ++turn
+  document.querySelectorAll('[data-span]').forEach(b => b.setAttribute('aria-pressed', b.dataset.span === span))
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode))
+  $('#board').hidden = $('#mine').hidden = true; say('Loading.')
+  try {
+    const t = await token(), res = await fetch(`/board?span=${span}&mode=${mode}`, { headers: headers(t) })
+    const data = res.ok ? await res.json() : null
+    if (now !== turn) return // another board was picked meanwhile
+    if (data) draw(data, !!t)
+    else say(res.status === 404 ? 'Leaderboards are not open yet.' : 'Could not load the leaderboard. Try again later.')
+  } catch { if (now === turn) say('Could not load the leaderboard. Check your connection and try again.') }
+}
+
+$('#spans').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { span = b.dataset.span; load() } })
+$('#modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mode = b.dataset.mode; load() } })
+$('#add').addEventListener('click', async () => {
+  const { wpm, acc } = best, run = { mode, wpm, acc }
+  $('#add').disabled = true
+  try {
+    const res = await fetch('/board', { method: 'POST', headers: { ...headers(await token()), 'Content-Type': 'application/json' }, body: JSON.stringify(run) })
+    if (res.ok) await load()
+    else say(res.status === 401 ? 'Log in again, then add your run.' : 'Your run was not added. Try again later.')
+  } catch { say('Your run was not added. Check your connection and try again.') }
+  $('#add').disabled = false
+})
+load()
+</script>
+</body>
+</html>

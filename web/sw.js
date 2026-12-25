@@ -9,7 +9,7 @@ addEventListener('install', e => {
 addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => clients.claim())))
 addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url)
-  if (r.method !== 'GET' || u.origin !== location.origin) return // the api and anything off this origin
+  if (r.method !== 'GET' || u.origin !== location.origin || u.pathname === '/board') return // the api, anything off this origin and the live leaderboards
   e.respondWith(fetch(r).then(res => { const copy = res.clone(); caches.open(V).then(c => keep(c, r, copy)); return res })
     .catch(() => caches.match(r).then(hit => hit || caches.match(r, { ignoreSearch: true })).then(hit => hit || Response.error())))
 })
