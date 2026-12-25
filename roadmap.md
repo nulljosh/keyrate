@@ -28,7 +28,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 
 ## 3.0.0: Online
 - [ ] Bests synced to your account (opt-in; storage format v2, hence the major). Format v2 is in on the web; still to do: the opt-in upload, and the privacy policy, which says results are not uploaded
-- [ ] Leaderboards, daily and weekly per mode
+- [ ] Leaderboards, daily and weekly per mode. The server is in (`/board`, switched off); still to do: approve `docs/LEADERBOARDS-PRIVACY-DRAFT.md`, then the screens
 - [ ] Profile and avatar (upload or a generated keycap)
 
 ## 3.1.0: Languages
