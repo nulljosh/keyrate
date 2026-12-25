@@ -55,7 +55,7 @@ Deploy on push is written but not switched on. To turn it on:
 3. Run the `deploy` workflow once by hand from the Actions tab and check the site.
 4. In `.github/workflows/deploy.yml`, add back the `workflow_run` line from the comment at the top, under `on:`. Each push to main then deploys once the tests pass.
 
-iPhone, iPad and Mac: `cd apple && xcodegen generate && open Keyrate.xcodeproj`. Android and desktop: `cd kmp && ./gradlew :composeApp:run`. Terminal: `swift run --package-path tui keyrate-tui`.
+iPhone, iPad and Mac: `cd apple && xcodegen generate && open Keyrate.xcodeproj`. Android and desktop: `cd kmp && ./gradlew :composeApp:run`. Android release, with its size checked: `cd kmp && ./gradlew :composeApp:assembleRelease`. Terminal: `swift run --package-path tui keyrate-tui`.
 
 ## Architecture
 
