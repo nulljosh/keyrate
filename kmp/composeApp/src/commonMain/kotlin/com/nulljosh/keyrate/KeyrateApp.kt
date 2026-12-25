@@ -255,7 +255,8 @@ private fun MissedKeys(top: List<Pair<String, Int>>, p: Palette) {
                 row.forEach { c ->
                     val k = c.toString()
                     Box(
-                        Modifier.size(if (k == " ") 160.dp else 30.dp, 30.dp).background(if (k in lit) p.bad else p.chip, RoundedCornerShape(6.dp)),
+                        // 28 wide, so ten keys and their gaps (307) fit a 360 dp phone inside the 24 dp margins (312)
+                        Modifier.size(if (k == " ") 160.dp else 28.dp, 30.dp).background(if (k in lit) p.bad else p.chip, RoundedCornerShape(6.dp)),
                         contentAlignment = Alignment.Center,
                     ) { Text(if (k == " ") "space" else k, color = if (k in lit) Color.White else p.dim, fontSize = 14.sp) }
                 }
