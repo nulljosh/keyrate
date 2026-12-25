@@ -1,7 +1,7 @@
 // spark.js: the browser/Node client for spark-api, shaped like the client library the apps were already written against. No dependencies, works in browsers and Node 18+.
 //   import { createClient } from './spark.js'; const sb = createClient('https://api.heyitsmejosh.com');
 // Same shapes as before: { data, error } everywhere, sb.auth.*, sb.from(t)...then, sb.rpc, sb.storage.from(b), sb.functions.invoke.
-// ponytail: OAuth redirects (Google/Apple/GitHub/X web) are not here; signInWithOAuth returns an error until the Worker has them.
+// OAuth: signInWithOAuth leaves for /auth/authorize, which must come back with access_token and refresh_token in the URL fragment. The server does not have that route yet.
 
 export function createClient(url, _anonKey, opts = {}) {
   const API = url.replace(/\/+$/, "");
@@ -42,6 +42,20 @@ export function createClient(url, _anonKey, opts = {}) {
     if (t) { recoveryToken = t; u.searchParams.delete("recovery_token"); history.replaceState(null, "", u); }
   }
 
+  // Back from Google or GitHub. The tokens are taken only if this browser just asked, so a link from someone else can't sign you in to their account.
+  const OAUTH = "sb-spark-oauth";
+  const asked = store.getItem(OAUTH);
+  store.removeItem(OAUTH);
+  if (typeof location !== "undefined" && typeof history !== "undefined") {
+    const u = new URL(location.href), h = new URLSearchParams(u.hash.slice(1));
+    const access_token = h.get("access_token"), refresh_token = h.get("refresh_token");
+    if (access_token && refresh_token) {
+      u.hash = ""; history.replaceState(null, "", u); // keep the tokens out of the address bar and history
+      if (asked) raw("GET", "/auth/user", undefined, false, { Authorization: `Bearer ${access_token}` })
+        .then((r) => save({ access_token, refresh_token, user: r.data }, "SIGNED_IN"));
+    }
+  }
+
   const auth = {
     onAuthStateChange(fn) {
       listeners.add(fn);
@@ -56,7 +70,11 @@ export function createClient(url, _anonKey, opts = {}) {
     async signInWithPassword({ email, password }) { return startSession(await raw("POST", "/auth/token?grant_type=password", { email, password }, false)); },
     async signUp({ email, password, options = {} }) { return raw("POST", "/auth/signup", { email, password, data: options.data, redirect_to: options.emailRedirectTo }, false).then((r) => (r.error ? r : { data: { user: r.data, session: null }, error: null })); },
     async signInWithIdToken({ provider, token, nonce, full_name }) { return startSession(await raw("POST", "/auth/token?grant_type=id_token", { provider, id_token: token, nonce, full_name }, false)); },
-    async signInWithOAuth() { return fail("Social sign-in is not available on this build yet. Use email.", 501); },
+    async signInWithOAuth({ provider, options = {} }) {
+      store.setItem(OAUTH, provider);
+      location.assign(`${API}/auth/authorize?${new URLSearchParams({ provider, redirect_to: options.redirectTo })}`);
+      return { data: { provider }, error: null };
+    },
     async resetPasswordForEmail(email, options = {}) { return raw("POST", "/auth/recover", { email, redirect_to: options.redirectTo }, false); },
     async updateUser({ password, data, email }, options = {}) {
       if (password && recoveryToken) { // arrived from a reset link: no session yet, the token is the credential

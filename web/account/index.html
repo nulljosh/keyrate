@@ -43,6 +43,7 @@ button.danger { background: transparent; color: #d70015; border: 1px solid color
 .who b { display: block; word-break: break-all; }
 .who p { color: var(--text2); font-size: .9375rem; margin-top: 6px; }
 .row { display: grid; gap: 10px; }
+.other { margin-bottom: 24px; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--miss); outline-offset: 2px; }
 .foot { text-align: center; font-size: .8125rem; color: var(--text2); padding: 24px 16px; }
@@ -56,6 +57,10 @@ button.danger { background: transparent; color: #d70015; border: 1px solid color
   <h1 id="title">Log in</h1>
   <p class="sub" id="lede">One account for Keyrate and the other Jaybulb apps.</p>
   <nav class="seg" aria-label="Log in or sign up"><a href="#login" id="t-login">Log in</a><a href="#signup" id="t-signup">Sign up</a></nav>
+  <div class="row other" id="other" hidden>
+    <button type="button" class="ghost" data-provider="google">Continue with Google</button>
+    <button type="button" class="ghost" data-provider="github">Continue with GitHub</button>
+  </div>
   <form id="f-auth" novalidate>
     <label>Email <input id="email" type="email" autocomplete="email" required inputmode="email" spellcheck="false"></label>
     <label id="pw-l">Password <span class="hint" id="pw-hint" hidden>At least 8 characters.</span><input id="pw" type="password" autocomplete="current-password" minlength="8" required></label>
@@ -163,6 +168,10 @@ $('f-auth').addEventListener('submit', async (e) => {
   if (mode === 'signup') { $('pw').value = ''; say('Check your email for a link to confirm your account, then log in.', 'good'); }
   else say('');
 });
+const OTHER_SIGN_INS = false; // Google and GitHub: hidden until the server and the OAuth apps exist
+$('other').hidden = !OTHER_SIGN_INS;
+$('other').querySelectorAll('button').forEach((b) => b.addEventListener('click', () =>
+  sb.auth.signInWithOAuth({ provider: b.dataset.provider, options: { redirectTo: location.origin + '/account/' } })));
 $('forgot').addEventListener('click', () => { location.hash = 'forgot'; });
 $('f-forgot').addEventListener('submit', async (e) => {
   e.preventDefault();
