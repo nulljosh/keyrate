@@ -109,12 +109,14 @@ fun KeyrateApp(store: Store, remote: Remote = remember { Remote() }) {
 private fun TestScreen(store: Store, p: Palette, remote: Remote) {
     var mode by remember { mutableStateOf(MODES[2]) }
     var punct by remember { mutableStateOf(false) }
+    var list by remember { mutableStateOf(WordList.from(store.get("list"))) }
+    fun use(l: WordList) { list = l; store.put("list", l.saved) }
     var round by remember { mutableIntStateOf(0) }
     LaunchedEffect(remote.mode) { remote.mode?.let { mode = it; remote.mode = null } }
     LaunchedEffect(remote.restarts) { if (remote.restarts > 0) round++ }
     val lastQuote = remember { arrayOfNulls<String>(1) }
-    val session = remember(mode, punct, round) {
-        Session(mode, punct, avoid = lastQuote[0]).also { if (mode.kind == Kind.Quote) lastQuote[0] = it.target.joinToString(" ") }
+    val session = remember(mode, punct, list, round) {
+        Session(mode, punct, avoid = lastQuote[0], list = list).also { if (mode.kind == Kind.Quote) lastQuote[0] = it.target.joinToString(" ") }
     }
     var rev by remember(session) { mutableIntStateOf(0) }
     var field by remember(session) { mutableStateOf(TextFieldValue("")) }
@@ -138,7 +140,7 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
     }
     val done = rev.let { session.done }
     LaunchedEffect(done) { if (done) keyboard?.hide() } // the soft keyboard would cover the result
-    LaunchedEffect(done) { if (done) best = if (session.pasted) (store.get(mode.key)?.toIntOrNull() ?: 0) else recordRun(store, mode, session.result!!.wpm) }
+    LaunchedEffect(done) { if (done) best = if (session.pasted) (store.get(list.key(mode))?.toIntOrNull() ?: 0) else recordRun(store, mode, session.result!!.wpm, list) }
 
     val lineHeight = 42.sp
     val windowHeight = with(LocalDensity.current) { (lineHeight * 3).toDp() }
@@ -160,6 +162,8 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             MODES.forEach { m -> Chip(m.label, m == mode, p) { mode = m } }
             Chip("punct", punct, p) { punct = !punct }
+            Chip("${list.sizeLabel} list", false, p) { use(list.nextSize()) }
+            Chip(list.lang.label, false, p) { use(list.nextLang()) }
             Chip("restart", false, p) { round++ }
         }
         Text(
@@ -182,7 +186,9 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
             value = field,
             onValueChange = { nv ->
                 // the input holds every word typed; a refused edit puts the old text back
-                if (!session.done) {
+                if (list.lang != Lang.En && deadKey(nv.text, session.text)) {
+                    field = nv
+                } else if (!session.done) {
                     session.setText(nv.text, nowMs())
                     // Keep the soft keyboard's composing range: dropping it restarts the keyboard's input on every key.
                     field = TextFieldValue(session.text, TextRange(session.text.length), if (session.text == nv.text) nv.composition else null)
@@ -218,7 +224,7 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
                 }
                 Sparkline(session.curve, p, 64, (session.curve.minOrNull() ?: 0) * 4 / 5)
                 MissedKeys(topMisses(session.misses), p)
-                Text("best $best wpm · ${if (mode.kind == Kind.Time) "${mode.n}s" else mode.label}", color = p.dim, fontSize = 14.sp)
+                Text("best $best wpm · ${if (mode.kind == Kind.Time) "${mode.n}s" else mode.label}${if (list == WordList()) "" else " · ${list.label}"}", color = p.dim, fontSize = 14.sp)
                 Sparkline(runs(store), p)
                 Text("Tap restart or press Enter to go again.", color = p.dim, fontSize = 13.sp)
             }

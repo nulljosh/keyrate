@@ -140,6 +140,33 @@ class SessionTest {
         assertNotNull(store.get(mode.key))
     }
 
+    @Test fun everyLanguageAndListHasItsWordsAndItsOwnBest() {
+        val mode = Mode(Kind.Words, 25)
+        val keys = mutableSetOf<String>()
+        for (lang in Lang.entries) {
+            for (size in WordList(lang).sizes) {
+                val list = WordList(lang, size)
+                assertEquals(size, list.pool.toSet().size, list.label)
+                assertEquals(list, WordList.from(list.saved))
+                assertTrue(keys.add(list.key(mode)))
+                val s = Session(mode, random = Random(6), list = list)
+                assertTrue(list.pool.containsAll(s.target))
+                typeAll(s, s.target.toList())
+                assertEquals(100, s.result?.accuracy, list.label)
+            }
+            assertTrue(Session(Mode(Kind.Quote), list = WordList(lang)).target.joinToString(" ") in WordList(lang).quotes)
+        }
+        assertEquals(mode.key, WordList().key(mode)) // bests saved before the lists stay
+        assertEquals(WordList(), WordList.from(null))
+        assertEquals(WordList(Lang.Es), WordList(size = 5000).nextLang()) // only English has 5,000
+    }
+
+    @Test fun aDeadKeyWaitsForItsLetter() {
+        assertTrue(deadKey("caf´", "caf"))
+        assertFalse(deadKey("café", "caf"))
+        assertFalse(deadKey("caf", "caf"))
+    }
+
     @Test fun missesBlameTheKeyThatShouldHaveBeenPressed() {
         val s = Session(Mode(Kind.Words, 2), random = Random(3))
         val a = s.target[0]
