@@ -21,13 +21,67 @@ val MODES = listOf(
     Mode(Kind.Words, 25), Mode(Kind.Words, 50), Mode(Kind.Quote),
 )
 
+/** The languages you can type in, as on the web (web/lang.js). */
+enum class Lang(val label: String) {
+    En("English"), Es("Español"), Fr("Français"), De("Deutsch"), Pt("Português");
+    val code: String get() = name.lowercase()
+}
+
+/** The words a test draws from: a language, and how many of its most common words. */
+data class WordList(val lang: Lang = Lang.En, val size: Int = 1000) {
+    /** The sizes this language has. Only English has 5,000 words. */
+    val sizes: List<Int> get() = if (lang == Lang.En) listOf(1000, 5000, 200) else listOf(1000, 200)
+    val sizeLabel: String get() = if (size >= 1000) "${size / 1000}k" else "$size"
+    val label: String get() = "${lang.label} $sizeLabel"
+
+    val pool: List<String> get() = when (lang) {
+        Lang.En -> if (size == 5000) WORDS + MORE_WORDS else WORDS
+        Lang.Es -> ES_WORDS
+        Lang.Fr -> FR_WORDS
+        Lang.De -> DE_WORDS
+        Lang.Pt -> PT_WORDS
+    }.take(size)
+    val quotes: List<String> get() = when (lang) {
+        Lang.En -> QUOTES
+        Lang.Es -> ES_QUOTES
+        Lang.Fr -> FR_QUOTES
+        Lang.De -> DE_QUOTES
+        Lang.Pt -> PT_QUOTES
+    }
+
+    /** Every list and language keeps its own best. The English 1k list keeps the keys it always had. */
+    fun key(mode: Mode): String =
+        mode.key + (if (mode.kind != Kind.Quote && size != 1000) ":$size" else "") + (if (lang == Lang.En) "" else ":${lang.code}")
+
+    /** The next size, and the next language (keeping the size where that language has it). */
+    fun nextSize() = copy(size = sizes[(sizes.indexOf(size) + 1) % sizes.size])
+    fun nextLang(): WordList = from("${Lang.entries[(lang.ordinal + 1) % Lang.entries.size].code}:$size")
+
+    /** The choice as the store keeps it under "list", like "es:200". */
+    val saved: String get() = "${lang.code}:$size"
+
+    companion object {
+        /** Anything it cannot read is the English 1k list. */
+        fun from(saved: String?): WordList {
+            val p = (saved ?: "").split(":")
+            val list = WordList(Lang.entries.firstOrNull { it.code == p[0] } ?: Lang.En)
+            val size = p.getOrNull(1)?.toIntOrNull() ?: return list
+            return if (size in list.sizes) list.copy(size = size) else list
+        }
+    }
+}
+
+/** True when [new] only adds a dead key still waiting for its letter: ´ then e makes é, and the ´ is not a miss. */
+fun deadKey(new: String, old: String): Boolean = new.length == old.length + 1 && new.startsWith(old) && new.last() in "´`^¨~"
+
 /** The paste rule: one input that adds more than this many characters is a paste, not typing (session.js PASTE_MAX). */
 const val PASTE_MAX = 20
 
 /** One test, same rules as app/index.html. The UI feeds it text and clock readings, so it needs no timers of its own. */
-class Session(val mode: Mode, private val punct: Boolean = false, private val random: Random = Random, avoid: String? = null) {
+class Session(val mode: Mode, private val punct: Boolean = false, private val random: Random = Random, avoid: String? = null, val list: WordList = WordList()) {
+    private val pool = list.pool // before target, which draws from it
     val target: MutableList<String> = when (mode.kind) {
-        Kind.Quote -> QUOTES.filter { it != avoid }.let { it[random.nextInt(it.size)] }.split(" ").toMutableList() // never the quote just typed
+        Kind.Quote -> list.quotes.filter { it != avoid }.let { it[random.nextInt(it.size)] }.split(" ").toMutableList() // never the quote just typed
         Kind.Words -> pick(mode.n)
         Kind.Time -> pick(120)
     }
@@ -155,15 +209,15 @@ class Session(val mode: Mode, private val punct: Boolean = false, private val ra
     }
 
     private fun pick(k: Int): MutableList<String> =
-        MutableList(k) { WORDS[random.nextInt(WORDS.size)] }.also { if (punct) it.replaceAll(::decorate) }
+        MutableList(k) { pool[random.nextInt(pool.size)] }.also { if (punct) it.replaceAll(::decorate) }
 
     private fun decorate(word: String): String {
         val r = random.nextDouble()
         if (r < .04) return random.nextInt(1000).toString() // numbers stay rare
         val w = if (r < .16) word.replaceFirstChar { it.uppercase() } else word
         val e = random.nextDouble()
-        if (e < .04) return w + "'s"
-        if (e < .07) return w + "-" + WORDS[random.nextInt(WORDS.size)]
+        if (e < .04 && list.lang == Lang.En) return w + "'s" // English only
+        if (e < .07) return w + "-" + pool[random.nextInt(pool.size)]
         return w + when {
             e < .17 -> "."
             e < .27 -> ","
@@ -174,10 +228,11 @@ class Session(val mode: Mode, private val punct: Boolean = false, private val ra
     }
 }
 
-/** Saves a finished run and returns the best wpm for its mode. Keeps the last 30 runs for the sparkline. */
-fun recordRun(store: Store, mode: Mode, wpm: Int): Int {
-    val best = max(store.get(mode.key)?.toIntOrNull() ?: 0, wpm)
-    store.put(mode.key, best.toString())
+/** Saves a finished run and returns the best wpm for its mode and word list. Keeps the last 30 runs for the sparkline. */
+fun recordRun(store: Store, mode: Mode, wpm: Int, list: WordList = WordList()): Int {
+    val key = list.key(mode)
+    val best = max(store.get(key)?.toIntOrNull() ?: 0, wpm)
+    store.put(key, best.toString())
     store.put("runs", (runs(store) + wpm).takeLast(30).joinToString(","))
     return best
 }

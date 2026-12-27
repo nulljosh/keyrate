@@ -157,6 +157,34 @@ final class SessionTests: XCTestCase {
         XCTAssertEqual(runs(store).count, 30)
     }
 
+    func testEveryLanguageAndListHasItsWordsAndItsOwnBest() {
+        let mode = Mode(kind: .words, n: 25)
+        var keys = Set<String>()
+        for lang in Lang.allCases {
+            for size in WordList(lang: lang).sizes {
+                let list = WordList(lang: lang, size: size)
+                XCTAssertEqual(Set(list.pool).count, size, list.name)
+                XCTAssertEqual(WordList(saved: list.saved), list)
+                XCTAssertTrue(keys.insert(list.key(mode)).inserted)
+                let s = Session(mode: mode, list: list, dice: .seeded(6))
+                XCTAssertTrue(s.target.allSatisfy(Set(list.pool).contains))
+                typeAll(s, s.target)
+                XCTAssertEqual(s.result?.accuracy, 100, list.name)
+            }
+            let said = Session(mode: Mode(kind: .quote), list: WordList(lang: lang)).target.joined(separator: " ")
+            XCTAssertTrue(WordList(lang: lang).sayings.contains(said))
+        }
+        XCTAssertEqual(WordList().key(mode), mode.key) // bests saved before the lists stay
+        XCTAssertEqual(WordList(saved: ""), WordList())
+        XCTAssertEqual(WordList(saved: "es:5000"), WordList(lang: .es)) // only English has 5,000
+    }
+
+    func testADeadKeyWaitsForItsLetter() {
+        XCTAssertTrue(deadKey("caf´", after: "caf"))
+        XCTAssertFalse(deadKey("café", after: "caf"))
+        XCTAssertFalse(deadKey("caf", after: "caf"))
+    }
+
     func testMissesBlameTheKeyThatShouldHaveBeenPressed() {
         let s = Session(mode: Mode(kind: .words, n: 2), dice: .seeded(3))
         let a = s.target[0], first = String(a.first!).lowercased()

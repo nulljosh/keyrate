@@ -159,3 +159,574 @@ let quotes: [String] = [
     "Imagination is the eye of the soul.",
     "Music is the universal language of mankind.",
 ]
+
+let moreWords: [String] = """
+has seemed looked eyes heard began things hands asked says having words passed years answered replied called feet
+everything wanted understand others friends opened appeared became walked minutes followed hours feelings trees held
+means entered lips happened remained themselves afterwards seems women tears months boys lawyer started moved thoughts
+immediately appearance spirits observed conversation talked impossible expected reached expression knows exclaimed
+houses showed surprised dropped changed box makes morrow pleased particular miles laughed heads circumstances steps
+woods letters countenance cat loved faces determined believed noticed looks windows papers acquaintance waited listened
+altogether nearer placed stairs remembered opportunity ears allowed books absolutely fingers places lives gentlemen
+arrived horses remarked weeks liked considered greatest understood shouted putting heaven confidence mouse questions
+particularly drove interrupted grow considerable extraordinary rooms discovered food interesting occurred pit difficulty
+frightened girls smiled dance grass city lifted creatures moments hole especially draw faint marked learned dry
+shoulders doors ceased courage edge leaves loud sounds park yards happen speech knees crying private whisper sisters
+paid duke cook birds wore midnight grown history legs square stick mentioned seized cottage busy dust relief fetch
+stared music beg roof conscious information conscience catch sides unhappy suffer worst squire lit rise pulled evidence
+opening stream tale mystery proud throw burning experience feared remark paused comfortable melancholy aye drive slept
+hastily treasure important crossed voices suffered falling staring hopes distant muttered gentle odd pair glanced nice
+perceived listening guess month blame delightful address finger join sorrow fro fate pounds joined stepped hid
+completely succeeded excited inside slow dared slight bottle asking charming tongue unknown flung difficult forgot lines
+bore offered wishes brown shape witness worked murmured promised cabin difference honest proceeded carry finding space
+removed loose aloud twelve spread sought decided boats possession ideas dull delighted path leaning stretched game
+pieces weak east assured loss ashamed drop manager occupied north lane judged alarm spare shaking wants justice prepared
+size suspicion names handed lighted judgment walls grief deeply trembling chief orders proved huge approached younger
+south distress winter slipped vanished features actually wet ease matters ships avoid imagination ivory movement
+importance resolution confess remarkable plainly cast lock dreams suffering satisfaction harm bitter hidden born
+destroyed apparently affair narrow shoes anxiety impression lamp consequence greatly ashore sprang absence jumped steady
+tail notion terms condition eagerly fog express aspect pardon swept circumstance regular earnest disappeared crept
+ordered lovely gratitude wake opposite unable cheerful habit west flat coast clearly share sooner carrying calling delay
+cylinder strike mistake train sigh chamber equally fears wondering acquainted interested uneasy thunder eager moral
+admiration search dim addressed carefully hearts cabinet intended luck event fight agreed patient ring hills anyone
+possessed fashion explained exceedingly produced monster shown disposition chest precious contents gradually sand storm
+instance caused clouds rolled receive ones guard dogs welcome explanation innocent plenty due shake anger disappointment
+higher hers raise powers pointing mate flying whilst engagement cheeks inquired astonishment working laying unfortunate
+anyway ball goodness stern regret solemn gently hide language bridge period beheld entrance mistaken kissed approach
+forest cool inn command wondered recovered tied aboard signs gloom intention reflection superior success declared
+soldiers liberty ordinary fever baby dangerous played boots weary worn nights lights amiable fellows double prove dozen
+daylight facts playing highly prevent attachment swear shame flash naturally bless vague confusion sympathy parted
+points intelligence familiar heat struggle chin settle bringing returning stir charm gathered rough sofa advice fancied
+resumed dread flowers mist cave belief advanced describe pursued bare fully showing setting escaped sufficient safety
+lest gained style current credit consideration according papa result pressed lies painful truly events nervous capable
+fearful examined choice driven lately shone bow mysterious advance flew extreme concern presented daily flame jury
+conviction discovery deserted tide field bag group accident failed rock portrait wandered golden thinks continually song
+building sleeping solitude suit sensible cloud meantime match necessity fault voyage sentence persuaded task emotion
+consciousness trial machine desired bones saved rapidly careful heavens thoroughly nodded kindly rush shadows admit fly
+science bar destruction shining informed ignorant lively invitation dawn circle kiss reasons evident vengeance progress
+ahead immense monstrous warning puzzled friendship hideous steamboat lip grand pool alas hungry choose breaking ice
+shade concerning stillness bird increased required upper report softly enemy drinking sensations inclined faith special
+senses sensation painted mass cases crowded fifteen fairly clever friendly singing missed weight wholly earnestly wicked
+frame absurd lightning remains clerk stirred race awake surface retired understanding approaching surrounded relations
+personal sounded drank partly stars indifferent uttered frequently stuff rang turns main hint troubled regarded gazed
+officers prospect taught quit cleared previous silly details anxiously observe dearest disposed fury row anguish
+immediate waters grace lonely knee useless cheek shock rage hush mostly cover connected sheet swiftly weakness skin
+striking pull hollow endure maid picked adventure pushed secure soup managed reckoned disturbed ruin brow aid sighed
+contrary knocked expectation stones refuse fortnight claim rope wanting directed respectable spend accept attack takes
+agitation value grateful seldom companions add gloomy described handkerchief blessed bearing useful accustomed sing
+illness weeping flight glow leaped driving pure triumph repeat daughters considering wandering ray headed anywhere haste
+enjoy disappointed declare cup limbs excitement plans description consent eating reflected sadly gives profound affairs
+library rendered rule hang served midst refused depend ventured angel attended utmost bodies delicate reality affected
+firm leading trembled chap trade bowed bushes shed solitary startled glancing forty banks heap figures animal
+consolation fence dirty chain departed imagined venture utter someone swift strongly usually narrative steamer cart
+begged stronger inquiry roads faced struggled furniture leaned wheel connection willing sorts relieved stole stayed
+waves centre hit quitted wilderness fail likewise patience touching direct class adventures conclusion worthy forms
+treated noon seriously folly theatre parts fiend larger invited capital sailor conceal offended height curate
+observation strangely borne persons wise pictures enjoyment sunk dancing scattered revenge throwing guest diary attached
+dislike shouting singular shortly flesh altered overcome fled finish helped grounds appears laughter pine bet proceed
+constant mountains material proof restored continue mud wear cats blank hearth impatient dollars beings tear possibility
+assistance notes hunger thanks hence risk manage everyone concerned arose raising indifference fortunate lantern
+desperate staircase minds hurrying request compassion original rolling persuade probable lessons folded slip sunshine
+secrets stirring entering moonlight sunset shelter beloved alarmed fierce powder entire camp astonished fix heavily seas
+tossed concealed elbow pockets apart hearted similar attempted fired glimpse bout native distinct older war breeze stuck
+shudder concluded obvious utterly rested speed curtain season attend example poured marks generous contempt quarrel
+ocean straw hopeless exercise sharply woke sin valley breathing content sum gain comprehend inclination wooden prevented
+meal awoke slightly intervals meanwhile objects energy suggested dine dragged vanity gloves powerful suspected solemnly
+bush axe vessel design dreadfully recalled destroy rid nurse measure particulars track civil wept smell afford tore
+praise recall discover ignorance urged gaze arranged reasonable scared expecting ended chimney nerves railway lamps
+recollection collected pronounced tells departure separate passions impatience nearest solid gazing torn examine trace
+flashed steam ancient suspect steadily downstairs remembrance job roused unconscious guilty becoming confused rank
+wishing pursuit instrument behold brave remaining deeper estate acted wherever doorway wealth mercy inquiries eleven
+strain devoted habits addressing burned cries lesson eagerness dig pole contained madness affectionate ride scarce crown
+merry parties moreover uncomfortable pick sink perceive pace hunt canoe bid descended education invisible incident ate
+cards amount punishment false rags supposing employed lasted occasionally angrily marrying gets examination deny
+receiving silently civility cab warmth intense mortal smiles exquisite ruined drawer brass rude loudly indignation tin
+plate trifle happily scheme digging delivered built modern amusement closer chose pirates gravely crawled divided souls
+lake driver knitting heels prayer demanded bedroom nephew serve nevertheless infinite boxes footman cellar confined
+dismal sunlight starting compliment butter motionless learnt buy provided committed impulse pen needed degrees thread
+eyed staying readily motive abroad positively shirt disgust haunted bench fantastic press gang sold admitted hastened
+den enjoyed jump pig communication blew smooth meat stock fun chosen fields smallest seeking brief dropping uneasiness
+longed absent branches doubtless deed ceiling blows selfish store revealed amazement support reflections cloth swung
+attentions softened precisely howling wreck quantity contrast labour directions struggling cautiously planet jacket
+knock fill twilight hesitated belonged clay murmur stare dignity fighting nowhere thanked shaped calls genius reflect
+mental stained method veil fourth frightful scientific apartment severe heartily theory admire stopping abruptly
+interval deceived log abandoned begins painter sailed absolute tearing misfortune level remorse spy castle dusk rushing
+chill cloak image port ours endured humanity active scenes smart parting delicacy slightest sails seconds ends swallowed
+loving canvas inquire inches royal coarse accompanied idle grim purple rapid shaken lover exact bending hunted mankind
+awhile dumb calmly pretend sacrifice pavement destiny suspense tight bend intimate relation sombre portion hurriedly
+damp exhausted ghost suspicions burnt closely fastened pulling message darling pleasing highest related authority landed
+freedom bundle resemblance assurance temptation custom species landlord fetched bought lucky footsteps reward amid desk
+hoarse gates supply collar mounted housekeeper confession distinguished statement catching stands stiff wasted feeble
+elder furious unusual rivers composure eaten dreary risen motion officer sailors page elegant citizen procession
+snatched volume bitterly weed glittering pressing reminded argument disgrace armed steal date recollect spared deserve
+roll overhead helpless silk crossing breathe certainty crushed dimly kings tavern keen chase glory everywhere pleasures
+guessed united distinctly timidly furnished mountain bone recover experienced smashed insisted faded stage ringing
+attending physical correct enemies ghastly block occur client agree sleepy star sending satisfy restless fright appeal
+salt fur pains movements pillow profession sell yield sufferings butler compared arrive final examining stout introduced
+injured signal extent produce sinking swore tender mates sealed terribly sentiments exposed waving wedding politeness
+occasional splendid problem record depths assist checked waste fitted ashes drowned awakened tempted spreading hunting
+atmosphere subjects sentiment candles composed bows renewed pile patches intelligent crack neat sins agent tenderness
+union flag whistle gather warmly apprehension eternal accordingly artist expense grasp bars restraint cunning prayers
+discourse cost toward multitude complexion romantic floating loves distressed alongside score gracious advancing ruins
+treat reader objection arrangement overboard frequent faithful alike observing mixed practice learning unlike missing
+darted band impressed remote leisure tones glare intimacy minded wildly ages subtle chiefly mischief flies amazed
+dreaded occasions danced pie acting wrapped article mirror arrested employment careless creation coffee envelope
+introduce teach decide detail bestowed series hoping sober valuable flushed folks burden animals exertion troubles
+lifting difficulties seaman runs closing denied shocked beach disagreeable blessing firing blackened shared tumult
+string hundreds owner flames desolate admired tiny gallery century advise openly unexpected uncertain works summoned
+mast control mood duties famous enormous burn changes birth natured attracted attitude impatiently humble frantic
+absorbed withdrew ragged vulgar magnificent chains rare inhabitants metal lots proposed jealous jolly principle tragedy
+interview foul stores glowing chanced list farewell unpleasant brooding accepted instinct incredible handle audible
+sincerely louder obey actual roared studied loaded secured lift fatigue panting permitted passengers obeyed eldest gown
+lads courtyard stretch spell income animated draught reserved supported remarks aloft remove whispering suspicious
+accomplished occupation disappearance shout reputation brute battle peeped price divine echoed announced pack skeleton
+using condemned poverty behaved changing tranquil inform fan gesture source amused ridiculous sacred crash twisted
+continual cares seeming lodge hotel gathering answering pink accounts jaw increase rats counsel pushing jaws repose oil
+owing benefit separation eyebrows commenced principal intently chairs intolerable reproach separated gratified corners
+cousins passionate speedily weep esteem niece ceremony chambers becomes seamen peril sixteen incapable sorrows letting
+craft messenger dashed clasped conceive practical regarding frowning tops thousands threshold losing policeman shrill
+tools sincere sees hut mutual sorrowful wheels theirs sole pose follows shuddered happier inner grin slope parents
+acknowledged cared farm decent pursue funny swim desert belong emotions sufficiently marble guilt counted bonnet
+strangers likeness threatened basin qualities fountain disease established doubted hiding harsh staggered privilege
+properly paying brilliant carriages stool intellectual reaching prolonged hammer earlier clearing curiously domestic
+oars horribly flower avoided brothers outer smaller secrecy frost steep waist rode retreat summit decidedly flowed
+actions bother subdued eastward agitated pew ladder swinging stooping wave professional demand anchor western churchyard
+veins extended cheer innocence residence tolerably winds happens base beds variety floated rocks efforts tables conveyed
+grant oath upright compliments freely commonplace affections mask painfully preferred distinction positive bold alter
+government forge quarters reserve philosophy upset wrought frenzy faintly chaise startling blowing curtains shallow mild
+crimson fortunately household exist rusty eighteen career tower improvement forever host created cutting motives assumed
+sheets unwilling keeper encouraged deserved intent clue worried club elderly milk satisfactory annoyed headlong chorus
+trousers attentive signed named lean woe caution refuge pirate communicated gigantic steel likes trunk undoubtedly
+serpent guarded cake basket elegance longing propose mingled landing sweat scandal quality cure dined creeping wrist
+probability offering phrase keeps crawling substance paint rattle faults vacant repeating safely stroke dwelling bargain
+tremble security resting constantly accompany hood doubts medicine dreaming failure glasses conceived resist inspector
+glorious ambition washing swimming bells distinguish arrangements addition shivering sheep cease bestow determination
+painting feels plunged beggar foreign comparison scarlet recommended barrel blackness branch passenger worry ghosts
+prayed capacity traces shoved joke slid error romance guests applied hesitation northward improved polished drops
+apparent horrors lawn independent neglect sailing shocking partner prepare leaping fifth disturb tranquillity travel
+tolerable curled linen hailed searching nostrils encouragement tumbling advantages owe machines yielded waved wings
+pouring clung merit succeed envy sang tricks alteration contrived genuine permission tie tossing inquiring lofty
+district preparation relieve confessed keys completed entreat resentment thankful amazing tedious articles easier leaf
+sixty choked wash bred roses awkward guardian travelled formerly thirst seemingly lap backs induced system feverish
+rights opinions emerged rational neglected skill principles badly calculated performed measured lingering swayed suited
+acknowledge growled fought shutter snake trusted stretching unnatural sobbing proportion carpet lid wit characters swam
+delirium lodging drifting gleam mode flow knocking appalling recent facing numerous exchange grieved dried intentions
+hedge guide load rules gaunt effects arise terrified proposal firmly balance shiver invariably treatment tremendous
+vexed obtained crawl arrow apple crazy peering walks pleaded cheerfulness injury swell blamed pitch declined autumn
+spectacle chart backward entry unnecessary desolation official sweep accused sheer pulse bewildered studies appearances
+approbation kicked spoiled graceful noticing brings panic daring restore beast curls confounded exchanged rod unjust
+tempered inferior spectacles kinds bride fashioned dish limb opposition founded faculties marshes remarkably wearing
+suggestion shops push persuasion experiment feature stature pages operation skiff throughout amidst brush haggard faster
+astonishing unseen timid blush bulk pepper dusty tragic fires ominous stamping waking soothing relate eloquence
+consequently fishing memories laws trap accursed trifling leap shapes arch landlady topic jumping handy sobs horizon
+range scoundrel porter social expectations pot mouths verses afforded obliging bite insensible strolled attendant rows
+severely bury bodily extinguished gift betrayed process comrade elsewhere hail awfully military witnesses legal involved
+admirable consequences inch soldier cheese frighten seal stolen belonging dining dense bade heading corridor expressions
+disguise fascinating elements considerably stumbled pattern rays quivering wink lingered twinkle rubbing expressive
+groan purse mum deceive polite rings forecastle depended heaps warned reception swallow wiped heel screen wig oppressed
+inconvenience grotesque northern selfishness pencil check hearty gardeners wisdom childhood decision families upward
+momentary deaf perplexity render rotten appetite excess whispers goods prefer suspended melted pet released possess
+obligation tales betray breathed causes performance attempts eggs shuddering application rightly approve apology
+perceiving bits scale muffled blown uncommon temporary knot remind excessive differently lunch biting leather
+exclamation accent riding religion convenient wonderfully student cough hasty encounter hereafter proceeding pursuing
+spoon commence encountered stricken denial sugar represented infinitely encouraging pretending reference hero amuse
+persisted preference increasing holes beam college recommend channel earthly map preparations picking author forgetting
+retorted stamped depart shattered blast happening peculiarly mamma poetry concerns needs protection gravity shows barred
+sweeping presents unlocked buildings marsh forming thoughtfully errand flashes sinister cracked individual preserve
+keenly belongs lodgings conjecture doubtful sticks mail offices politely peaceful daresay rattling anyhow preparing
+assistant stories sickly misfortunes perplexed dirt mill ecstasy copper holiday tomorrow slate ink searched nicely
+prospects howl roots streaming formidable contented shutters quest remembering female thoughtful degradation wondrous
+bedside blade washed syllable tails establishment piled sullen swelled county audience governess saving inevitable
+childish tarts attentively obviously confirmed jealousy encourage counting pork engagements closet solicitude bark
+suggest rubbed entreaties cane clerks recollected submit suppressed crush desirable glances garret assisted charged
+interests bloom sore balls engage winding obscure dug beasts oak hinted irritated serene abode seventeen pipes luckily
+displayed heath pony believing strangest stooped palm waked tray totally nails sweetness entreated conducted commanded
+assembled preceding southern gaiety respected wrung annoyance shawl brains ascended motioned introduction moderate
+delayed islands sulky raging carpenter neatly dangers shower consented presume nodding planks coachman devotion fainted
+muttering sunrise pang wits card masses drifted weighed tasted pretended aversion developed yelled helping abreast sane
+strained bulwarks blazing deemed plank mysteries holy win kick dismissed waiter hook tut induce flatter deformity
+clutched clergyman perform require studying correspondence hissing patiently decay paces split mixture despised
+abominable definite destined educated charmed procured determine hey embrace echoes surf dreamed dispute trip welcomed
+prey previously copy millions appointed rat shutting spout recovery alluded excessively resolute affect clapped covering
+today dipped resolve promising total dwell worship stair wiser languid roar insult flickering defend felicity finds
+communicate popular grunted feather tick lookout apples harmless arguments sideways supplied plates mount rejoiced
+printed coolly jet stump sickness unearthly couch aim embraced parish type objections justified stepping musical
+benevolent surprising indulged hum sternly speaker charms reasoning pan waistcoat meadows simplicity wire purchase
+endless creator sly hesitating thorough ending claims haired convey rob uniform build penny embarrassment healthy
+personally document referred frock trick warmed infernal growth partial passages threat protect sobbed term chaps locks
+pressure reported calmness foam cell insist expressing wonders arrange compelled sung vexation knelt brightened
+fascination chances images gentleness prudence lighting slender stress nest charity flattered sincerity wrecked oar
+spade brightness universal stately relative questioning metallic attacked imaginary enthusiasm priest cherished phrases
+minister tempest innumerable sons occupations enjoying palace sighing deliberately seize authorities trumpet aft gasped
+pilot region avenue desirous falls animation elapsed repetition telegram luxury torrent elevated instruments bursting
+extremity prevailed busily twinkling heaved slim respects brows fascinated slumber chemical boast essential settling
+regrets circus rear cheerfully numbers roughly compare chapel loathing trains withdrawn angle carved glided mentioning
+fancies rent begging boiling roaring poker hired packed sprung tumbled earliest frowned sermon trivial pious bitterness
+sends interfere magistrate tumultuous sword yourselves dripping robbers forefinger verdict genial fainting inward
+convince confidential gratification existed crouched orange announce containing spotted discharged intensity propriety
+involuntarily proceedings consult feebly instinctively wives inspired eastern results stated shoe pin valued occasioned
+appearing latch bats noisy cautious enterprise depth collect horn groaned trampled willingly verse whoever packet toil
+justify comfortably tough traversed foremost formal shelf instructions evenings indignant readiness intellect giant
+discussion symptoms console gravel tiptoe nerve elbows unworthy surgeon aspirations quivered globe lighter blinds blaze
+pausing confident runaway shine sits beforehand writes complain threatening traced fed issued nod darkened laden
+guidance enabled malice conditions expedition tendency fortitude rejoined vessels lined glowed massive shy hauled wot
+fireplace dismay provision puppy eyelids soil intend swing tackle finest miseries descend streamed withered tidings
+breathless successful personality deepest fleet overlooked necessarily flood newspaper heaving grasped partiality fiery
+connections glaring fancying toes landscape embarrassed stealing apparition spark impenetrable pangs telescope dressing
+depressed cents darkly foliage wrinkled indulgence repeatedly exhibited gripped parent blinding praying colleague
+contain prize hansom hears attempting coward removal regiment structure afar allusion corn customary sob outward slain
+helm guided whirling quitting irregular grip apply leant prompt intending services alley unexpectedly exultation thimble
+roadway brightly heave lowering obtain pigs dependence speaks towers sport subsequent deprived fortunes flinging
+schoolroom echo unaccountable drag reduced title inexplicable bolt tread foundations overcame squeezed surveyed
+enclosure wing tenderly bachelor projected snapped detected discoveries response activity judging peep leisurely
+appointment lend groping thief lowered peeping fourteen compass sights crouching teachers print approved sadness
+subsided pits ribs repent mechanically afore drawers hamlet forgiven wander interior fugitives protest nursery scorn
+merits revived depends snatch commit owed midday benefactor hints hoisted assented miracle whereas introducing plucked
+watery blasted entertainment cutlass retreated sleeves argue canal aroused ascertain ideal answers eloquent eternity
+exalted confound snowy medical centuries comparatively overheard belt lack questioned largest splashed injustice paddle
+footing member undertaking accidentally million forwards dawned ardent dainty tremulous dozed truck baffled forgiveness
+superiority external convict shipping commission beau legged verge acts jest superstition insolent debt retained
+earnestness picturesque shabby development fits interruption drift regularly congratulate fulfilled sensitive gleamed
+sustained pitiful file gas haze irresistible patch stake shrinking whiteness happiest greatness amiss backed dependent
+calamity measures mend gardens contemplated surroundings handwriting assurances smote margin maintained bolted liberal
+scruple counter hovel frown climbed lightly harder swaying represent tastes respecting council lee secondly moors coldly
+abhorred prizes honor growl clearer conjectured conclusions fringed grandeur blanket capture retain attraction
+precaution suitable exception additional independence sliding continent beautifully succession oldest interference
+derived robbed conception forthwith handful varied darker complained thickly debts notions bust dash fasten reconciled
+climb speck recovering clinging carts flutter requested indignantly bears haughty alarming instances writer newspapers
+advisable pound fashionable terrific undertake delirious employ interposed acquired boom matches underneath unreasonable
+rattled reckless unfortunately pupils flush complaining moods protested entertained chattering gestures foresee flashing
+boyhood perpetual placing shores disturbance indicated exhibit lazy hunters desires concealment casting spit valet
+flowing situated writhing blacksmith shameful ebb attendance boot towns peasant garments firmness homeward beard nursing
+pitiless odious youngest bidding origin benevolence plants heavier reveal luminous bat merchant singularly preceded rail
+representing noted combined seats dresses advised solely muddy relish wolf monotonous musing bags celebrated resembled
+exciting superintendent timber sheltered abhorrence wakened ample pinch voluntarily kneeling collection pall gaining
+avail awe central brushed clatter pitied cheered shots restrained incidents blushed placid compassionate succeeding
+brace refreshed stile tucked preserved senseless screwed sleeve uncommonly promises surrounding test solution shell
+furiously allowing signify generosity discretion nightmare occupy gods barrier ultimately nowadays secretly enthusiastic
+feed everlasting packing gale discuss modest engaging traveller bustle irritation create grieve strode corruption
+remainder interrupt rises summons clouded solemnity unlikely hesitate unequal clad seaward pinched wickedness invite
+spirited bowing precise mirth entertain specimen pledge chat spiritual spectators inhabited comparative misty irons
+grate regions briefly buttons cattle unspeakable decline stain edition fist claimed provisions suits prodigious descent
+scent tooth knitted anew sharing signature shivered hillside embers exhibition astern novel missis repulsive perfection
+improve tramp duck hellish traffic unconsciously entitled clothing sunken crooked local element countenances monsters
+punch pianoforte tongues explaining provoking tickets insolence soothed severity model pupil masts deliver exploring
+halted novelty loathed consisted towel begone horseback anticipated sordid sublime mound hoarsely contemptuously dwelt
+expenses groups adding artificial despise strict seizing strings gifts dearer emptied parcel velvet overwhelmed refrain
+pantry solved recently sandy constitution fling invent owl piano porch profit briskly afresh doze restrain replaced
+folds bunch torch hue allowance infamous abject extravagant colossal ditch strip phantom abuse mockery patients essence
+witch conquest borrowed vaguely judges pierced assertion clumsy shrugged gallant weird escaping thrill rejoice urgent
+idol kid keel toss thicket deliberate earn grinning majority accord splashing meals convenience excepting censure
+explanations shove impertinent noises puzzling lick engine jug rag ghostly pitched utterance spray needle tracks
+prejudice preacher fanciful relaxed squeeze bond fearing stockings thumb experiences witches tribe groans conveniently
+gap slide humiliation detestable pines hedges conquered procure float shells toe resolutely bounds roofs watches lizard
+abilities beware treacherous tilted chased imprudence falsehood dingy population repair accidents extensive fragments
+peasants meetings release crescent trod foreseen talent loneliness mechanical disdain forbid gratefully audibly banished
+compound fireside gliding snakes expanse wax teacher inconceivable cotton ripple evils dated shiny displeasure
+oppressive permit logs kinder bottles lurid resources imprisonment exclaiming submitted prime catastrophe exertions
+forces creep rouse gloomily consumed dispersed purity adored firewood eyeing talks yawned ransacked observations
+troublesome unfamiliar regretted shifting extra concentrated cannon pictured pallor steering dashing adopted breadth
+gilt hospital contact fearfully simultaneously reeled rustling ants agonies wool mess bliss behave gleams elaborate
+hinder muscles talents stark downward inmates offensive beetle bounded hull mice worldly commencement destination
+joining yielding teaching flock boards captured enable indescribable hazard youthful players dusky hats platform brick
+kettle assume fairy rarely haul descending treachery whistling inspiration oblige latitude boldly striding raving
+brighter flags anticipation disordered dragging punish thereupon moaned theories pleasantly striving penitence puts
+finishing
+""".split(whereSeparator: \.isWhitespace).map(String.init)
+
+let esWords: [String] = """
+de la y que el en a se no los con un las su por del al una lo le me como para más es sus si yo pero era mi había qué sin
+ya cuando todo él tan usted ni o te ella casa ha muy dos sobre bien hasta dijo pues entre todos porque nos estaba
+después esta vez este tenía poco ojos hombre ser día aquel sí otro nada mismo mí también ver está tú tiempo aquella otra
+esto así donde desde hay aquí mujer vida allí toda señor les siempre padre cabeza mucho ahora noche tal fue fin mano
+antes veces cómo todas aunque uno tiene iba hacer gran pobre algo tu hacia tres luego puerta mis eso entonces menos
+tanto cosa voz parece decir cosas cada manos quien señora tío sino alma días sé sólo años parte mal pronto mundo ellos
+sol tarde eran camino son cielo habían agua ese calle joven va estas parecía hacía unos aún podía mar mejor verdad
+mañana madre algunos otros amor corazón pueblo hecho hace tierra hizo familia hombres casi algún han mientras puede allá
+buen medio sido fuera otras nadie lado hora mayor gente bajo da buena estos cara nunca modo alguna quién soy momento esa
+contra tengo dar paso vamos palabras amigo ir grandes luz decía viejo niños hija mil niño campo visto cuatro hijo
+delante has misma cuanto boca estoy sabe grande dicho pasar digo salir punto unas quiere quiero nuevo bueno vista ti
+nosotros aquellos lejos algunas mujeres instante nuestro nuestra puso cuerpo dentro dice sea dinero horas estado tener
+caso cierto daba rostro hoy todavía mira haber dio duda marido silencio estaban suelo fuese exclamó palabra oro sabía
+quería cerca ellas persona triste idea hablar saber voy apenas volvió viento según ante cuarto dónde capitán llegar pie
+solo quedó veía viene demás aire fondo cuenta salió vaya flores cabo rato espíritu mío fuerza frente azul bastante niña
+primero fuego alegría haciendo primera pudo gusto éste ello esos estar huerta trabajo miedo ve sería además entrar puedo
+mesa luna brazos pesar amigos rosas muchos sombra muchas ahí último llegó pies ustedes lugar hubo vivir verde iban
+blanca vio mas nombre preguntó tuvo durante arriba pasado dado mía están aun embargo falta siguiente poder será alto
+edad dejó tienes claro detrás caer pasaba sabes contestó muchacha dando gracias eres mirada fuerte ninguna debe señores
+comer diciendo creo blanco aquellas flor puesto viendo venía mala cinco llevaba iglesia media razón miraba quiso entró
+labios cura debía dije abajo fueron oído diez efecto sombrero igual largo cama papel primer pasó ningún tenido personas
+alegre sentía estás sitio frío esas mucha vi tras venir ciudad junto médico ves tienen río tía ido jamás casas pocos
+libro vuelta pobres hemos manera suerte brazo orden plata tus vieja tenían paz tomar replicó árboles encima volver
+estrellas sintió cuidado gracia terrible conversación conmigo anda hijos tono hermano buenas chica lágrimas color nueva
+tales salía caballo perro cierta general dulce comenzó añadió molino recuerdo chico seis pan ideas hablaba caballero
+guerra alta hacen obra blancas poner meses atención libre sueño pasa quieres tampoco nuestros pensamiento vivo propio
+debajo forma año cualquier tanta sola cambio ocasión hermana carta santo figura real cristal habría sala ésta posible
+piedra chicos pequeño andar baja partes malo hallaba campos ambos rayo alguno natural verdes pasos llamaba estuvo propia
+siguió dolor dejando ropa veo rojo miró querido aquello mirando respondió enorme empezó larga llena habrá mente golpe
+naturaleza tantas visita ponía copa os mirar lleno parecían gritos voluntad oír seguro pena solía miseria seguía perdido
+historia pájaros pensaba hermosa taberna tierras dejaba dientes cuya paseo derecho pensar misa vestido grave adelante
+situación venido valor demasiado calles tristeza combate carácter echó dormir objeto duros feliz siquiera maestro ruido
+llegado dejar costa sentir siete llama deseo enemigo suya hacían duro canto darle preciso confianza cocina viva interior
+esposa culpa arte cuyo viaje tomó risa ciego levantó última orgullo cuales clase decirle quisiera varias café esperanza
+expresión ven buenos dicen aspecto pudiera creía conocía pelo vas murmuró momentos caído espalda respeto principio habla
+nubes sentido noches volvía segundo peligro causa pone gritó llevar encontraba jefe verse hambre roja par lentamente
+fresco haya olor asunto gloria imaginación pensó acento curiosidad dedos hojas inglés coche fiesta único costumbre
+imposible hablando escuela suave repuso semejante orejas escalera conde pedir traje ojo memoria cayó andaba entraba
+acaso señorito pañuelo cuesta salido poca verle olas dejado pareció contrario cólera herido quizás lleva centro plaza
+tiempos vergüenza libros atrás peor hombro cubierta echar sorpresa débil reales sacó reír subir perder lástima nuestras
+movimiento tantos hombros libertad cuello lengua treinta cariño jardín pozo marcha sociedad fuente vivía muchacho
+guardia acá punta despacho silla primavera adiós ocho so calor noble puertas humo fácil queda llorar cuánto oye razones
+cartas quedaba daban voces habló alas escopeta invierno colores capa presencia alguien llegaba señoras come derecha
+piernas justicia mes sonrisa oyó doce país podría puedes busca seguida amanecer espacio caminos arroyo público imagen
+estamos correr debo barba comedor suyo distancia interés fuerzas pensando palo dan ángel conciencia caía torno importa
+motivo creer frases enemigos mitad terror calma hermosura seguir compañía noticia grito tiro corría paisaje muchachas
+buscando favor vienen breve firme marquesa señorita honor abuelo necesidad comida faltaba conocido propósito diré
+ponerse cuadra amarillos daño abuela obstante música tristes pude rico bajó miradas prisa acababa tenemos herida fortuna
+rumor nariz buque salud deja leer tranquilo realidad gesto ramas cualquiera ánimo vale gusta aguas remedio paredes
+varios matrimonio puro esperaba diga quiera sale encuentro elegante riendo dicha gana esfuerzo llevó vega impresión
+bella traía gentes época francés acto novia moral cuyos rincón inmediatamente fría siendo pagar entra ganas hermoso
+pensamientos teatro cogió cuantos menudo encontró extraño llega anterior difícil encontrar entusiasmo cae ventana
+trabajar hierro abrir limpio peso grupo prado patio salida venga subió doctor número ley estómago superior escribir
+través dama podían madera sacar existencia contento capaz pájaro batalla papeles últimas dirigió verdadero pequeños vive
+venían banco esfuerzos viejos vuelto menor profunda
+""".split(whereSeparator: \.isWhitespace).map(String.init)
+
+let esQuotes: [String] = [
+    "Más vale tarde que nunca.",
+    "A quien madruga, Dios le ayuda.",
+    "No hay mal que por bien no venga.",
+    "En boca cerrada no entran moscas.",
+    "Más vale pájaro en mano que ciento volando.",
+    "Ojos que no ven, corazón que no siente.",
+    "El que mucho abarca, poco aprieta.",
+    "No es oro todo lo que reluce.",
+    "Poco a poco se va lejos.",
+    "Dime con quién andas y te diré quién eres.",
+    "Donde una puerta se cierra, otra se abre.",
+    "Querer es poder.",
+]
+
+let frWords: [String] = """
+de la et le à il les un que je en une qui des ne vous pas dans elle ce se du était est au pour avait son sur mais plus
+lui nous on me par comme sa cette avec tout si y bien ses mon dit ces même sans moi deux où ils être ai là ma ou encore
+homme aux fait faire donc quand puis dont leur peu cela rien alors autre été fut sous non tous après tu point dire temps
+étaient oui car fois avoir yeux aussi votre mes toute trois quelque cet vers heures jamais toujours jour eût quelques
+répondit sont porte chez femme suis très tête fit moment toutes ainsi voir avaient avais pendant main heure devant voix
+entre chose autres air moins depuis vie notre coup cependant jeune madame grand avez ni leurs elles père enfin mer monde
+déjà pouvait près nuit comment maintenant jours trop eau faisait faut terre petit chambre mille soir bon quatre ont
+petite avant capitaine doute voilà cinq contre seul nom ici oncle étais grande assez personne fort seulement vu pourquoi
+venait mains hommes nos pu tant fille quoi île effet semblait demanda milieu peine devait allait bras eu maison peut
+aurait reprit côté ça place serait instant pauvre mère aller êtes soit première ans presque pieds eut eux enfant amour
+ami ailleurs bas matin quelle écria fond mieux bonne prendre lettre fût chaque quel celui choses sais loin mois avons
+parce six derrière dessus mal va laquelle beaucoup bruit ciel bout te autour pris mot nouveau coeur reste cent gens dix
+aucun tour lit route abord seule disait sorte premier rue vue esprit francs ceux corps table raison feu fallait tandis
+visage partie besoin vrai parler silence ayant âme passer allons prit idée longtemps souvent long suite dès sommes haut
+amis professeur soleil mit donner force femmes travers regard aucune celle ton passé bois lieu bientôt pied venir tard
+face mots part grands savoir entendre huit chercher lequel bord vos abbé belle vieux argent pensée vingt malgré fenêtre
+marin roi voici paroles lendemain voulu chemin sera maître minutes trouvait cents puisque vent lorsque eaux lumière
+aussitôt salle furent sept voulait vit garçon crois pourtant ombre aurais mettre ville soeur vite croire façon beau
+plutôt cher état joie nouvelle pays aime surtout donné dis trouver mari affaire demander dernière savait plusieurs venu
+quant voyage demain fin toi nature dame cas vais possible dernier rire entendu voyait peur évêque regardait heureux
+droit histoire plaisir bouche mis impossible oeil comte petits ordre gauche simple vint forme fer arbres loge compagnons
+rendre rouge veux surface famille savez bonheur laisser sait fils mouvement voiture cause malade autant parut côte sol
+figure tenait sourire ouvrit cri grâce compte lèvres froid doit dehors perdu droite continua vis question moyen passait
+duc plein leva telle partir étions passa foi longue parmi sens faite larmes lettres dessous regarda trouvé restait dû
+mêmes autrefois frère tenir allez large dîner midi fantôme habitude faites cheval salon répondre sentait gros vivre
+enfants retour seconde cheveux sûr front arrivé triste garde vérité demande souvenir calme arrêta endroit docteur hasard
+parole quinze coin signe journée pouvoir paraissait étant alla noir terrible sortir passage chacun donnait travail maire
+geste quelquefois service debout papier veut afin messieurs entrer fini mur océan église entra lieues existence époque
+trouva veille semble faisant escalier présence médecin avions train put vient attention juste attendait certain pleine
+lac immense portait attendre pâle petites horizon vraiment mètres pourrait livre marche vieille comprendre voyons uns
+blanc coups manger honneur étrange prêtre visite perdre flots contraire véritable donne vivement auprès parfois curé
+opéra voyez ensemble chevaux tel libre parti grandes oreille poitrine désir neuf anglais blanche parlait voyant hier
+sainte année courant vois compris suivant campagne pièce foule revenir combien malheur sortit trouve évidemment navire
+murmura départ dos cour clef arriver dites ensuite revint cinquante années poche situation malades glace demi manière
+voulut douleur arrivée entendait soudain premiers ait suivre jardin nouvelles aperçut haute laissait arrêter aura
+sommeil émotion fortune hauteur chère quitter rester disparu tranquille tantôt hôtel chapeau commissaire entendit
+davantage conversation rêve resta musique épaules reine pouvais ceci certaine douze bête connaître disant genoux
+faisaient regarder eussent certainement cheminée noire prenait château livres savais facile nord intérieur occasion
+colère digne ouvrir prison inconnu mademoiselle laissa murs cru secret ajouta chaleur arriva jeta assis baron cabinet
+espèce animal ouverte police prêt humaine laissé certains monter certes hors troisième auquel basse double partout
+connaissait absolument but instants font appelle profonde regardant tiens aimait réponse dents pense idées connu ligne
+espoir verre pitié inutile donna obscurité minute reconnaître immobile fleurs commençait rapide pareil propre sombre
+pouvaient pardon importe pareille ta somme brusquement propos jeunes muraille regards déjeuner mauvaise animaux pauvres
+doux reçu vaste justice guère écrit faim cours es devaient celles énorme second globe mesure taille parfaitement pierres
+spectacle nombre environ viens général venaient selon volonté voulez liberté personnes connais poussa bâtiment
+monseigneur quart brave resté forêt présent longues seuls connaissance semblaient fauteuil tenez descendre jambes santé
+heureuse chien empêcher scène sentiment penser prix chaise venue rapidement cria quarante sud phrase vieillard onze
+tante monstre intérêt distance couleur rose village faits parle appartement allaient direction détails objets plateau
+robe doigts vide entrée appelait nez arrivait pût retourna croyait devenu genre profond regarde imagination paraît parlé
+souffle aimé âge écrire mauvais adieu soyez trou devoir bleu rivière pain puissance ouest fais difficile vicomte
+montagne danger voulais allais profondeur disposition venez servir jolie vitesse envie moindre fenêtres recevoir avenir
+grave doucement vague ancien lire chair portes cesse simplement affaires lesquels amie curieux neige coucher extrême
+expression laisse justement avis eus trente quitté passe lentement soin continuait compagnon hôte auberge commença
+oiseaux heureusement forces demandait ange fièvre rayons ténèbres sentit épaule laissant demeure sembla surprise dois
+tort galerie prise passant président repas bureau douce forte revenait jouer moments roches arrive crut ordinaire masse
+peux cou cuisine tirer certaines morceau tourna dedans maladie porter poissons demandé tellement langue mémoire serais
+pont science amoureux feuilles grosse parents
+""".split(whereSeparator: \.isWhitespace).map(String.init)
+
+let frQuotes: [String] = [
+    "Mieux vaut tard que jamais.",
+    "Petit à petit, l'oiseau fait son nid.",
+    "Tout est bien qui finit bien.",
+    "L'habit ne fait pas le moine.",
+    "Pierre qui roule n'amasse pas mousse.",
+    "Qui ne risque rien n'a rien.",
+    "Après la pluie, le beau temps.",
+    "Tout ce qui brille n'est pas or.",
+    "Vouloir, c'est pouvoir.",
+    "Les bons comptes font les bons amis.",
+    "Il ne faut pas vendre la peau de l'ours avant de l'avoir tué.",
+    "C'est en forgeant qu'on devient forgeron.",
+]
+
+let deWords: [String] = """
+und die der er sie in zu ich das nicht es sich den war mit ein von auf dem aber dass wie so ist hatte als an eine auch
+des im noch ihn mir sein aus du um nur ihr was sagte wenn man da nach mich einen vor einem seine dann für über wieder
+doch einer schon denn ja wir mehr nun oder bei sah zum haben habe ganz durch alles am ihre immer waren seiner nichts hat
+sehr diese etwas Ihnen seinen sind hier sei Frau jetzt dieser werden seinem ohne alle Leben selbst Augen kann ging Herr
+unter zur konnte kam wollte meine einmal wohl mein ihrer vom hätte Zeit stand wird wurde Hand bis vielleicht gewesen uns
+Mann wo dies eines gegen ihren viel dir bin gut schien wenig fragte Menschen keine können würde sagen ließ ins während
+Mutter Gesicht ob musste kein diesem zurück Welt wäre will gar sondern weiß Vater ihrem Tür hatten Kopf lassen Zimmer
+zwei nein fühlte machen weil dich lange dort seines sehen wusste also muss gab Liebe Augenblick zwischen diesen hast Weg
+gleich wollen machte hin hinter werde kleinen dachte fast lag sollte recht wissen weiter nie dieses sprach Stimme nahm
+erst tun rief Schwester Stadt denen gehen alten kommen andere müssen blieb hielt Hause heute plötzlich Hände Gedanken
+her beim anderen alte Worte ganze dessen geworden begann ersten meiner gerade Tage ab damit allen kleine allein großen
+hörte Wort darauf Blick andern drei beiden meinen Tag soll dabei davon tat bald eben saß bist daran sogar Nacht
+eigentlich langsam gesagt meinem sonst jeder oft Stunde weit welche natürlich Herrn worden Mädchen Ende fand dazu Mensch
+wirklich selber Herz Morgen Kind Abend Seele fort kaum ward voll warum keinen fuhr deren seit zog wer trat lieber Art
+große Fenster gewiss indem zusammen leise bloß niemand Haus gibt stehen darüber paar Leute viele geben denken macht Bild
+Sache sofort antwortete letzten ganzen nehmen Herren Angst tief sprechen Lächeln gemacht Freund rasch Geld anders
+gekommen schön mal lang hören Namen Tisch kommt blickte still Wasser neue allem könnte fiel genug zwar neben Boden
+hinein Seite setzte lachte leicht schwer Stunden damals suchte geht gesehen Luft Gefühl Licht ihres lief Mund Bett
+übrigens halb endlich einige fest Lippen besser legte wurden Dinge solche oben gingen trug Uhr Jahre jener Lebens genau
+glauben beide manchmal gehört Familie früher aller je verlassen eigenen Weise darin bitte Frauen später warf Doktor
+überhaupt zeigte junge schlug Arm verstand finden Glück jeden niemals glaube Arbeit Platz Haar vergessen Straße Arme
+Fräulein standen darum wenigstens jungen wirst trotz reden Rücken kamen gehabt erste schloss Händen Willen jede Lachen
+ruhig solchen Herzen anderes schließlich wandte bleiben Freude nächsten Himmel Jahren Spiel Bewegung Musik trotzdem etwa
+gute schöne guten dafür Sinn halten Maler würden hinaus wegen gegenüber unsere Wagen lächelte unser Kraft gern nahe
+Sehnsucht einst möglich Geschichte fremden dunkel Schritt zuerst bringen warten möchte fragen ebenso Ruhe allerdings
+Wege hoch Frage brachte könne schönen kurz sollen nieder deine einfach seien neuen hätten draußen besonders Stirn Eltern
+Wohnung sage Körper aufs wahrscheinlich welcher nämlich jemand stellte darf statt Tages Auge willst Sohn ernst all müsse
+Traum langen unten hob geschehen wahr jedem entgegen Stelle zugleich Schicksal laut Male Essen verloren Lehre vier
+Stille freilich Teil erschien führte lieben Weile erkannte heißt Sonne klang dennoch getan öffnete Schmerz Worten Fluss
+Wesen Minuten sicher meines durchaus Antwort Tagen beinahe liegt Zeichen heraus jene Gräfin weißt einander gefunden klar
+Treppe glaubte richtig lernen schrie nickte euch offen Brief irgend bereit erhob gewissen genommen Anblick Armen Fremde
+dein hinauf suchen durfte liegen Natur Ziel Lust Meer alter Kinder sehe Rede stark kannte hervor spielen Staatsanwalt
+liebte weißen stets Fall schwarzen längst wartete gegeben gesprochen erinnerte Schatten wohin groß vielen weniger Wochen
+wollten tiefe spürte geschah zuweilen gelernt kannst verstehen sahen erfahren Ehe Gedanke völlig Schlaf Geist empfand
+sitzen helfen fünf wolle schwieg hab los Wand spielte Bank Gespräch Garten Sessel jenem Bilder nachdem lagen alt Türe
+müde mochte spät stieß Gesellschaft Schönheit Schritte dagegen weder gegangen drückte Leiden Vaters bemerkte außer
+Ausdruck Krieg kleiner Geschäft Erde obgleich dahin Kunst Saal gestern Schulter Gestalt steht Männer hinab scheint
+Finger gedacht letzte jedes Stück erzählte Schuld bekam glücklich las Grund meinte dadurch großer näher tiefer gebracht
+Ordnung lächelnd offenbar gefallen frei ziemlich Ferne Onkel Nähe hing Beispiel sagt vorwärts hohen hieß zweiten zeigen
+verließ lebte Gang Tränen lass Stimmen Jahr bisschen meisten drüben erklärte sieht traurig dürfen nötig Hut Person
+dunklen Wunder mag Seiten zehn keiner Freunde Berlin vollständig erzählen länger Form folgte fertig Kaufmann Tochter
+lässt Träume aufmerksam Jugend Hilfe Höhe stieg Haltung jedoch wiederholte Furcht nochmals früh folgen verlieren vorüber
+abends tausend einzige schlecht schüttelte Tische Munde bekommen freundlich schienen jenes andre sonderbar überall
+geblieben heftig Wirklichkeit vorbei Raum Land Erinnerung trieb verlor Eindruck Mannes fühlen komme tiefen links Leid
+schwere kleines Ton saßen erkennen Zeiten dunkle Füßen deutlich krank heiligen Gericht bat Schweigen eigene mitten
+sprang schlief stolz Gelegenheit rechten deutschen allmählich griff ließen verlangen leider versuchte lauter Träumen
+Reise Damen merkte riss Mitte Mühe Abschied Blicken übrigen bevor brauchte acht hinunter wann Frühstück Leidenschaft
+worauf empor Atem böse musst schaute immerhin anderer Absicht wagte rechts gehe bestimmt nennen jedenfalls Schultern
+schnell Werk Meinung hinüber beste Zug kennen neues Kirche gehörte Dingen Stuhl Stimmung Lehrer betrachtete welchen
+richtete kehrte selten Mark schob öffnen Nase nannte tragen Lage deshalb Volk erwachte irgendwo sanft hundert obwohl
+blieben bitten erschrak vielmehr danach begriff lesen fallen unmöglich drehte Leib Glanz führen Hoffnung kenne beugte
+Sachen tut gutes Anfang Knaben setzen allzu tatsächlich Dienst Knabe leer Feuer manche denke Grunde flüsterte geradezu
+wären danke Blicke fahren desto kurzen diesmal müsste gewisse herum besten Sorgen Zustand gänzlich zufrieden Glas
+schweigend Knie vollkommen Wert bekannt Weinen Verzweiflung traf Wahrheit fremd gehalten außerdem Miene fing bleibt
+gezogen küsste sieh Gewalt junger schlafen fasste Zeitung konnten Dank Zimmers deinen vorher Gegenteil siehst Kaiser
+Hotel Ohr möge Polizei Pflicht bisher erreicht Leuten Erkenntnis neu Vertrauen brach schreiben ähnlich daher scharf
+Beamten brauchen solcher schweren
+""".split(whereSeparator: \.isWhitespace).map(String.init)
+
+let deQuotes: [String] = [
+    "Übung macht den Meister.",
+    "Morgenstund hat Gold im Mund.",
+    "Aller Anfang ist schwer.",
+    "Es ist nicht alles Gold, was glänzt.",
+    "Wer zuletzt lacht, lacht am besten.",
+    "Der Apfel fällt nicht weit vom Stamm.",
+    "Viele Köche verderben den Brei.",
+    "Ende gut, alles gut.",
+    "Stille Wasser sind tief.",
+    "Was du heute kannst besorgen, das verschiebe nicht auf morgen.",
+    "Wo ein Wille ist, ist auch ein Weg.",
+    "Besser spät als nie.",
+]
+
+let ptWords: [String] = """
+a de o que e se não um do da com os uma em lhe para as era ao mas no me na por como mais eu dos das muito sua ou seu foi
+sem tinha nem casa já depois quando meu disse ainda nos minha olhos só tudo então tão estava bem nada até ser mesmo
+porque agora esta dia homem pela outro todos lá outra seus aos sobre tempo assim este vida logo onde pouco ia pelo entre
+quem está havia toda vez nas te isso dias eram grande mulher sempre noite todo aqui tem podia isto duas senhor mão suas
+ter mãe esse menos dizer todas mal rua alma nunca senhora são tu alguma coração porta essa mãos ir vezes pois amor
+alguns horas mim antes melhor cabeça outros pé verdade amigo fazer fosse bom voz si fim dizia sala sim mesma talvez ora
+tarde certo meio tal lado marido tanto dar dentro desde padre palavras cada ar terra outras você respondeu mundo algum
+carta apenas quarto queria mil ver gente sei filha tinham velho hora primeiro fez parte primeira porém manhã caso
+palavra deu vinha ficou cinco nosso olhar lhes uns saber parecia braços cá pobre exclamou tenho perguntou nome quanto
+moça sol estou homens quatro jantar momento novo vinte longe meus fazia pés rosto nós algumas nossa felicidade qual
+razão cima estar corpo parece modo luz grandes quer tio muita foram cidade força baixo rapaz amigos gesto contra sabe
+viu hoje sob simples vamos nova tua papel dinheiro maior durante livro velha dez diante alto entrou pessoa dava preciso
+meia vontade senão minutos fui qualquer mesa triste ponto vou nenhuma chegou fundo natureza segundo via estavam começou
+resto estes continuou nenhum vai creio quero braço ambos seis pessoas caminho muitas face além seguinte instante cama
+entrar essas prima trinta seja alegria sou digo faz sentia mulheres passar chão trazia gosto vir umas volta feito
+casamento trabalho diz passou passo desejo passado teu paixão natural oito forte esses medo ficar naturalmente
+entretanto repente tia muitos minhas posso tivesse causa respeito livros doutor murmurou vista estado realmente dedos
+viver sentimento figura cartas feliz graça amiga ferro tens vestido vá ouvir visto certa sombra verde coisa passos
+sorriso ouro dizendo pequena cadeira primeiros deve leitor ficava depressa moço esperança rio obra voltou claro calor
+presidente junto dito teria tom piedade roupa contos embora deixou resposta deixar justamente tempos pedra canto jardim
+ordem houve branco passava largo alegre sete achou poder exemplo esperava menina viagem dá sair quarenta pensava opinião
+moral falta grave senhoras olha todavia noites direito andar riso debaixo adeus semanas costume maneira movimento mar
+virtude pequeno passeio traz fortuna cedo casar olhe almoço madrinha azul voltar interesse poderia santo tornou conta
+vinham pernas perto café correu bonita olhou fica posto demais doente afinal serra cheio será haver nossos pena situação
+branca poucos honra frente queres prazer instantes leve pôr acudiu tomar saiu alta motivo abriu dado estás andava estão
+sorriu sorrindo devagar sido espaço destino tendo esteve expressão defronte acabou pôde necessidade chegar ponta ouviu
+costas cabo rindo paz campo vão espera iria carro vivia serviço fogo achava vendo podiam arte presença esperar bonito
+nove visita tristeza dormir semana mestre acaso pareceu parou anjo conhecia pensou escada pedir casas contar vê apesar
+frio estrada olhando aliás cheia ouvia vieram boas buscar bons perder quinze crer portanto menino capaz questão visitas
+longo domingo anda nariz joelhos escrever rei interrompeu levar primo vento espelho missa vale tive ti doce sentiu
+pensamento temos desceu saudades esposa concluiu dona pescoço hei pensar inteiramente imaginação fossem fina andando
+menor rosa quinta interior certeza corredor fazendo dentes beijo sobretudo finalmente gostava favor contava festa
+verdadeira antigo poeta governo desta curiosidade esperanças forças imagem superior acabar sabes abrir cuidado gabinete
+fiz ler olhava realidade sociedade deste testa flores peso gritou companhia sonhos começava tivera pressa cuja chuva
+terror segunda irmã lentamente rir amanhã sujeito guerra dando chá libras fiquei espanto fugir larga fizera pura olho
+nossas viva prova mau ouvido replicou abaixo sentir ministro satisfação perfeitamente tantos graças nomes declarou
+jornal amante multidão piano rumor lenço pergunta longa deixa plano respondia senhores liberdade levava estivesse chamar
+contente conversa pareciam mandou torno praia primeiras direita aberta diga folha levou relações faziam mostrar feita
+receber pedia pediu dama portas repetiu amava presente caro barbeiro folhas ruas vaidade viesse enorme houvesse
+sentimentos digno tomou sorte charuto mandar admiração vossa saudade deixava através segredo capitão retrato voltava
+velhos parede disso paredes particular sendo sequer humana achar velhas bastante linda ficaram cruz camisa continuava
+luxo entrava santos baile acabava modos dor dever céu pão sensação impressão antiga futuro alcova intenção davam lados
+bigode eis final descer entrada recebeu vozes flor lembrança linhas semelhante principalmente romance basta livre correr
+dera sobrinho mesmos conde cuidados povo duzentos rapidamente vergonha baixa cair chorar cujo beijos leito contou uso
+vivo casos obras esquerda redor punha soube cão estudo muro lei novos irmão almas perdão encontro doença ambição tirou
+vindo passa pensei sorria vejo mocidade rapazes fome chegava prata ternura batia discurso veja tirar comer culpa roda
+viera grosso orgulho profundo neste portão resolução partida reflexão má escuro haviam dono novas pudesse puro acima
+servir esforço hão anterior ria bater passando intimidade sonho provavelmente leitura impaciente responder tenha contas
+ambas venha diziam gestos precisava encontrar cozinha corria batendo longos onze elegante par perdido pensando inteira
+carruagem fizesse nesse termos venda sentido maneiras fresca querer juntos adiante amizade faria versos desespero inveja
+ordens banco dormia advogado cocheiro avô podem importa conversação ouvindo vim verdadeiro caridade hotel nobre parecer
+febre vestidos religião melhores campos singular cem faça precisa acho desgosto inverno amar dedo confiança quente
+carreira conversar calado teus resultado aspecto dei criança estamos cigarro tornar perigo direi achei bilhete educação
+segundos varanda madrugada obrigado casada justiça vaga copo promessa linha descia clara bacharel pedido nota entender
+pude padres doutrina trazer fé acrescentou proposta ido senti sublime deputado quê indo remorso anjos cheiro profunda
+astro perdeu fidalgo universo chamou lia confissão capital diria cheguei terceiro
+""".split(whereSeparator: \.isWhitespace).map(String.init)
+
+let ptQuotes: [String] = [
+    "Mais vale tarde do que nunca.",
+    "Quem não arrisca, não petisca.",
+    "Devagar se vai ao longe.",
+    "Água mole em pedra dura, tanto bate até que fura.",
+    "Nem tudo o que reluz é ouro.",
+    "Quem espera sempre alcança.",
+    "De grão em grão, a galinha enche o papo.",
+    "Querer é poder.",
+    "Quem canta seus males espanta.",
+    "Depois da tempestade vem a bonança.",
+    "Mais vale um pássaro na mão do que dois voando.",
+    "Cada macaco no seu galho.",
+]

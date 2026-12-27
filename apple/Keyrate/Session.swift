@@ -21,6 +21,73 @@ let modes = [
     Mode(kind: .words, n: 25), Mode(kind: .words, n: 50), Mode(kind: .quote), Mode(kind: .drill, n: 25),
 ]
 
+/// The languages you can type in, as on the web (web/lang.js).
+enum Lang: String, CaseIterable {
+    case en, es, fr, de, pt
+    var name: String {
+        switch self {
+        case .en: "English"
+        case .es: "Español"
+        case .fr: "Français"
+        case .de: "Deutsch"
+        case .pt: "Português"
+        }
+    }
+}
+
+/// The words a test draws from: a language, and how many of its most common words.
+struct WordList: Equatable {
+    var lang = Lang.en
+    var size = 1000
+
+    /// The sizes this language has. Only English has 5,000 words.
+    var sizes: [Int] { lang == .en ? [1000, 5000, 200] : [1000, 200] }
+    var sizeLabel: String { size >= 1000 ? "\(size / 1000)k" : "\(size)" }
+    var name: String { "\(lang.name) \(sizeLabel)" }
+
+    /// Every word loaded for the language; drill draws from all of them.
+    var all: [String] {
+        switch lang {
+        case .en: size == 5000 ? words + moreWords : words
+        case .es: esWords
+        case .fr: frWords
+        case .de: deWords
+        case .pt: ptWords
+        }
+    }
+    var pool: [String] { Array(all.prefix(size)) }
+    var sayings: [String] {
+        switch lang {
+        case .en: quotes
+        case .es: esQuotes
+        case .fr: frQuotes
+        case .de: deQuotes
+        case .pt: ptQuotes
+        }
+    }
+
+    /// Every list and language keeps its own best. The English 1k list keeps the keys it always had.
+    func key(_ mode: Mode) -> String {
+        let sized = mode.kind == .time || mode.kind == .words
+        return mode.key + (sized && size != 1000 ? ":\(size)" : "") + (lang == .en ? "" : ":\(lang.rawValue)")
+    }
+}
+
+extension WordList {
+    /// The choice as the store keeps it under "list", like "es:200". Anything it cannot read is the English 1k list.
+    var saved: String { "\(lang.rawValue):\(size)" }
+    init(saved: String) {
+        let p = saved.split(separator: ":").map(String.init)
+        self.init(lang: Lang(rawValue: p.first ?? "") ?? .en)
+        if p.count == 2, let n = Int(p[1]), sizes.contains(n) { size = n }
+    }
+}
+
+/// True when `new` only adds a dead key still waiting for its letter: ´ then e makes é, and the ´ is not a miss.
+func deadKey(_ new: String, after old: String) -> Bool {
+    new.count == old.count + 1 && new.hasPrefix(old) && "´`^¨~".contains(new.last!)
+}
+
 /// Drill: words heavy in the letters you miss, ranked by the share of each word that is weak (score.js drillPool).
 /// No weak letters yet, or too few matching words: the plain list.
 func drillPool(_ all: [String], weak: [String], min: Int = 60) -> [String] {
@@ -57,6 +124,7 @@ let pasteMax = 20
 /// Not @Observable (macOS 14 / iOS 17 only): the view bumps its `clock` state after every change instead, which works back to macOS 13 / iOS 16.
 final class Session {
     let mode: Mode
+    let list: WordList
     private let punct: Bool
     private let dice: Dice
     private let pool: [String]
@@ -82,14 +150,15 @@ final class Session {
     var elapsed: String { mode.kind == .time ? "\(Int(scoredSeconds.rounded()))s" : String(format: "%.1fs", scoredSeconds) }
 
     /// `pool` replaces the word list (drill passes the words built from your weak keys).
-    init(mode: Mode, punct: Bool = false, dice: Dice = .system, avoid: String? = nil, pool: [String]? = nil) {
+    init(mode: Mode, list: WordList = WordList(), punct: Bool = false, dice: Dice = .system, avoid: String? = nil, pool: [String]? = nil) {
         self.mode = mode
-        self.pool = pool ?? words
+        self.list = list
+        self.pool = pool ?? (mode.kind == .drill ? list.all : list.pool)
         self.punct = punct
         self.dice = dice
         switch mode.kind {
         case .quote: // never the quote just typed
-            let pool = quotes.filter { $0 != avoid }
+            let pool = list.sayings.filter { $0 != avoid }
             target = pool[dice.int(pool.count)].split(separator: " ").map(String.init)
         case .words, .drill: target = pick(mode.n)
         case .time: target = pick(120)
@@ -201,8 +270,8 @@ final class Session {
         if r < 0.04 { return String(dice.int(1000)) } // numbers stay rare
         let w = r < 0.16 ? word.prefix(1).uppercased() + word.dropFirst() : word
         let e = dice.double()
-        if e < 0.04 { return w + "'s" }
-        if e < 0.07 { return w + "-" + words[dice.int(words.count)] }
+        if e < 0.04 && list.lang == .en { return w + "'s" } // English only
+        if e < 0.07 { return w + "-" + pool[dice.int(pool.count)] }
         return w + (e < 0.17 ? "." : e < 0.27 ? "," : e < 0.30 ? "?" : e < 0.32 ? "!" : "")
     }
 }
@@ -217,11 +286,11 @@ func runs(_ store: Store) -> [Int] {
     (store.get("runs") ?? "").split(separator: ",").compactMap { Int($0) }
 }
 
-/// Saves a finished run and returns the best wpm for its mode. Keeps the last 30 runs for the sparkline.
+/// Saves a finished run and returns the best wpm for its mode and word list. Keeps the last 30 runs for the sparkline.
 @discardableResult
-func recordRun(_ store: Store, _ mode: Mode, _ wpm: Int) -> Int {
-    let best = max(Int(store.get(mode.key) ?? "") ?? 0, wpm)
-    store.put(mode.key, String(best))
+func recordRun(_ store: Store, _ mode: Mode, _ wpm: Int, list: WordList = WordList()) -> Int {
+    let key = list.key(mode), best = max(Int(store.get(key) ?? "") ?? 0, wpm)
+    store.put(key, String(best))
     store.put("runs", (runs(store) + [wpm]).suffix(30).map(String.init).joined(separator: ","))
     return best
 }

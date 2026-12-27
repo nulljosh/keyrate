@@ -20,12 +20,17 @@ struct SettingsScreen: View {
                     if wide {
                         HStack(alignment: .top, spacing: 40) {
                             VStack(alignment: .leading, spacing: 40) { proSection; section("Account") { AccountCard(p: p) } }.frame(maxWidth: 560)
-                            section("Appearance") { AppearancePicker(p: p, vertical: true) }.frame(width: 260)
+                            VStack(alignment: .leading, spacing: 40) {
+                                section("Words") { WordsCard(p: p) }
+                                section("Appearance") { AppearancePicker(p: p, vertical: true) }
+                            }
+                            .frame(width: 260)
                         }
                     } else {
                         VStack(alignment: .leading, spacing: 40) {
                             proSection
                             section("Account") { AccountCard(p: p) }
+                            section("Words") { WordsCard(p: p) }
                             section("Appearance") { AppearancePicker(p: p, vertical: false) }
                         }
                         .frame(maxWidth: 560)
@@ -335,6 +340,40 @@ private struct GlassButton: View {
         .buttonStyle(.plain)
         .opacity(disabled || soon ? 0.45 : 1)
         .disabled(disabled || soon)
+    }
+}
+
+// MARK: - Words
+
+/// The language you type in and how many of its most common words the test draws from.
+private struct WordsCard: View {
+    let p: Palette
+    @AppStorage("list") private var saved = ""
+    private var list: WordList { WordList(saved: saved) }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            row("Language") {
+                Picker("Language", selection: Binding(get: { list.lang }, set: { saved = WordList(lang: $0, size: list.size).saved })) {
+                    ForEach(Lang.allCases, id: \.self) { Text($0.name).tag($0) }
+                }
+            }
+            row("Most common words") {
+                Picker("Most common words", selection: Binding(get: { list.size }, set: { saved = WordList(lang: list.lang, size: $0).saved })) {
+                    ForEach(list.sizes.sorted(), id: \.self) { Text("\($0)").tag($0) }
+                }
+            }
+        }
+        .padding(20)
+        .background(p.chip, in: RoundedRectangle(cornerRadius: 20))
+    }
+
+    private func row<C: View>(_ label: String, _ picker: () -> C) -> some View {
+        HStack {
+            Text(label).font(.subheadline).foregroundStyle(p.text)
+            Spacer()
+            picker().labelsHidden().pickerStyle(.menu).tint(p.text).fixedSize()
+        }
     }
 }
 

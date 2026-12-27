@@ -26,7 +26,9 @@ struct ContentView: View {
     @ObservedObject private var pro = ProStore.shared
     @State private var mode = modes[2]
     @State private var punct = false
-    @State private var session = Session(mode: modes[2])
+    /// The language and list size, picked in Settings.
+    @AppStorage("list") private var savedList = ""
+    @State private var session = Session(mode: modes[2], list: WordList(saved: DefaultsStore().get("list") ?? ""))
     @State private var input = ""
     @State private var best = 0
     @State private var lastQuote: String?
@@ -84,6 +86,7 @@ struct ContentView: View {
                     .onChange(of: input) { typed in
                         // Smart punctuation is separate from autocorrect: the iPhone keyboard can send ’ where the words have '
                         let new = typed.replacingOccurrences(of: "[‘’]", with: "'", options: .regularExpression)
+                        if session.list.lang != .en && deadKey(new, after: session.text) { return }
                         if new != session.text { session.setText(new, nowMs: nowMs) }
                         if input != session.text { input = session.text } // a refused edit puts the old text back
                         clock += 1
@@ -120,10 +123,11 @@ struct ContentView: View {
         }
         .onChange(of: session.done) { done in
             if done, let r = session.result {
-                best = session.pasted ? Int(store.get(mode.key) ?? "") ?? 0 : recordRun(store, mode, r.wpm)
+                best = session.pasted ? Int(store.get(session.list.key(mode)) ?? "") ?? 0 : recordRun(store, mode, r.wpm, list: session.list)
                 if !session.pasted { addMisses(store, session.misses) }
             }
         }
+        .onChange(of: savedList) { _ in restart() } // changed in the Mac's Settings window while the test is up
     }
 
     private var counter: String {
@@ -234,7 +238,7 @@ struct ContentView: View {
             }
             sparkline(session.curve, height: 64, floor: Int(Double(session.curve.min() ?? 0) * 0.8)).accessibilityLabel("Words per minute over the run")
             keyboard(topMisses(session.misses))
-            Text("best \(best) wpm · \(mode.kind == .time ? "\(mode.n)s" : mode.label)").font(.subheadline).foregroundStyle(p.dim)
+            Text("best \(best) wpm · \(mode.kind == .time ? "\(mode.n)s" : mode.label)\(session.list == WordList() ? "" : " · \(session.list.name)")").font(.subheadline).foregroundStyle(p.dim)
             sparkline(runs(store))
             if keyHints { Text("Enter restarts.").font(.footnote).foregroundStyle(p.dim) }
         }
@@ -323,7 +327,8 @@ struct ContentView: View {
     private func restart() {
         // drill: words built from the five keys you miss most on this device
         let weak = savedMisses(store).sorted { $0.value > $1.value }.prefix(5).map(\.key)
-        session = Session(mode: mode, punct: punct, avoid: lastQuote, pool: mode.kind == .drill ? drillPool(words, weak: weak) : nil)
+        let list = WordList(saved: savedList)
+        session = Session(mode: mode, list: list, punct: punct, avoid: lastQuote, pool: mode.kind == .drill ? drillPool(list.all, weak: weak) : nil)
         if mode.kind == .quote { lastQuote = session.target.joined(separator: " ") }
         input = ""
         best = 0

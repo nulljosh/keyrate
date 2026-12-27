@@ -32,7 +32,6 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] Profile and avatar (upload or a generated keycap)
 
 ## 3.1.0: Languages
-- [ ] The four new languages and the 5k list in the Apple, Kotlin and terminal apps (on the web since 2026-12-18)
 
 ## 3.2.0: Practice
 
