@@ -19,7 +19,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 
 ## 2.7.0: Everywhere
 - [ ] Check it on the Pi itself (`keyrate` in the joshuatree shell, open :8080 from another device)
-- [ ] Android: emulator walk (type a full run on the soft keyboard), measure the release build (under 10 MB), Play internal test (Joshua signs in)
+- [ ] Android: emulator walk (type a full run on the soft keyboard), measure the release build (`cd kmp && ./gradlew :composeApp:assembleRelease` prints the size and fails at 10 MB), Play internal test (Joshua signs in)
 - [ ] Desktop: look at the text on a real Wayland, X11 and Windows screen (CI builds the .deb and .msi, and checks the system fonts first)
 
 ## 2.8.0: Fast and solid
@@ -27,7 +27,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 - [ ] CLOUDFLARE_API_TOKEN secret, then deploy on push
 
 ## 3.0.0: Online
-- [ ] Bests synced to your account (opt-in; storage format v2, hence the major). Format v2 is in on the web; still to do: the opt-in upload, and the privacy policy, which says results are not uploaded
+- [ ] Bests synced to your account (opt-in; storage format v2, hence the major). Format v2 and the opt-in upload are in on the web (switched off); still to do: approve `docs/SYNC-PRIVACY-DRAFT.md`, then switch it on
 - [ ] Leaderboards, daily and weekly per mode. The server (`/board`, switched off) and the web page (`/leaderboards/`, not linked) are in; still to do: approve `docs/LEADERBOARDS-PRIVACY-DRAFT.md` and follow its steps, then the screens in the apps
 - [ ] Profile and avatar (upload or a generated keycap)
 
