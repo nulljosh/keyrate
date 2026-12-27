@@ -42,12 +42,21 @@ final class PaywallTests: XCTestCase {
 
         openPro()
         waitFor("You have \(proName)")
+        openHeatMap()
+        waitFor("Keys you miss most: e")
+        picture("heat map")
 
         try store.expireSubscription(productIdentifier: yearly)
         openPro()
         waitFor("Get \(proName)")
         picture("expired")
+        openHeatMap()
+        let locked = waitFor("is part of \(proName)")
+        XCTAssertFalse(locked.contains("Keys you miss most"), "the heat map shows without Pro: \(locked)")
     }
+
+    /// The Progress tab with one missed key saved, so there is a heat map to show or lock.
+    private func openHeatMap() { launch(["-openTab", "progress", "-misses", "e:5"]) }
 
     /// Drill opens the plans; the other modes don't.
     func testDrillAsksForPro() {
