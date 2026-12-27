@@ -1,7 +1,7 @@
 // spark.js: the browser/Node client for spark-api, shaped like the client library the apps were already written against. No dependencies, works in browsers and Node 18+.
 //   import { createClient } from './spark.js'; const sb = createClient('https://api.heyitsmejosh.com');
 // Same shapes as before: { data, error } everywhere, sb.auth.*, sb.from(t)...then, sb.rpc, sb.storage.from(b), sb.functions.invoke.
-// OAuth: signInWithOAuth leaves for /auth/authorize, which must come back with access_token and refresh_token in the URL fragment. The server does not have that route yet.
+// OAuth: signInWithOAuth leaves for /auth/authorize, which must come back with access_token and refresh_token in the URL fragment, or error if it failed (an OAUTH_FAILED event). The server does not have that route yet.
 
 export function createClient(url, _anonKey, opts = {}) {
   const API = url.replace(/\/+$/, "");
@@ -46,6 +46,7 @@ export function createClient(url, _anonKey, opts = {}) {
   const OAUTH = "sb-spark-oauth";
   const asked = store.getItem(OAUTH);
   store.removeItem(OAUTH);
+  let oauthFailed = false;
   if (typeof location !== "undefined" && typeof history !== "undefined") {
     const u = new URL(location.href), h = new URLSearchParams(u.hash.slice(1));
     const access_token = h.get("access_token"), refresh_token = h.get("refresh_token");
@@ -53,13 +54,16 @@ export function createClient(url, _anonKey, opts = {}) {
       u.hash = ""; history.replaceState(null, "", u); // keep the tokens out of the address bar and history
       if (asked) raw("GET", "/auth/user", undefined, false, { Authorization: `Bearer ${access_token}` })
         .then((r) => save({ access_token, refresh_token, user: r.data }, "SIGNED_IN"));
+    } else if (asked && h.has("error")) {
+      u.hash = ""; history.replaceState(null, "", u);
+      oauthFailed = true;
     }
   }
 
   const auth = {
     onAuthStateChange(fn) {
       listeners.add(fn);
-      queueMicrotask(() => { fn(session ? "INITIAL_SESSION" : "SIGNED_OUT", session); if (recoveryToken) fn("PASSWORD_RECOVERY", session); }); // late subscribers (React effects) still see the reset link
+      queueMicrotask(() => { fn(session ? "INITIAL_SESSION" : "SIGNED_OUT", session); if (recoveryToken) fn("PASSWORD_RECOVERY", session); if (oauthFailed) fn("OAUTH_FAILED", session); }); // late subscribers (React effects) still see the reset link
       return { data: { subscription: { unsubscribe: () => listeners.delete(fn) } } }; },
     async getSession() { await fresh(); return { data: { session }, error: null }; },
     async getUser() { // same shape as before: { data: { user }, error }, with user null when signed out
