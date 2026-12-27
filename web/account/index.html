@@ -153,6 +153,7 @@ addEventListener('hashchange', () => { say(''); route(); });
 sb.auth.onAuthStateChange((event, s) => {
   session = s;
   if (event === 'PASSWORD_RECOVERY') recovering = true;
+  if (event === 'OAUTH_FAILED') say("Sign in didn't finish. Try again.", 'bad');
   route();
 });
 
