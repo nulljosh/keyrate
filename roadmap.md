@@ -19,7 +19,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 
 ## 2.7.0: Everywhere
 - [ ] Check it on the Pi itself (`keyrate` in the joshuatree shell, open :8080 from another device)
-- [ ] Android: emulator walk (type a full run on the soft keyboard), measure the release build (under 10 MB), Play internal test (Joshua signs in)
+- [ ] Android: emulator walk (type a full run on the soft keyboard), measure the release build (`cd kmp && ./gradlew :composeApp:assembleRelease` prints the size and fails at 10 MB), Play internal test (Joshua signs in)
 - [ ] Desktop: look at the text on a real Wayland, X11 and Windows screen (CI builds the .deb and .msi, and checks the system fonts first)
 
 ## 2.8.0: Fast and solid
