@@ -28,7 +28,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 
 ## 3.0.0: Online
 - [ ] Bests synced to your account (opt-in; storage format v2, hence the major). Format v2 and the opt-in upload are in on the web (switched off); still to do: approve `docs/SYNC-PRIVACY-DRAFT.md`, then switch it on
-- [ ] Leaderboards, daily and weekly per mode. The server (`/board`, switched off), the web page (`/leaderboards/`, not linked) and the iPhone, iPad and Mac screen (switched off) are in; still to do: approve `docs/LEADERBOARDS-PRIVACY-DRAFT.md` and follow its steps, then the screens in the Android, desktop and terminal apps
+- [ ] Leaderboards, daily and weekly per mode. The server (`/board`, switched off), the web page (`/leaderboards/`, not linked), the iPhone, iPad and Mac screen (switched off) and a read-only `keyrate board` in the terminal (switched off) are in; still to do: approve `docs/LEADERBOARDS-PRIVACY-DRAFT.md` and follow its steps, then the screens in the Android and desktop apps, and adding a run from the terminal
 - [ ] Profile and avatar (upload or a generated keycap)
 
 ## 3.1.0: Languages
