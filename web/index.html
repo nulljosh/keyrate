@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="palette.css?v=7">
 <link rel="stylesheet" href="/vendor/landing.css">
 <script defer src="/vendor/landing.js" data-shape="bars"></script>
-<link rel="stylesheet" href="hero.css?v=8">
+<link rel="stylesheet" href="hero.css?v=9">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -104,10 +104,10 @@
 </head>
 <body id="top">
 <nav class="topbar" aria-label="Site">
-  <a href="/" class="tb-brand" aria-label="Keyrate home"><img src="icon.svg?v=6" alt="" width="30" height="30"><span>Keyrate</span></a>
-  <div class="tb-acct" id="acct"><a href="/account/#login" class="tb-link">Log in</a><a href="/account/#signup" class="tb-btn">Sign up</a></div>
+  <a href="/" class="tb-brand" aria-label="Keyrate home"><img src="icon.svg?v=6" alt="" width="30" height="30"></a>
+  <div class="tb-acct"><a href="/account/#login" class="tb-btn" id="acct" aria-label="Log in or sign up" title="Log in or sign up"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></a></div>
 </nav>
-<script>/* signed in on this browser: one Account link instead of the pair */try{const s=JSON.parse(localStorage.getItem("sb-spark-auth-token"));if(s&&s.user)document.getElementById("acct").innerHTML='<a href="/account/" class="tb-btn">Account</a>'}catch(e){}</script>
+<script>/* signed in on this browser: one Account link instead of the pair */try{const s=JSON.parse(localStorage.getItem("sb-spark-auth-token"));const a=document.getElementById("acct");if(s&&s.user){a.href="/account/";a.title="Account";a.setAttribute("aria-label","Account")}}catch(e){}</script>
 <main>
 <header class="lp-hero">
   <h1>Find your <span>weak keys.</span></h1>

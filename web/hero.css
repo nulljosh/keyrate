@@ -24,6 +24,6 @@
 .tb-brand img { border-radius: 8px; display: block; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7); }
 .tb-acct { display: flex; align-items: center; gap: 6px; }
 .tb-link, .tb-btn { display: inline-flex; align-items: center; min-height: 40px; font-size: .9375rem; font-weight: 600; padding: 0 16px; border-radius: 999px; line-height: 1; }
-.tb-btn { background: #2b9bff; color: #001428; } .tb-btn:hover, .tb-link:hover { opacity: .85; }
-@media (max-width: 380px) { .tb-brand span { display: none; } }
+.tb-btn { background: #2b9bff; color: #001428; width: 40px; justify-content: center; padding: 0; }
+.tb-btn .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .tb-btn:hover, .tb-link:hover { opacity: .85; }
 @media (max-width: 560px) { .lp-hero { padding-left: 10px; padding-right: 10px; padding-bottom: 32px; } .win { margin-top: 32px; } }
