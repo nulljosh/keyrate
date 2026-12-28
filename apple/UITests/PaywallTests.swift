@@ -91,7 +91,9 @@ final class PaywallTests: XCTestCase {
     private func typeWrongWord() throws {
         let typed = try value("Type the words shown"), left = try value("Words to type")
         app.typeText("teh ")
-        sleep(2)
+        // A slow simulator delivers the keys late, so wait for them instead of looking once.
+        let end = Date().addingTimeInterval(30)
+        repeat { sleep(2) } while try value("Type the words shown") != typed + "teh " && Date() < end
         XCTAssertEqual(try value("Type the words shown"), typed + "teh ")
         XCTAssertEqual(try value("Words to type"), left.split(separator: " ").dropFirst().joined(separator: " "))
     }
