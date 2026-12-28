@@ -7,6 +7,7 @@ import Foundation
 
 let args = Array(CommandLine.arguments.dropFirst())
 if args.first == "--check" { runChecks(); exit(0) }
+if args.first == "board" { showBoard(Array(args.dropFirst())); exit(0) }
 if args.first == "--version" { print("keyrate 2.5.1"); exit(0) }
 if args.first == "--help" || args.first == "-h" {
     print("""
