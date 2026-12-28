@@ -1,7 +1,7 @@
 /* Hero: the icon's orange to red, the headline in white, and the real test in an app window right under it. */
-.lp-hero { background: linear-gradient(#ff9a2e, #ff4136); padding: clamp(96px, 13vh, 144px) 20px 64px; }
+.lp-hero { background: linear-gradient(#d9381e, #d9381e 30%, #ff9a2e); padding: clamp(96px, 13vh, 144px) 20px 64px; }
 .lp-hero h1 { color: #fff; font-size: clamp(2.75rem, 7.6vw, 5.75rem); letter-spacing: -.035em; line-height: 1.02; margin: 0; }
-.lp-hero h1 span { color: #001f3f; white-space: nowrap; }
+.lp-hero h1 span { color: #ffd23f; white-space: nowrap; }
 .lp-hero .lp-lede { color: #fff; font-size: clamp(1.125rem, 1.8vw, 1.375rem); font-weight: 500; margin-top: 16px; }
 .lp-hero .lp-cta { margin-top: 28px; }
 .lp-hero .lp-btn { padding: 12px 24px; font-size: 1rem; font-weight: 600; color: #fff; border-color: #fff; }

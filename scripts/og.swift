@@ -6,10 +6,11 @@ let W = 1200, H = 630
 let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: W, pixelsHigh: H, bitsPerSample: 8, samplesPerPixel: 4,
                            hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
 NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-let ink = NSColor(srgbRed: 0.114, green: 0.114, blue: 0.122, alpha: 1), grey = NSColor(srgbRed: 0.431, green: 0.431, blue: 0.451, alpha: 1)
-let blue = NSColor(srgbRed: 0, green: 0.478, blue: 1, alpha: 1), cap = NSColor(srgbRed: 0.961, green: 0.961, blue: 0.969, alpha: 1)
-let line = NSColor(srgbRed: 0.898, green: 0.898, blue: 0.918, alpha: 1)
-NSColor.white.setFill(); NSRect(x: 0, y: 0, width: W, height: H).fill()
+let ink = NSColor.white, grey = NSColor.white, letter = NSColor(srgbRed: 0.114, green: 0.114, blue: 0.122, alpha: 1)
+let blue = NSColor(srgbRed: 0, green: 0.478, blue: 1, alpha: 1), cap = NSColor.white
+let line = NSColor(srgbRed: 0.66, green: 0.14, blue: 0.08, alpha: 1)
+NSGradient(starting: NSColor(srgbRed: 0.851, green: 0.220, blue: 0.118, alpha: 1), ending: NSColor(srgbRed: 1, green: 0.604, blue: 0.180, alpha: 1))!
+  .draw(in: NSRect(x: 0, y: 0, width: W, height: H), angle: -90)
 func y(_ top: CGFloat, _ h: CGFloat) -> CGFloat { CGFloat(H) - top - h } // top-left coordinates
 func text(_ s: String, _ size: CGFloat, _ weight: NSFont.Weight, _ color: NSColor, x: CGFloat, top: CGFloat, kern: CGFloat = 0) {
   let a: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: color, .kern: kern]
@@ -30,8 +31,7 @@ for (i, ch) in keys.enumerated() {
   let on = lit.contains(ch)
   if !on { line.setFill(); NSBezierPath(roundedRect: r.offsetBy(dx: 0, dy: -5), xRadius: 16, yRadius: 16).fill() }
   (on ? blue : cap).setFill(); let p = NSBezierPath(roundedRect: r, xRadius: 16, yRadius: 16); p.fill()
-  if !on { line.setStroke(); p.lineWidth = 2; p.stroke() }
-  let a: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 34, weight: .semibold), .foregroundColor: on ? NSColor.white : grey]
+    let a: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 34, weight: .semibold), .foregroundColor: on ? NSColor.white : letter]
   let s = NSAttributedString(string: String(ch), attributes: a), sz = s.size()
   s.draw(at: NSPoint(x: r.midX - sz.width / 2, y: r.midY - sz.height / 2 + 2))
 }

@@ -111,7 +111,11 @@
 </style>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script>if (parent !== window) document.documentElement.classList.add('embed')</script>
-<style>.embed .corner { display: none !important; }</style>
+<style>
+  /* on the landing the test is a short demo: fewer controls, no corner links */
+  .embed .corner, .embed :is([data-mode="drill"], [data-mode="lesson"], [data-mode="custom"], #list, #zen, #blind, #stopErr, #sound, #history, #theme, #lang) { display: none !important; }
+  .embed body { padding: 2rem 1rem; justify-content: flex-start; }
+</style>
 </head>
 <body>
 <a class="corner home" href="/" aria-label="Keyrate home"><img src="/icon.svg?v=5" alt="" width="28" height="28"><span>Keyrate</span></a>
@@ -186,6 +190,9 @@ import { LANGS, UI, fill } from '../lang.js'
 
 const $ = s => document.querySelector(s)
 const wordsEl = $('#words'), caret = $('#caret'), live = $('#live'), sink = $('#sink'), result = $('#result'), hint = $('#hint')
+// embedded on the landing, the test takes the keyboard only once it is used, so it never traps the page's keys
+let touched = parent === window
+for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { if (!touched) { touched = true; hint.innerHTML = tr('hint', KEYS) } }, true)
 const KEYS = { tab: '<kbd>Tab</kbd>', esc: '<kbd>Esc</kbd>', enter: '<kbd>Enter</kbd>' }
 // the language you type in is the language you read: the words, the proverbs and every label
 let lang = 'en', bank = { words: WORDS, quotes: QUOTES }, loading = 0
@@ -262,10 +269,10 @@ function reset() {
     : new Session({ kind, n, punct, possessive: lang === 'en', words: words(), quotes: bank.quotes, avoid: lastQuote })
   if (kind === 'quote') lastQuote = session.target.join(' ')
   result.classList.remove('show'); wordsEl.classList.remove('blur'); document.body.classList.remove('typing')
-  $('#srResult').textContent = ''; hint.innerHTML = tr('hint', KEYS)
+  $('#srResult').textContent = ''; hint.innerHTML = touched ? tr('hint', KEYS) : tr('click')
   const guide = $('#guide'); guide.hidden = $('#guideText').hidden = kind !== 'lesson'
   if (kind === 'lesson') drawKeys(guide, new Set())
-  counter(); sink.value = ''; shown = 0; render(); sink.focus({ preventScroll: true })
+  counter(); sink.value = ''; shown = 0; render(); if (touched) sink.focus({ preventScroll: true })
 }
 
 const counter = () => { live.textContent = kind === 'time' ? session.remaining(Date.now()) : `${Math.min(session.typed.length - 1, session.total)}/${session.total}` }
