@@ -44,7 +44,7 @@
   #hRuns { max-height: 40vh; overflow-y: auto; } #hRuns table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
   #hRuns th { text-align: start; font-weight: 400; color: var(--dim); font-size: .8rem; position: sticky; top: 0; background: var(--bg, #fafafa); } #hRuns :is(td, th) { padding: .35rem .5rem .35rem 0; } #hRuns td { border-top: 1px solid var(--border, #ddd); }
   #hRuns :is(td, th):nth-child(n+2) { text-align: end; white-space: nowrap; }
-  #lang { font: inherit; font-size: .9rem; color: var(--dim); background: transparent; border: 0; border-radius: 999px; padding: .3rem .5rem; cursor: pointer; } #lang:focus-visible { outline: 2px solid var(--text, #111); outline-offset: 2px; } #lang option { color: #111; background: #fff; }
+  #lang { -webkit-appearance: none; appearance: none; font: inherit; font-size: .9rem; color: var(--dim); background: transparent; border: 0; border-radius: 999px; padding: .3rem .5rem; cursor: pointer; } #lang:focus-visible { outline: 2px solid var(--text, #111); outline-offset: 2px; } #lang option { color: #111; background: #fff; }
   @media (max-width: 600px) { #customBox, #historyBox { width: 94vw; padding: 1rem; } .home span { display: none; } .corner { top: 8px; } }
   #stage { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; max-width: 100%; }
   h1 { font-size: 1rem; font-weight: 600; letter-spacing: .02em; margin: 0; color: var(--dim); }
@@ -110,9 +110,11 @@
   @media (max-width: 600px) { #words { font-size: 1.3rem; } #result .big { font-size: 3rem; } #result dl { gap: 1rem; } }
 </style>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<script>if (parent !== window) document.documentElement.classList.add('embed')</script>
+<style>.embed .corner { display: none !important; }</style>
 </head>
 <body>
-<a class="corner home" href="/" aria-label="Keyrate home"><img src="/icon.svg?v=4" alt="" width="28" height="28"><span>Keyrate</span></a>
+<a class="corner home" href="/" aria-label="Keyrate home"><img src="/icon.svg?v=5" alt="" width="28" height="28"><span>Keyrate</span></a>
 <a class="corner acct" href="/account/" id="acct">Log in</a>
 <script>/* signed in on this browser: Account instead of Log in */try{const s=JSON.parse(localStorage.getItem("sb-spark-auth-token"));if(s&&s.user)document.getElementById("acct").textContent="Account"}catch(e){}</script>
 <main id="stage">
