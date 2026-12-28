@@ -56,14 +56,27 @@ jobs:
   # outside Xcode (developer.apple.com/forums/thread/826971). Signed, or the store refuses.
   pro:
     if: github.event_name == 'pull_request'
-    runs-on: macos-26
-    timeout-minutes: 40
+    runs-on: macos-26-intel   # on 2026-12-27 no Apple chip Mac came
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen && cd apple && xcodegen generate -q
+      # Not from Homebrew: on this Intel Mac that took over 40 minutes.
+      - run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/x.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/x.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/x.zip" -d "$RUNNER_TEMP" && cd apple && "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate -q
+      # A fresh Intel Mac can list no iPhones until its simulators are up, and a phone still starting makes the test give up.
+      - name: Start the iPhone all the way
+        timeout-minutes: 20
+        run: |
+          for i in 1 2 3 4 5 6; do
+            ID=$(xcrun simctl list devices available | grep -A20 "iOS 26.2" | grep "iPhone 17 Pro Max" | head -1 | grep -oE "[0-9A-F-]{36}") && break; sleep 20
+          done
+          xcrun simctl bootstatus "$ID" -b | tail -3
+          echo "PHONE=$ID" >> "$GITHUB_ENV"
       - name: Buy Keyrate Pro on an iPhone
         run: |
-          xcodebuild test -project apple/Keyrate.xcodeproj -scheme KeyratePro -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.2' -resultBundlePath pro.xcresult -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          xcodebuild test -project apple/Keyrate.xcodeproj -scheme KeyratePro -destination "id=$PHONE" -resultBundlePath pro.xcresult -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
           grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -5
       - if: always()
         run: xcrun xcresulttool export attachments --path pro.xcresult --output-path shots || true
