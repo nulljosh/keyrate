@@ -1,16 +1,22 @@
 import SwiftUI
+#if os(iOS)
+import GameController
+#endif
 
+/// The system's own colours, so the app follows light, dark and Increase Contrast by itself. Blue marks a miss.
 struct Palette {
-    // dim is small text (4.5:1 needed), word is the large upcoming words (3:1 needed)
+    // dim is small text, word is the large upcoming words (3:1 needed)
     let bg, text, dim, word, chip, bad, hi: Color
-    // Colours from web/palette.css: white and cool greys in light, near-black and cool greys in dark, blue only for a
-    // miss. Never the warm paper or brown-black the shared jaybulb tokens use.
-    static let ink = Color(red: 0.114, green: 0.114, blue: 0.122)   // #1d1d1f
-    static let snow = Color(red: 0.961, green: 0.961, blue: 0.969)  // #f5f5f7
-    static let light = Palette(bg: .white, text: ink, dim: ink.opacity(0.66), word: ink.opacity(0.52), chip: snow,
-                               bad: Color(red: 0, green: 0.478, blue: 1), hi: ink.opacity(0.12))
-    static let dark = Palette(bg: Color(red: 0.043, green: 0.043, blue: 0.047), text: snow, dim: snow.opacity(0.66), word: snow.opacity(0.52),
-                              chip: Color(red: 0.110, green: 0.110, blue: 0.118), bad: Color(red: 0.039, green: 0.518, blue: 1), hi: snow.opacity(0.16))
+    #if os(iOS)
+    private static let back = Color(uiColor: .systemBackground)
+    /// Progress sits on the grouped grey with its cards on top, like Settings.
+    static let grouped = Color(uiColor: .systemGroupedBackground), card = Color(uiColor: .secondarySystemGroupedBackground)
+    #else
+    private static let back = Color(nsColor: .textBackgroundColor) // white or near black: the window grey dims the words
+    static let grouped = back, card = Color.primary.opacity(0.06)
+    #endif
+    static let system = Palette(bg: back, text: .primary, dim: .secondary, word: .primary.opacity(0.5),
+                                chip: .primary.opacity(0.06), bad: .blue, hi: .primary.opacity(0.14))
 }
 
 struct DefaultsStore: Store {
@@ -21,8 +27,6 @@ struct DefaultsStore: Store {
 
 
 struct ContentView: View {
-    @Environment(\.colorScheme) private var scheme
-    @AppStorage("appearance") private var appearance = Appearance.system
     @ObservedObject private var pro = ProStore.shared
     @State private var mode = modes[2]
     @State private var punct = false
@@ -39,7 +43,9 @@ struct ContentView: View {
     /// The countdown ticks only during a run in a window on screen; nothing runs in the background.
     private var ticking: Bool { session.started && !session.done && phase == .active }
 
-    private var p: Palette { scheme == .dark ? .dark : .light }
+    private let p = Palette.system
+    /// False while another tab is up, so a restart there never raises the keyboard.
+    @State private var onScreen = true
     /// Follows Dynamic Type (and the Mac's text size), capped so three lines of words still fit the window.
     @ScaledMetric(relativeTo: .title2) private var typeScale: CGFloat = 1
     #if os(iOS)
@@ -52,7 +58,7 @@ struct ContentView: View {
     #endif
     /// The window's content size, measured below, so the test scales and centres in any window.
     @State private var area = CGSize(width: 980, height: 720)
-    /// Tab and Return work everywhere except iOS 16, where only the restart chip does.
+    /// Tab and Return work everywhere except iOS 16, where only the restart button does.
     private var keyHints: Bool {
         #if os(iOS)
         if #available(iOS 17, *) { return true } else { return false }
@@ -62,10 +68,9 @@ struct ContentView: View {
     }
     private var nowMs: Int64 { Int64(ProcessInfo.processInfo.systemUptime * 1000) + 1 } // never 0, Session reads 0 as "not started"
 
-    /// The splash plays once, on the very first launch. After an update, a What's New sheet shows once instead.
+    /// After an update, a What's New sheet shows once. A first launch gets the splash instead (RootView).
     private static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     private static let seen = UserDefaults.standard.string(forKey: "seenVersion")
-    @State private var splash = seen == nil && UserDefaults.standard.string(forKey: "shot") == nil // store shots skip it
     @State private var whatsNew = seen != nil && seen != version
 
     var body: some View {
@@ -93,23 +98,23 @@ struct ContentView: View {
                     }
                     .modifier(KeyHandlers(tab: { restart() }, enter: { if session.done { restart(); return true }; return false }))
                 if let r = session.result { resultView(r) } else {
-                    Text(keyHints ? "Start typing. Tab restarts." : "Start typing.").font(.subheadline).foregroundStyle(p.dim)
+                    Text(focus ? (keyHints ? "Start typing. Tab restarts." : "Start typing.") : "Tap the words to type.").font(.subheadline).foregroundStyle(p.dim)
                 }
             }
             .padding(24)
-            .frame(maxWidth: .infinity, minHeight: max(area.height - 72, 400)) // centred in the window, clear of the bars
+            .frame(maxWidth: .infinity, minHeight: max(area.height - 32, 320)) // centred between the bars
         }
-        .safeAreaInset(edge: .top) { // functional layer: the only glass. A compact centred pill on the Mac, as on the web
-            #if os(macOS)
-            modeBar.padding(4).fixedSize().glassBar().frame(maxWidth: .infinity).padding(.top, 20)
-            #else
-            modeBar.padding(6).glassBar().padding(.horizontal, 16).padding(.top, 8)
-            #endif
+        .modifier(TestBar(mode: modeChoice, punct: punctChoice, title: modeName(mode), restart: restart, done: { focus = false }))
+        .background { // Cmd-1 to Cmd-7 pick a mode
+            ForEach(modes.indices, id: \.self) { i in
+                Button(modeName(modes[i])) { pick(modes[i]) }.keyboardShortcut(KeyEquivalent(Character("\(i + 1)")), modifiers: .command)
+            }
+            .opacity(0).frame(width: 0, height: 0).accessibilityHidden(true)
         }
         .background(GeometryReader { g in Color.clear.onAppear { area = g.size }.onChange(of: g.size) { area = $0 } })
         .background(p.bg.ignoresSafeArea())
-        .overlay { if splash { Splash(shown: $splash, bg: p.bg) } }
-        .onAppear { UserDefaults.standard.set(Self.version, forKey: "seenVersion") }
+        .onAppear { onScreen = true; UserDefaults.standard.set(Self.version, forKey: "seenVersion") }
+        .onDisappear { onScreen = false }
         .sheet(isPresented: $whatsNew) { WhatsNew(version: Self.version) }
         .task { try? await Task.sleep(for: .milliseconds(300)); focus = true } // the field is not focusable until the window is up
         #if DEBUG
@@ -123,6 +128,9 @@ struct ContentView: View {
         }
         .onChange(of: session.done) { done in
             if done, let r = session.result {
+                #if os(iOS)
+                if GCKeyboard.coalesced == nil { focus = false } // the on-screen keyboard would cover the result
+                #endif
                 best = session.pasted ? Int(store.get(session.list.key(mode)) ?? "") ?? 0 : recordRun(store, mode, r.wpm, list: session.list)
                 if !session.pasted {
                     addMisses(store, session.misses)
@@ -177,79 +185,50 @@ struct ContentView: View {
         return out
     }
 
-    /// One row on the Mac (the window is always wide enough); wraps on a phone.
-    @ViewBuilder private var modeBar: some View {
-        #if os(macOS)
-        HStack(spacing: 4) { barItems }
-        #else
-        Flow(hSpacing: 4, vSpacing: 4, centered: true) { barItems }
-        #endif
-    }
-
-    @ViewBuilder private var barItems: some View {
-        Group {
-            ForEach(modes.indices, id: \.self) { i in
-                chip(modes[i].label, on: modes[i] == mode) { pick(modes[i]) }
-                    .keyboardShortcut(KeyEquivalent(Character("\(i + 1)")), modifiers: .command) // Cmd-1 to Cmd-6
-                if i == 2 || i == modes.count - 1 { divider } // time | words and quote | toggles, as on the web
-            }
-            chip("punct", on: punct) { punct.toggle(); restart() }
-            chip("restart", on: false) { restart() }
-                .keyboardShortcut("r", modifiers: .command)
-            // One click cycles auto, light, dark, as on the web (a Picker in a Menu showed an empty submenu on macOS 13)
-            Button {
-                let all = Appearance.allCases
-                appearance = all[(all.firstIndex(of: appearance)! + 1) % all.count]
-            } label: {
-                Label(appearance == .system ? "auto" : appearance.rawValue, systemImage: "circle.lefthalf.filled")
-                    .labelStyle(.titleAndIcon).font(.subheadline).foregroundStyle(p.dim)
-                    .padding(.horizontal, 14).frame(minHeight: 36).contentShape(Capsule())
-            }
-            .buttonStyle(.plain)
-            .help("Appearance: auto follows your device")
-            .accessibilityLabel("Appearance, \(appearance == .system ? "auto" : appearance.rawValue)")
-        }
-    }
-
-    private var divider: some View {
-        Text("|").font(.subheadline).foregroundStyle(p.dim.opacity(0.5)).padding(.vertical, 8).accessibilityHidden(true)
-    }
-
-    private func chip(_ label: String, on: Bool, _ action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(label).font(.subheadline).foregroundStyle(on ? p.text : p.dim)
-                .padding(.horizontal, 14).frame(minHeight: 36)
-                .background(on ? p.chip : .clear, in: Capsule())
-                .contentShape(Capsule())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(on ? .isSelected : [])
-    }
+    private var modeChoice: Binding<Int> { Binding(get: { modes.firstIndex(of: mode) ?? 2 }, set: { pick(modes[$0]) }) }
+    private var punctChoice: Binding<Bool> { Binding(get: { punct }, set: { punct = $0; restart() }) }
 
     private func resultView(_ r: Stats) -> some View {
+        VStack(spacing: 16) {
+            resultNumbers(r).accessibilityElement(children: .combine)
+            Button("Next test", action: restart).buttonStyle(.borderedProminent).controlSize(.large)
+            if keyHints { Text("Enter restarts.").font(.footnote).foregroundStyle(p.dim) }
+        }
+    }
+
+    private func resultNumbers(_ r: Stats) -> some View {
         VStack(spacing: 12) {
-            HStack(alignment: .lastTextBaseline, spacing: 6) {
+            HStack(alignment: .lastTextBaseline, spacing: 8) {
                 Text("\(r.wpm)").font(.system(size: wordSize * 2.5, weight: .semibold)).foregroundStyle(p.text)
                 Text("wpm").font(.callout).foregroundStyle(p.dim)
             }
-            HStack(spacing: 24) {
-                stat("accuracy", "\(r.accuracy)%")
-                stat("keys", "\(session.keyAccuracy)%")
-                stat("raw", "\(r.raw)")
-                stat("chars", "\(r.correct)/\(r.wrong)")
-                stat("consistency", "\(session.consistency)%")
+            ViewThatFits(in: .horizontal) { // large text moves the five numbers onto two rows
+                HStack(spacing: 24) { speedStats(r); typedStats(r) }
+                VStack(spacing: 12) {
+                    HStack(spacing: 24) { speedStats(r) }
+                    HStack(spacing: 24) { typedStats(r) }
+                }
             }
             sparkline(session.curve, height: 64, floor: Int(Double(session.curve.min() ?? 0) * 0.8)).accessibilityLabel("Words per minute over the run")
             keyboard(topMisses(session.misses))
             Text("best \(best) wpm · \(mode.kind == .time ? "\(mode.n)s" : mode.label)\(session.list == WordList() ? "" : " · \(session.list.name)")").font(.subheadline).foregroundStyle(p.dim)
             sparkline(runs(store))
-            if keyHints { Text("Enter restarts.").font(.footnote).foregroundStyle(p.dim) }
         }
-        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private func speedStats(_ r: Stats) -> some View {
+        stat("accuracy", "\(r.accuracy)%")
+        stat("keys", "\(session.keyAccuracy)%")
+        stat("raw", "\(r.raw)")
+    }
+
+    @ViewBuilder private func typedStats(_ r: Stats) -> some View {
+        stat("chars", "\(r.correct)/\(r.wrong)")
+        stat("consistency", "\(session.consistency)%")
     }
 
     private func stat(_ label: String, _ value: String) -> some View {
-        VStack(spacing: 2) {
+        VStack(spacing: 4) {
             Text(label).font(.caption).foregroundStyle(p.dim)
             Text(value).font(.title3).foregroundStyle(p.text)
         }
@@ -266,7 +245,7 @@ struct ContentView: View {
                         HStack(spacing: 3) {
                             ForEach(row.map(String.init), id: \.self) { k in
                                 Text(k == " " ? "space" : k)
-                                    .font(.system(size: 14, weight: lit.contains(k) ? .semibold : .regular))
+                                    .font(.system(.footnote, weight: lit.contains(k) ? .semibold : .regular))
                                     .foregroundStyle(lit.contains(k) ? .white : p.dim)
                                     .frame(width: k == " " ? 160 : 30, height: 30)
                                     .background(lit.contains(k) ? p.bad : p.chip, in: RoundedRectangle(cornerRadius: 6))
@@ -274,6 +253,7 @@ struct ContentView: View {
                         }
                     }
                 }
+                .dynamicTypeSize(...DynamicTypeSize.xLarge) // the letters sit in 30 point keys
                 .accessibilityHidden(true)
             }
             Text(missedLine(top)).font(.subheadline).foregroundStyle(p.dim)
@@ -335,24 +315,95 @@ struct ContentView: View {
         if mode.kind == .quote { lastQuote = session.target.joined(separator: " ") }
         input = ""
         best = 0
-        focus = true
+        focus = onScreen
     }
 }
 
-extension View {
-    /// Liquid Glass on iOS and macOS 26, the regular material before that.
-    @ViewBuilder func glassBar() -> some View {
-        // Liquid Glass needs the iOS 26 SDK (Xcode 26); older toolchains build the material fallback only.
-        #if compiler(>=6.2)
-        if #available(iOS 26, macOS 26, *) { glassEffect(.regular, in: RoundedRectangle(cornerRadius: 24)) } else { background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous)) }
+private func modeName(_ m: Mode) -> String {
+    switch m.kind {
+    case .time: return "\(m.n) seconds"
+    case .words: return "\(m.n) words"
+    case .quote: return "Quote"
+    case .drill: return "Drill"
+    }
+}
+
+/// The test's controls, in the system's bars: a menu under the title on iPhone and iPad, a segmented control in the
+/// Mac's toolbar. Numbers and symbols only; every one has a spoken name.
+private struct TestBar: ViewModifier {
+    @Binding var mode: Int
+    @Binding var punct: Bool
+    let title: String
+    let restart: () -> Void
+    let done: () -> Void
+
+    func body(content: Content) -> some View {
+        #if os(macOS)
+        content.toolbar {
+            ToolbarItem(placement: .principal) {
+                Picker("Test", selection: $mode) {
+                    ForEach(modes.indices, id: \.self) { i in segment(modes[i]).tag(i) }
+                }
+                .pickerStyle(.segmented).help("Test length, Cmd-1 to Cmd-7")
+            }
+            ToolbarItemGroup(placement: .primaryAction) {
+                punctToggle
+                restartButton.keyboardShortcut("r", modifiers: .command)
+            }
+        }
         #else
-        background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24))
+        content
+            .scrollDismissesKeyboard(.interactively)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) { punctToggle }
+                ToolbarItem(placement: .principal) {
+                    Menu {
+                        Picker("Test", selection: $mode) {
+                            ForEach(modes.indices, id: \.self) { i in Text(modeName(modes[i])).tag(i) }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(title).font(.headline)
+                            Image(systemName: "chevron.down").font(.caption2.weight(.bold)).accessibilityHidden(true)
+                        }
+                        .foregroundStyle(.primary).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("mode")
+                    .accessibilityLabel(title)
+                }
+                ToolbarItem(placement: .navigationBarTrailing) { restartButton }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done", action: done)
+                }
+            }
         #endif
     }
+
+    private var punctToggle: some View {
+        Toggle(isOn: $punct) { Label("Punctuation and numbers", systemImage: "exclamationmark.questionmark") }
+            .toggleStyle(.button).help("Punctuation and numbers")
+    }
+
+    private var restartButton: some View {
+        Button(action: restart) { Label("Restart", systemImage: "arrow.clockwise") }.help("Restart")
+    }
+
+    #if os(macOS)
+    @ViewBuilder private func segment(_ m: Mode) -> some View {
+        switch m.kind {
+        case .time: Text("\(m.n)s").accessibilityLabel(modeName(m))
+        case .words: Text("\(m.n)w").accessibilityLabel(modeName(m))
+        case .quote: Image(systemName: "text.quote").accessibilityLabel("Quote")
+        case .drill: Image(systemName: "scope").accessibilityLabel("Drill")
+        }
+    }
+    #endif
 }
 
 /// Tab restarts, Return restarts after a result. onKeyPress needs macOS 14 / iOS 17; on macOS 13 an AppKit key
-/// monitor does the same job. iOS 16 relies on the restart chip (a hardware keyboard there is rare).
+/// monitor does the same job. iOS 16 relies on the restart button (a hardware keyboard there is rare).
 private struct KeyHandlers: ViewModifier {
     let tab: () -> Void
     let enter: () -> Bool
@@ -410,10 +461,11 @@ struct WhatsNew: View {
             Text("What's new in Keyrate \(version)").font(.system(.title2, weight: .bold))
             item("chart.line.uptrend.xyaxis", "A new Progress tab", "Your bests and your trend.")
             item("scope", "Keyrate Pro", "Drill the keys you miss most, and see them all on a heat map. 3 days free.")
-            item("gearshape", "Settings", "Light, dark or auto, and an optional account.")
-            Button("Continue") { dismiss() }.keyboardShortcut(.defaultAction).frame(maxWidth: .infinity)
+            item("gearshape", "A native look", "The system's own tab bar, toolbar and settings.")
+            Button { dismiss() } label: { Text("Continue").frame(maxWidth: .infinity) }
+                .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
         }
-        .padding(28).frame(width: 420)
+        .padding(28).frame(maxWidth: 420)
     }
     private func item(_ icon: String, _ title: String, _ body: String) -> some View {
         HStack(alignment: .top, spacing: 14) {

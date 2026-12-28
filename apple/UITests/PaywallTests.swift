@@ -61,8 +61,11 @@ final class PaywallTests: XCTestCase {
     /// Drill opens the plans; the other modes don't.
     func testDrillAsksForPro() {
         launch(["-shot", "typing"])
-        let drill = app.buttons["drill"].firstMatch
-        XCTAssertTrue(drill.waitForExistence(timeout: 60), "no drill button")
+        let menu = app.buttons.matching(NSPredicate(format: "identifier == 'mode' OR label == '25 words'")).firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 60), "no mode menu")
+        menu.tap()
+        let drill = app.buttons["Drill"].firstMatch
+        XCTAssertTrue(drill.waitForExistence(timeout: 30), "no Drill in the menu")
         drill.tap()
         waitFor("Drill: 25 words")
     }
@@ -72,8 +75,7 @@ final class PaywallTests: XCTestCase {
     func testTypingRotationAndVoiceOver() throws {
         launch(["-shot", "typing"])
         waitFor("Words to type")
-        XCTAssertTrue(try find("25 words").isSelected, "VoiceOver is not told which mode is on")
-        XCTAssertFalse(try find("50 words").isSelected, "VoiceOver is told the wrong mode is on")
+        XCTAssertTrue(labels(in: try app.snapshot()).contains("25 words"), "VoiceOver is not told which mode is on")
         picture("keyboard")
         try typeWrongWord()
 

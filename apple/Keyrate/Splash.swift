@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The brand mark on its 1024 grid (brand/mark.svg): four keys, three staggered under them, a space bar.
-/// `missed` draws only the middle key of the second row, the one the icon paints red; otherwise every other key.
+/// `missed` draws only the middle key of the second row, the one the icon paints blue; otherwise every other key.
 struct KeycapsMark: Shape {
     var missed = false
     func path(in r: CGRect) -> Path {
@@ -17,7 +17,7 @@ struct KeycapsMark: Shape {
     }
 }
 
-/// Launch splash: the keys draw in, fill (the missed one red), then scale away. About 1.1 s, once per launch.
+/// Launch splash: the keys draw in, fill (the missed one blue), then scale away. About 1.1 s, once per launch.
 struct Splash: View {
     @Binding var shown: Bool
     let bg: Color
@@ -25,9 +25,7 @@ struct Splash: View {
     @State private var trim: CGFloat = 0
     @State private var fill = 0.0
     @State private var out = false
-    @Environment(\.colorScheme) private var scheme
-    private var ink: Color { scheme == .dark ? Color(red: 0.961, green: 0.961, blue: 0.969) : Color(red: 0.114, green: 0.114, blue: 0.122) }
-    private var miss: Color { scheme == .dark ? Color(red: 0.039, green: 0.518, blue: 1) : Color(red: 0, green: 0.478, blue: 1) }
+    private let ink = Color.primary, miss = Color.blue
 
     var body: some View {
         ZStack {
