@@ -36,7 +36,7 @@ Now: **2.5.1** (2026-11-19: the terminal app builds on Linux; brew on macOS and 
 ## 3.2.0: Practice
 
 ## 4.0.0: Races
-- [ ] Live races and matchmaking on Durable Objects
+- [ ] Live races and matchmaking on Durable Objects. The server (`/race/ws`) and the web page (`/race/`, not linked) are in; still to do: approve `docs/RACES-PRIVACY-DRAFT.md` and follow its steps
 
 ## The long road (one line each; a major only when stored data or the scoring changes)
 - 5.0.0: Coach. A plan built from your weak keys: daily drills, streaks, a weekly report
