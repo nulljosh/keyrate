@@ -124,7 +124,10 @@ struct ContentView: View {
         .onChange(of: session.done) { done in
             if done, let r = session.result {
                 best = session.pasted ? Int(store.get(session.list.key(mode)) ?? "") ?? 0 : recordRun(store, mode, r.wpm, list: session.list)
-                if !session.pasted { addMisses(store, session.misses) }
+                if !session.pasted {
+                    addMisses(store, session.misses)
+                    Leaderboards.record(store, mode, wpm: r.wpm, acc: r.accuracy, list: session.list)
+                }
             }
         }
         .onChange(of: savedList) { _ in restart() } // changed in the Mac's Settings window while the test is up
