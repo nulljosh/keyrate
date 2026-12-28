@@ -73,8 +73,39 @@ import SwiftUI
         Keychain.delete(keychainKey); email = nil
     }
 
-    private func token() -> String? {
-        Keychain.read(keychainKey).flatMap { try? JSONDecoder().decode(Session.self, from: $0) }?.access_token
+    private func token() -> String? { session()?.access_token }
+
+    private func session() -> Session? {
+        Keychain.read(keychainKey).flatMap { try? JSONDecoder().decode(Session.self, from: $0) }
+    }
+
+    private var refreshing: Task<Void, Never>?
+
+    /// The access token, renewed first if it has run out (web/spark.js does the same). Nil when signed out.
+    func freshToken() async -> String? {
+        guard let s = session() else { return nil }
+        if Self.expired(s.access_token) {
+            let task = refreshing ?? Task {
+                if let data = try? await call("/auth/token?grant_type=refresh_token", ["refresh_token": s.refresh_token]),
+                   (try? JSONDecoder().decode(Session.self, from: data)) != nil,
+                   session() != nil { Keychain.write(keychainKey, data) } // not if they logged out meanwhile
+                refreshing = nil
+            }
+            refreshing = task
+            await task.value
+        }
+        return token()
+    }
+
+    /// The token's own "exp" claim, with 30 seconds to spare.
+    private static func expired(_ token: String) -> Bool {
+        let parts = token.split(separator: ".")
+        guard parts.count == 3 else { return false }
+        var b = parts[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        b += String(repeating: "=", count: (4 - b.count % 4) % 4)
+        struct Claims: Decodable { let exp: Double }
+        guard let data = Data(base64Encoded: b), let claims = try? JSONDecoder().decode(Claims.self, from: data) else { return false }
+        return claims.exp - 30 < Date().timeIntervalSince1970
     }
 
     private func call(_ path: String, _ body: [String: String]?, method: String = "POST", token: String? = nil) async throws -> Data {

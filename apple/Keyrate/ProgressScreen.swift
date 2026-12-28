@@ -42,6 +42,12 @@ struct ProgressScreen: View {
                             }
                         }
                     }
+                    if Leaderboards.on {
+                        section("Leaderboards") {
+                            LeaderboardCard(p: p)
+                                .padding(20).frame(maxWidth: .infinity).background(p.chip, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        }
+                    }
                     section("Keys you miss") {
                         VStack(spacing: 16) {
                             if !pro.isPro {
