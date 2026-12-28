@@ -1,13 +1,13 @@
-/* Hero: the icon's orange to red, the headline in white, and the real test in an app window right under it. */
-.lp-hero { background: linear-gradient(#d9381e, #d9381e 30%, #ff9a2e); padding: clamp(96px, 13vh, 144px) 20px 64px; }
+/* Hero: the icon's navy, the headline in white and blue, and the real test in an app window right under it. */
+.lp-hero { background: #001f3f linear-gradient(#001f3f, #001f3f 30%, #0a3d6e); padding: clamp(96px, 13vh, 144px) 20px 64px; }
 .lp-hero h1 { color: #fff; font-size: clamp(2.75rem, 7.6vw, 5.75rem); letter-spacing: -.035em; line-height: 1.02; margin: 0; }
-.lp-hero h1 span { color: #ffd23f; white-space: nowrap; }
+.lp-hero h1 span { color: #5cb3ff; white-space: nowrap; }
 .lp-hero .lp-lede { color: #fff; font-size: clamp(1.125rem, 1.8vw, 1.375rem); font-weight: 500; margin-top: 16px; }
 .lp-hero .lp-cta { margin-top: 28px; }
 .lp-hero .lp-btn { padding: 12px 24px; font-size: 1rem; font-weight: 600; color: #fff; border-color: #fff; }
-.lp-hero .lp-btn.lp-solid { background: #fff; color: #111; }
+.lp-hero .lp-btn.lp-solid { background: #2b9bff; border-color: #2b9bff; color: #001428; }
 .win { width: min(100%, 1040px); margin-top: 48px; border-radius: 16px; overflow: hidden; background: var(--color-bg);
-       box-shadow: 0 30px 80px rgba(80, 0, 0, .32), 0 4px 14px rgba(80, 0, 0, .18); }
+       border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 80px rgba(0, 8, 20, .45), 0 4px 14px rgba(0, 8, 20, .25); }
 .win-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--color-hairline); }
 .win-bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff4136; }
 .win-bar i:nth-child(2) { background: #ffdc00; }
@@ -18,12 +18,12 @@
 
 /* top bar: white on the hero, scrolls away with it */
 .topbar { position: absolute; z-index: 10; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
-          padding: 16px clamp(16px, 3vw, 32px); color: #fff; }
+          padding: 16px clamp(16px, 3vw, 32px); color: #fff; background: #001f3f; }
 .topbar a:focus-visible, .lp-hero a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .tb-brand { display: flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 700; font-size: 1.0625rem; letter-spacing: -.01em; }
 .tb-brand img { border-radius: 8px; display: block; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7); }
 .tb-acct { display: flex; align-items: center; gap: 6px; }
 .tb-link, .tb-btn { display: inline-flex; align-items: center; min-height: 40px; font-size: .9375rem; font-weight: 600; padding: 0 16px; border-radius: 999px; line-height: 1; }
-.tb-btn { background: #fff; color: #111; } .tb-btn:hover, .tb-link:hover { opacity: .85; }
+.tb-btn { background: #2b9bff; color: #001428; } .tb-btn:hover, .tb-link:hover { opacity: .85; }
 @media (max-width: 380px) { .tb-brand span { display: none; } }
 @media (max-width: 560px) { .lp-hero { padding-left: 10px; padding-right: 10px; padding-bottom: 32px; } .win { margin-top: 32px; } }

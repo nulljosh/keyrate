@@ -1,6 +1,6 @@
 // Offline: network first, so a deploy never mixes old and new files; the cache only answers when the network does not.
-const V = 'keyrate-4'
-const CORE = ['/', '/app/', '/session.js', '/score.js', '/words.js', '/lang.js', '/palette.css?v=6', '/fonts/fonts.css', '/icon.svg', '/vendor/tokens.css']
+const V = 'keyrate-5'
+const CORE = ['/', '/app/', '/session.js', '/score.js', '/words.js', '/lang.js', '/palette.css?v=7', '/fonts/fonts.css', '/icon.svg', '/vendor/tokens.css']
 const keep = async (c, r, res) => { if (res.ok || res.type === 'opaque') await c.put(r, res) }
 addEventListener('install', e => {
   skipWaiting()

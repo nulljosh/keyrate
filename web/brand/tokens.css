@@ -3,9 +3,9 @@
   --accent: #1d1d1f;          /* actions use ink */
   --miss: #007aff;            /* a missed key, a wrong letter */
   --key-face: #ffffff;        /* icon keycap */
-  --key-lip: #c9301f;
-  --tile-top: #ff9a2e;        /* icon tile */
-  --tile-bottom: #ff4136;
+  --key-lip: #9db8d9;
+  --tile-top: #1668b8;        /* icon tile */
+  --tile-bottom: #001f3f;
   --accent-ring: color-mix(in srgb, #1d1d1f 30%, transparent);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #f5f5f7; --miss: #0a84ff; --accent-ring: color-mix(in srgb, #f5f5f7 30%, transparent); } }

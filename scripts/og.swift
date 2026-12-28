@@ -7,9 +7,9 @@ let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: W, pixelsHigh: H, 
                            hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
 NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
 let ink = NSColor.white, grey = NSColor.white, letter = NSColor(srgbRed: 0.114, green: 0.114, blue: 0.122, alpha: 1)
-let blue = NSColor(srgbRed: 0, green: 0.478, blue: 1, alpha: 1), cap = NSColor.white
-let line = NSColor(srgbRed: 0.66, green: 0.14, blue: 0.08, alpha: 1)
-NSGradient(starting: NSColor(srgbRed: 0.851, green: 0.220, blue: 0.118, alpha: 1), ending: NSColor(srgbRed: 1, green: 0.604, blue: 0.180, alpha: 1))!
+let blue = NSColor(srgbRed: 0.169, green: 0.608, blue: 1, alpha: 1), cap = NSColor.white
+let line = NSColor(srgbRed: 0.616, green: 0.722, blue: 0.851, alpha: 1)
+NSGradient(starting: NSColor(srgbRed: 0, green: 0.122, blue: 0.247, alpha: 1), ending: NSColor(srgbRed: 0.039, green: 0.239, blue: 0.431, alpha: 1))!
   .draw(in: NSRect(x: 0, y: 0, width: W, height: H), angle: -90)
 func y(_ top: CGFloat, _ h: CGFloat) -> CGFloat { CGFloat(H) - top - h } // top-left coordinates
 func text(_ s: String, _ size: CGFloat, _ weight: NSFont.Weight, _ color: NSColor, x: CGFloat, top: CGFloat, kern: CGFloat = 0) {

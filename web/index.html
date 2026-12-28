@@ -5,9 +5,9 @@
 <script>/* appearance: auto, light or dark, shared by the landing and the test */try{const t=localStorage.getItem("keyrate.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keyrate — find the keys you keep missing</title>
+<title>Keyrate: find the keys you keep missing</title>
 <meta name="description" content="A typing test that draws a keyboard with the five keys you miss most, and your speed second by second.">
-<meta property="og:title" content="Keyrate — find the keys you keep missing">
+<meta property="og:title" content="Keyrate: find the keys you keep missing">
 <meta property="og:description" content="A typing test that draws a keyboard with the five keys you miss most.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://keyrate.jaybulb.com/">
@@ -20,16 +20,16 @@
 <link rel="canonical" href="https://keyrate.jaybulb.com/">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Keyrate","url":"https://keyrate.jaybulb.com/","description":"A typing test that draws a keyboard with the five keys you miss most, and your speed second by second.","applicationCategory":"EducationalApplication","operatingSystem":"Web, macOS, iOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Joshua Trommel"},"license":"https://www.apache.org/licenses/LICENSE-2.0"}</script>
-<link rel="icon" href="icon.svg?v=5">
+<link rel="icon" href="icon.svg?v=6">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#001f3f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#001f3f" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/fonts/KeyrateSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/vendor/tokens.css">
-<link rel="stylesheet" href="palette.css?v=6">
+<link rel="stylesheet" href="palette.css?v=7">
 <link rel="stylesheet" href="/vendor/landing.css">
 <script defer src="/vendor/landing.js" data-shape="bars"></script>
-<link rel="stylesheet" href="hero.css?v=7">
+<link rel="stylesheet" href="hero.css?v=8">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -51,21 +51,25 @@
   .shot-num span { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; color: var(--text2); margin-left: 1rem; }
   .shot-num b { font-weight: inherit; }
   .shot-line { display: block; width: 100%; height: 56px; margin: 1.25rem 0; }
-  .shot-line polyline { fill: none; stroke: #ff6a1a; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .shot-line polyline { fill: none; stroke: #2b9bff; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
   .shot-kb { display: grid; gap: 6px; justify-content: center; }
   .shot-kb div { display: flex; gap: 6px; justify-content: center; }
   .shot-kb span { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 10px; font-size: 1.05rem; color: var(--text2); background: color-mix(in srgb, var(--text) 7%, transparent); }
   .shot-kb .lit { background: #0062cc; color: #fff; font-weight: 700; }
   .shot-kb .space { width: 230px; }
   .shot-cap { margin-top: 1.1rem; font-size: .875rem; color: var(--text2); }
+  #platforms { background: #0a3d6e; color: #fff; }
+  #platforms .get a { color: var(--text); }
   .get { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 960px; margin: 2.5rem auto 0; }
-  .get a { display: grid; gap: .5rem; align-content: start; min-width: 0; padding: 1.75rem; border-radius: 24px; background: var(--bg2); }
+  .get a { display: grid; gap: .5rem; align-content: start; min-width: 0; padding: 1.75rem; border-radius: 24px; background: var(--bg); }
   .get b { font-size: 1.25rem; }
+  .cell { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; margin-bottom: .5rem; }
+  .cell svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .get span, .get code { color: var(--text2); font-size: .9375rem; overflow-wrap: anywhere; }
   .get em { margin-top: .5rem; font-style: normal; font-weight: 600; color: var(--miss-ink); }
   .specs dl { max-width: 720px; margin: 2rem auto 0; }
   .specs dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--border); }
-  .specs dt { font-weight: 650; }
+  .specs dt { font-weight: 650; color: var(--miss-ink); }
   .specs dd { color: var(--text2); }
   @media (max-width: 760px) { .get { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .shot { padding: 1.5rem .75rem; } .shot-kb, .shot-kb div { gap: 4px; } .shot-kb span { width: 27px; height: 32px; font-size: .9rem; } .shot-kb .space { width: 150px; } .specs dl div { grid-template-columns: 1fr; gap: .25rem; } }
@@ -77,29 +81,30 @@
   @media (max-width: 700px) { .says { grid-template-columns: 1fr; gap: 1.25rem; text-align: center; } }
   kbd { font: inherit; font-size: .85em; border: 1px solid var(--border); border-radius: 4px; padding: 0 .35em; }
 
-  /* Footer, as on the other Jaybulb landings: brand and link columns, the animated glyph band, one fine line */
-  .foot { padding: 4rem 1.5rem 1.5rem; border-top: 1px solid var(--border); overflow: hidden; }
-  .foot-top { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.5rem; }
-  .foot-brand { display: grid; gap: .5rem; align-content: start; }
-  .foot-brand img { border-radius: 10px; }
-  .foot-brand b { font-size: 2.5rem; line-height: 1; letter-spacing: -.02em; }
-  .foot-brand p, .foot .label { color: var(--text2); font-size: .9375rem; }
-  .foot-cols { display: flex; flex-wrap: wrap; gap: 3rem; }
-  .foot-cols div { display: grid; gap: .5rem; align-content: start; }
-  .foot .label { font-weight: 700; font-size: .875rem; margin-bottom: .25rem; }
-  .foot-cols a { font-size: .9375rem; }
-  .foot-cols a:hover { color: var(--miss, #007aff); }
-  .legal { margin-top: 1.5rem; font-size: .8125rem; color: var(--text2); text-align: center; }
-  .legal a:hover { text-decoration: underline; }
-  @media (max-width: 560px) { .foot-cols { gap: 2rem; } }
+  /* Footer: the icon's navy again, with the story, the link columns, one fine line and the glyph band */
+  .foot { padding: 4.5rem 1.5rem 0; background: #001f3f; color: #fff; overflow: hidden; }
+  .foot-story, .foot-dir { max-width: 960px; margin: 0 auto; }
+  .foot-story { display: flex; align-items: center; gap: 1.75rem; }
+  .foot-story img { border-radius: 22px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16); }
+  .foot-story h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1.05; letter-spacing: -.03em; }
+  .foot-story p { max-width: 32rem; margin-top: .6rem; color: #b8c9de; }
+  .foot-dir { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .foot-dir div { display: grid; gap: .55rem; align-content: start; justify-items: start; }
+  .foot-dir h3 { font-size: .875rem; color: #5cb3ff; margin-bottom: .25rem; }
+  .foot-dir a { font-size: .9375rem; }
+  .foot-dir a:hover { text-decoration: underline; }
+  .foot-bar { max-width: 960px; margin: 2.5rem auto 0; font-size: .8125rem; color: #b8c9de; text-align: center; }
+  .foot-bar span { white-space: nowrap; }
+  .foot :focus-visible { outline-color: #fff; }
+  @media (max-width: 640px) { .foot-story { flex-direction: column; align-items: flex-start; } .foot-dir { grid-template-columns: repeat(2, 1fr); } }
   :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 </style>
-<style>/* footer glyph band (footer-band.js) */ .word-band{color:var(--text);position:relative;width:100vw;margin:40px 0 0 calc(50% - 50vw);height:clamp(120px,16vw,220px)} .word-canvas{position:absolute;inset:0;width:100%;height:100%;display:none} .word-band.live .word-canvas{display:block}</style>
+<style>/* footer glyph band (footer-band.js) */ .word-band{color:#2b9bff;position:relative;width:100vw;margin:24px 0 0 calc(50% - 50vw);height:clamp(120px,16vw,220px)} .word-canvas{position:absolute;inset:0;width:100%;height:100%;display:none} .word-band.live .word-canvas{display:block}</style>
 <link rel="stylesheet" href="/fonts/fonts.css">
 </head>
 <body id="top">
 <nav class="topbar" aria-label="Site">
-  <a href="/" class="tb-brand" aria-label="Keyrate home"><img src="icon.svg?v=5" alt="" width="30" height="30"><span>Keyrate</span></a>
+  <a href="/" class="tb-brand" aria-label="Keyrate home"><img src="icon.svg?v=6" alt="" width="30" height="30"><span>Keyrate</span></a>
   <div class="tb-acct" id="acct"><a href="/account/#login" class="tb-link">Log in</a><a href="/account/#signup" class="tb-btn">Sign up</a></div>
 </nav>
 <script>/* signed in on this browser: one Account link instead of the pair */try{const s=JSON.parse(localStorage.getItem("sb-spark-auth-token"));if(s&&s.user)document.getElementById("acct").innerHTML='<a href="/account/" class="tb-btn">Account</a>'}catch(e){}</script>
@@ -135,9 +140,9 @@
 <section id="platforms" class="sec lp-reveal">
   <h2>Get Keyrate.</h2>
   <div class="get">
-    <a href="/app"><b>Web</b><span>Nothing to install.</span><em>Start typing &rarr;</em></a>
-    <a href="https://apps.apple.com/app/id6830043245"><b>iPhone, iPad, Mac</b><span>Free on the App Store.</span><em>Download &rarr;</em></a>
-    <a href="https://github.com/nulljosh/homebrew-tap"><b>Terminal</b><code>brew install nulljosh/tap/keyrate</code><em>Homebrew &rarr;</em></a>
+    <a href="/app"><i class="cell" style="background:#0074d9" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-5 4.8-5 12.2 0 17 5-4.8 5-12.2 0-17"/></svg></i><b>Web</b><span>Nothing to install.</span><em>Start typing &rarr;</em></a>
+    <a href="https://apps.apple.com/app/id6830043245"><img class="cell" src="icon.svg?v=6" alt="" width="44" height="44"><b>iPhone, iPad, Mac</b><span>Free on the App Store.</span><em>Download &rarr;</em></a>
+    <a href="https://github.com/nulljosh/homebrew-tap"><i class="cell" style="background:#1f8f4a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 8 5 4-5 4M12.5 16.5H19"/></svg></i><b>Terminal</b><code>brew install nulljosh/tap/keyrate</code><em>Homebrew &rarr;</em></a>
   </div>
 </section>
 
@@ -155,16 +160,18 @@
 <section class="faq" id="faq"><style>.faq{max-width:720px;margin:0 auto;padding:64px 20px}.faq h2{font-size:28px;line-height:1.2;font-weight:600;margin:0 0 20px}.faq details{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:16px 0}.faq details:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";opacity:.6}.faq details[open] summary::after{content:"\2212"}.faq p{margin:12px 0 0;opacity:.75;line-height:1.5}</style><h2>FAQ</h2><details><summary>What is Keyrate?</summary><p>A typing test that draws a keyboard with the five keys you miss most, and shows your speed second by second.</p></details><details><summary>Why show the keys?</summary><p>So you can see what is actually slowing you down, and not just a single words per minute number.</p></details><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Keyrate?", "acceptedAnswer": {"@type": "Answer", "text": "A typing test that draws a keyboard with the five keys you miss most, and shows your speed second by second."}}, {"@type": "Question", "name": "Why show the keys?", "acceptedAnswer": {"@type": "Answer", "text": "So you can see what is actually slowing you down, and not just a single words per minute number."}}]}</script></section>
 </main>
 <footer class="foot">
-  <div class="foot-top">
-    <div class="foot-brand"><img src="icon.svg?v=5" alt="" width="40" height="40"><b>Keyrate</b><p>Find your weak keys.</p></div>
-    <nav class="foot-cols" aria-label="Footer">
-      <div><p class="label">Keyrate</p><a href="/app">Take the test</a><a href="/help.html">Help</a><a href="#test">What it shows</a><a href="/account/">Account</a></div>
-      <div><p class="label">Source</p><a href="https://github.com/nulljosh/keyrate">GitHub</a><a href="https://github.com/nulljosh/keyrate/blob/main/web/score.js">How it scores</a><a href="/brand/">Brand kit</a></div>
-      <div><p class="label">More</p><a href="mailto:info@jaybulb.com?subject=Keyrate">Feedback</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
-    </nav>
+  <div class="foot-story">
+    <img src="icon.svg?v=6" alt="" width="96" height="96">
+    <div><h2>Miss fewer keys.</h2><p>Keyrate watches which keys you get wrong, lights them on a keyboard, and gives you words to practise them. Free and open source.</p></div>
   </div>
+  <nav class="foot-dir" aria-label="Footer">
+    <div><h3>Type</h3><a href="/app">Take the test</a><a href="#test">What it shows</a><a href="/help.html">Help</a><a href="/account/">Account</a></div>
+    <div><h3>Get it</h3><a href="https://apps.apple.com/app/id6830043245">App Store</a><a href="https://github.com/nulljosh/homebrew-tap">Terminal</a><a href="https://github.com/nulljosh/keyrate/releases">What&rsquo;s new</a></div>
+    <div><h3>Source</h3><a href="https://github.com/nulljosh/keyrate">GitHub</a><a href="https://github.com/nulljosh/keyrate/blob/main/web/score.js">How it scores</a><a href="https://github.com/nulljosh/keyrate/blob/main/roadmap.md">Roadmap</a><a href="/brand/">Brand kit</a></div>
+    <div><h3>Project</h3><a href="mailto:info@jaybulb.com?subject=Keyrate">Feedback</a><a href="privacy.html">Privacy</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
+  </nav>
+  <p class="foot-bar"><span>Keyrate 2.6.0</span> &middot; <span>Apache License 2.0</span> &middot; <span>&copy; 2026 Joshua Trommel</span> &middot; <span>Made with &hearts; in Vancouver, BC</span></p>
   <div class="word-band" aria-hidden="true"><canvas class="word-canvas"></canvas></div>
-  <p class="legal">&copy; 2026 Joshua Trommel &middot; Apache 2.0 &middot; <a href="privacy.html">Privacy</a></p>
 </footer>
 <script>
 // the embedded test reports its height so the result never scrolls inside the frame
@@ -173,6 +180,6 @@ addEventListener("message", e => {
   const f = document.querySelector(".test-frame"); if (f) f.style.height = Math.max(440, e.data.h) + "px"
 })
 </script>
-<script src="footer-band.js?v=4" defer></script>
+<script src="footer-band.js?v=5" defer></script>
 </body>
 </html>

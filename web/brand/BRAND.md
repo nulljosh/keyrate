@@ -3,12 +3,12 @@
 **Brand kit** is who Keyrate is: the icon, the colours, the voice. **Design system** is how screens get built: tokens, type, spacing and the few components every port shares. Both live here; `tokens.css` is the design system in code.
 
 ## The idea
-Keycaps. White keys on an orange to red tile, and one blue key: the one you keep missing. Everything Keyrate shows is built from that picture, from the icon to the landing hero to the result screen.
+Keycaps. White keys on a navy tile, and one blue key: the one you keep missing. Everything Keyrate shows is built from that picture, from the icon to the landing hero to the result screen.
 
 ## Icon
 - `../icon.svg`: the app icon, rounded tile, for READMEs (80 px) and the web.
 - `icon-1024.png`: App Store icon, square, no alpha.
-- `../../apple/Keyrate.icon`: Icon Composer source for iOS and macOS 26 (orange fill, `glyph.png` keys). Every icon file is drawn by `scripts/icon.py`.
+- `../../apple/Keyrate.icon`: Icon Composer source for iOS and macOS 26 (navy fill, `glyph.png` keys). Every icon file is drawn by `scripts/icon.py`.
 - `mark.svg`: the keys alone in `currentColor`, the missed key as an outline. For your own background.
 - Clear space: one key width. Smallest size: 16 px (the favicon drops the key lips).
 
@@ -18,11 +18,11 @@ Keycaps. White keys on an orange to red tile, and one blue key: the one you keep
 | Background | `#ffffff` | `#0b0b0c` |
 | Surface (keys, cards, chips) | `#f5f5f7` | `#1c1c1e` |
 | Ink | `#1d1d1f` | `#f5f5f7` |
-| Keycap (icon) | `#ffffff` on `#c9301f` lip | same |
-| Tile (icon, landing hero) | `#ff9a2e` to `#ff4136` | same |
+| Keycap (icon) | `#ffffff` on `#9db8d9` lip | same |
+| Tile (icon, landing hero) | `#1668b8` to `#001f3f` | same |
 | Miss | `#007aff` | `#0a84ff` |
 
-Blue means a miss and nothing else: a lit key, a wrong letter, the icon's one key. Actions use ink, not red. No beige, purple or teal.
+Blue means a miss and nothing else: a lit key, a wrong letter, the icon's one key. Actions use ink; on navy they use blue. No beige, purple or teal.
 
 ## Type
 System sans only (`-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif`). No serif, no mono outside code.
