@@ -94,19 +94,21 @@ class Remote {
     var restarts by mutableIntStateOf(0)
 }
 
+/** [fetch] gets the text at an address, or null when it cannot. Only the leaderboard uses it. */
 @Composable
-fun KeyrateApp(store: Store, remote: Remote = remember { Remote() }) {
+fun KeyrateApp(store: Store, fetch: suspend (String) -> String?, remote: Remote = remember { Remote() }) {
     val p = if (isSystemInDarkTheme()) Dark else Light
     val scheme = if (isSystemInDarkTheme()) darkColorScheme(background = p.bg, surface = p.bg, onSurface = p.text)
     else lightColorScheme(background = p.bg, surface = p.bg, onSurface = p.text)
     MaterialTheme(colorScheme = scheme) {
-        Surface(color = p.bg, modifier = Modifier.fillMaxSize()) { TestScreen(store, p, remote) }
+        Surface(color = p.bg, modifier = Modifier.fillMaxSize()) { TestScreen(store, p, remote, fetch) }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TestScreen(store: Store, p: Palette, remote: Remote) {
+private fun TestScreen(store: Store, p: Palette, remote: Remote, fetch: suspend (String) -> String?) {
+    var board by remember { mutableStateOf(false) }
     var mode by remember { mutableStateOf(MODES[2]) }
     var punct by remember { mutableStateOf(false) }
     var list by remember { mutableStateOf(WordList.from(store.get("list"))) }
@@ -165,6 +167,7 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
             Chip("${list.sizeLabel} list", false, p) { use(list.nextSize()) }
             Chip(list.lang.label, false, p) { use(list.nextLang()) }
             Chip("restart", false, p) { round++ }
+            if (LEADERBOARDS_ON) Chip("leaderboard", board, p) { board = !board }
         }
         Text(
             when {
@@ -231,6 +234,31 @@ private fun TestScreen(store: Store, p: Palette, remote: Remote) {
         } else {
             Text("Start typing. Tap restart or press Tab to start over.", color = p.dim, fontSize = 14.sp, textAlign = TextAlign.Center)
         }
+        if (board) Leaderboard(mode, fetch, p)
+    }
+}
+
+/** Today's or this week's leaderboard for the mode picked above. */
+@Composable
+private fun Leaderboard(mode: Mode, fetch: suspend (String) -> String?, p: Palette) {
+    var week by remember { mutableStateOf(false) }
+    var rows by remember(mode, week) { mutableStateOf(emptyList<BoardRow>()) }
+    var status by remember(mode, week) { mutableStateOf("Loading.") }
+    LaunchedEffect(mode, week) {
+        val found = fetch(boardUrl(mode, week))?.let { boardRows(it) }
+        rows = found ?: emptyList()
+        status = when {
+            found == null -> "Could not load the leaderboard. Check your connection and try again."
+            else -> (if (found.isEmpty()) "No runs yet. " else "") + (if (week) "Starts over on Monday at midnight UTC." else "Starts over at midnight UTC.")
+        }
+    }
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Chip("today", !week, p) { week = false }
+            Chip("this week", week, p) { week = true }
+        }
+        Text(status, color = p.dim, fontSize = 14.sp, textAlign = TextAlign.Center)
+        rows.forEachIndexed { i, r -> Text("${i + 1}. ${r.wpm} wpm, ${r.acc}%", color = p.text, fontSize = 14.sp) }
     }
 }
 
