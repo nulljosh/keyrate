@@ -110,11 +110,13 @@ struct ContentView: View {
         .background(p.bg.ignoresSafeArea())
         .overlay { if splash { Splash(shown: $splash, bg: p.bg) } }
         .onAppear { UserDefaults.standard.set(Self.version, forKey: "seenVersion") }
-        #if os(iOS)
-        .onAppear { sendToWatch(store) }
-        #endif
         .sheet(isPresented: $whatsNew) { WhatsNew(version: Self.version) }
-        .task { try? await Task.sleep(for: .milliseconds(300)); focus = true } // the field is not focusable until the window is up
+        .task {
+            try? await Task.sleep(for: .milliseconds(300)); focus = true // the field is not focusable until the window is up
+            #if os(iOS)
+            sendToWatch(store) // after the focus, so starting the watch session cannot get in its way
+            #endif
+        }
         #if DEBUG
         .onAppear(perform: shot)
         #endif
