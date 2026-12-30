@@ -110,6 +110,9 @@ struct ContentView: View {
         .background(p.bg.ignoresSafeArea())
         .overlay { if splash { Splash(shown: $splash, bg: p.bg) } }
         .onAppear { UserDefaults.standard.set(Self.version, forKey: "seenVersion") }
+        #if os(iOS)
+        .onAppear { sendToWatch(store) }
+        #endif
         .sheet(isPresented: $whatsNew) { WhatsNew(version: Self.version) }
         .task { try? await Task.sleep(for: .milliseconds(300)); focus = true } // the field is not focusable until the window is up
         #if DEBUG
@@ -128,6 +131,9 @@ struct ContentView: View {
                     addMisses(store, session.misses)
                     Leaderboards.record(store, mode, wpm: r.wpm, acc: r.accuracy, list: session.list)
                 }
+                #if os(iOS)
+                sendToWatch(store)
+                #endif
             }
         }
         .onChange(of: savedList) { _ in restart() } // changed in the Mac's Settings window while the test is up

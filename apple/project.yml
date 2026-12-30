@@ -10,6 +10,28 @@ settings:
     DEVELOPMENT_TEAM: QMM486NPYC
     SWIFT_VERSION: "5.9"
 targets:
+  # The watch app, inside the iPhone app.
+  KeyrateWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [watchos]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.keyrate.watchkitapp
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Keyrate
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.nulljosh.keyrate
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: NO
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: QMM486NPYC
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+        OTHER_LDFLAGS: ""
+        MARKETING_VERSION: "2.6.0"
+        CURRENT_PROJECT_VERSION: "9"
   Keyrate:
     type: application
     supportedDestinations: [iOS, macOS]
@@ -37,6 +59,9 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: Keyrate
         ENABLE_HARDENED_RUNTIME: YES
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Keyrate-mac.entitlements
+    dependencies:
+      - target: KeyrateWatch
+        destinationFilters: [iOS]
   KeyrateTests:
     type: bundle.unit-test
     platform: macOS
