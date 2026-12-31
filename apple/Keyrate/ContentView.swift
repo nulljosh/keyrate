@@ -116,7 +116,12 @@ struct ContentView: View {
         .onAppear { onScreen = true; UserDefaults.standard.set(Self.version, forKey: "seenVersion") }
         .onDisappear { onScreen = false }
         .sheet(isPresented: $whatsNew) { WhatsNew(version: Self.version) }
-        .task { try? await Task.sleep(for: .milliseconds(300)); focus = true } // the field is not focusable until the window is up
+        .task {
+            try? await Task.sleep(for: .milliseconds(300)); focus = true // the field is not focusable until the window is up
+            #if os(iOS)
+            sendToWatch(store) // after the focus, so starting the watch session cannot get in its way
+            #endif
+        }
         #if DEBUG
         .onAppear(perform: shot)
         #endif
@@ -136,6 +141,9 @@ struct ContentView: View {
                     addMisses(store, session.misses)
                     Leaderboards.record(store, mode, wpm: r.wpm, acc: r.accuracy, list: session.list)
                 }
+                #if os(iOS)
+                sendToWatch(store)
+                #endif
             }
         }
         .onChange(of: savedList) { _ in restart() } // changed in the Mac's Settings window while the test is up
