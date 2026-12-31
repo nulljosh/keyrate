@@ -30,3 +30,4 @@ Add a new section after **Accounts (optional)**:
 5. Add `BOARDS = "on"` under `[vars]` in `wrangler.toml`, then deploy.
 6. In the iPhone, iPad and Mac app, set `Leaderboards.on` to true in `apple/Keyrate/Leaderboards.swift`, and change "Your results stay on this device" in `SettingsScreen.swift`.
 7. In the terminal app, set `boardsOn` to true in `tui/Sources/Board.swift`, and add `keyrate board` to `--help` in `main.swift`. It only reads a leaderboard and sends nothing about your runs.
+8. In the Android and desktop app, set `LEADERBOARDS_ON` to true in `kmp/shared/src/commonMain/kotlin/com/nulljosh/keyrate/Board.kt`. Add `<uses-permission android:name="android.permission.INTERNET" />` to `AndroidManifest.xml`, and `modules("jdk.crypto.ec")` under `nativeDistributions` in `kmp/composeApp/build.gradle.kts` so the installed desktop app can make secure connections. It only reads a leaderboard too.

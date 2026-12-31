@@ -13,12 +13,28 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import java.awt.event.ComponentAdapter
 import java.awt.event.ComponentEvent
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URI
 import java.util.prefs.Preferences
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Windows, Mac and Linux: java.util.prefs keeps the best scores in the user's own profile. */
 class DesktopStore(private val node: Preferences = Preferences.userRoot().node("com/nulljosh/keyrate")) : Store {
     override fun get(key: String): String? = node.get(key, null)
     override fun put(key: String, value: String) = node.put(key, value)
+}
+
+/** The text at [url], or null when it cannot be read. MainActivity.kt has the same one. */
+private suspend fun fetchText(url: String): String? = withContext(Dispatchers.IO) {
+    try {
+        val c = URI(url).toURL().openConnection() as HttpURLConnection
+        c.connectTimeout = 10_000
+        c.readTimeout = 10_000
+        c.setRequestProperty("User-Agent", "Keyrate")
+        if (c.responseCode == 200) c.inputStream.bufferedReader().use { it.readText() } else null
+    } catch (e: IOException) { null }
 }
 
 fun main() = application {
@@ -53,6 +69,6 @@ fun main() = application {
             save.put()
             onDispose { w.removeComponentListener(save) }
         }
-        KeyrateApp(store, remote)
+        KeyrateApp(store, ::fetchText, remote)
     }
 }
