@@ -3,26 +3,25 @@
 **Brand kit** is who Keyrate is: the icon, the colours, the voice. **Design system** is how screens get built: tokens, type, spacing and the few components every port shares. Both live here; `tokens.css` is the design system in code.
 
 ## The idea
-Keycaps. Cream keys on charcoal, and one blue key: the one you keep missing. Everything Keyrate shows is built from that picture, from the icon to the landing hero to the result screen.
+Keycaps, and one that is lit: the key you keep missing. It glows red on the icon and is blue on the site and in the apps.
 
 ## Icon
 - `../icon.svg`: the app icon, rounded tile, for READMEs (80 px) and the web.
 - `icon-1024.png`: App Store icon, square, no alpha.
-- `../../apple/Keyrate.icon`: Icon Composer source for iOS and macOS 26 (charcoal fill, `glyph.png` keys).
+- `../../apple/Keyrate.icon`: Icon Composer source for iOS and macOS 26 (one full-tile picture, `icon.png`). Android and the desktop app use the same picture.
 - `mark.svg`: the keys alone in `currentColor`, the missed key as an outline. For your own background.
 - Clear space: one key width. Smallest size: 16 px (the favicon drops the key lips).
 
 ## Colour
 | Role | Light | Dark |
 |---|---|---|
-| Background | `#ffffff` | `#1c1a17` |
-| Surface (keys, cards, chips) | `#f5f5f7` | `#26231f` |
-| Ink | `#1f1b16` | `#f3ede0` |
-| Keycap (icon) | `#f3ede0` on `#b9b0a0` lip | same |
-| Tile (icon) | `#2b2825` to `#141210` | same |
+| Background | `#ffffff` | `#0b0b0c` |
+| Surface (keys, cards, chips) | `#f5f5f7` | `#1c1c1e` |
+| Ink | `#1d1d1f` | `#f5f5f7` |
+| Landing hero | `#1668b8` to `#001f3f` | same |
 | Miss | `#007aff` | `#0a84ff` |
 
-Blue means a miss and nothing else: a lit key, a wrong letter, the icon's one key. Actions use ink, not red. No beige, purple or teal.
+Blue means a miss and nothing else: a lit key, a wrong letter. Actions use ink; on navy they use blue. No beige, purple or teal.
 
 ## Type
 System sans only (`-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif`). No serif, no mono outside code.
@@ -49,7 +48,7 @@ System sans only (`-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica 
 
 ## Motion
 - Keys press in 40 ms and release in 90 ms. Slips flash red for 240 ms.
-- Loose keycaps drift and follow the scroll at three depths; the scene eases toward the scroll position.
+- The landing hero holds the live test in an app window.
 - The footer band: ordered dither, a sweeping beam, crawling scanlines.
 - Reduce Motion: everything still, the five worst keys shown.
 

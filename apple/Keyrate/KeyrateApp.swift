@@ -16,7 +16,7 @@ struct KeyrateApp: App {
         let window = WindowGroup { RootView().preferredColorScheme(appearance.scheme) }
         #if os(macOS)
         window.defaultSize(width: 980, height: 720)
-            .windowStyle(.hiddenTitleBar) // full-bleed like the web; the traffic lights sit over the background
+            .windowToolbarStyle(.unified(showsTitle: false))
         Settings { SettingsView() }
         #else
         window

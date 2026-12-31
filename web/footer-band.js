@@ -1,4 +1,4 @@
-// Footer band: Keyrate's own things in a row (a key, the speed gauge, the clock, the caret, one number, a row of keys),
+// Footer band: Keyrate's own things in a row (a key, the speed gauge, the clock, the caret, a score, a row of keys),
 // printed like an old screen. The glyphs fill with an ordered (Bayer) dither whose density rolls across them in a slow
 // wave, a brighter beam sweeps down like a CRT refresh, and faint scanlines crawl over the whole band. The row slides
 // sideways with the page scroll and drifts on its own. It only animates while on screen; reduced motion gets one still
@@ -28,7 +28,7 @@
     function (c) { // the caret
       c.fillRect(46, 14, 8, 72); c.fillRect(36, 14, 28, 6); c.fillRect(36, 80, 28, 6);
     },
-    function (c) { // one number
+    function (c) { // a score
       c.font = '800 52px -apple-system, Helvetica, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('92', 50, 46);
       c.fillRect(22, 76, 56, 6);
     },
@@ -40,7 +40,7 @@
 
   function layer(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 
-  var W, H, dpr, tileW, mask, shade, work, wc, levels, scan, cell;
+  var W, H, dpr, tileW, mask, shade, work, wc, stencil, sc2, levels, scan, cell;
   function build() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = Math.round(canvas.clientWidth * dpr); H = Math.round(canvas.clientHeight * dpr);
@@ -73,6 +73,7 @@
     slc.fillStyle = colour; slc.fillRect(0, 0, 1, Math.max(1, Math.round(dpr * 0.75)));
     scan = { pattern: ctx.createPattern(sl, 'repeat'), pitch: pitch };
     work = layer(W, H); wc = work.getContext('2d');
+    stencil = layer(W, H); sc2 = stencil.getContext('2d');
     return true;
   }
 
@@ -95,8 +96,11 @@
         wc.fillRect(x, y, step, step);
       }
     }
+    // the row loops, so its copies go on one stencil first: masking with them one by one would leave only their overlap
+    sc2.clearRect(0, 0, W, H);
+    sc2.drawImage(mask, -ox, 0); sc2.drawImage(mask, tileW - ox, 0); if (tileW * 2 - ox < W) sc2.drawImage(mask, tileW * 2 - ox, 0);
     wc.globalCompositeOperation = 'destination-in';
-    wc.drawImage(mask, -ox, 0); wc.drawImage(mask, tileW - ox, 0); if (tileW * 2 - ox < W) wc.drawImage(mask, tileW * 2 - ox, 0);
+    wc.drawImage(stencil, 0, 0);
 
     // 2. compose: crawling scanlines across the band, the dithered glyphs, then the solid shadow edge
     ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);

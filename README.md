@@ -6,7 +6,7 @@ A typing test that shows you which keys slow you down. Free at [keyrate.jaybulb.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/landing-dark.png">
-  <img src="docs/images/landing-light.png" width="720" alt="The Keyrate landing page: Find your weak keys, over a keyboard typing on its own">
+  <img src="docs/images/landing-light.png" width="720" alt="The Keyrate landing page: Find your weak keys, over the test running in an app window">
 </picture>
 
 ## Features

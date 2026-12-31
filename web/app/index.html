@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://keyrate.jaybulb.com/app">
 <link rel="preload" href="/fonts/KeyrateSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/vendor/tokens.css">
-<link rel="stylesheet" href="/palette.css?v=6">
+<link rel="stylesheet" href="/palette.css?v=7">
 <style>
   :root { --ok: var(--text, #111); --bad: #007aff; --dim: #666; --word: #888; }
   /* upcoming words are large text (3:1 needed), labels and hints are small text (4.5:1 needed) */
@@ -44,7 +44,7 @@
   #hRuns { max-height: 40vh; overflow-y: auto; } #hRuns table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
   #hRuns th { text-align: start; font-weight: 400; color: var(--dim); font-size: .8rem; position: sticky; top: 0; background: var(--bg, #fafafa); } #hRuns :is(td, th) { padding: .35rem .5rem .35rem 0; } #hRuns td { border-top: 1px solid var(--border, #ddd); }
   #hRuns :is(td, th):nth-child(n+2) { text-align: end; white-space: nowrap; }
-  #lang { font: inherit; font-size: .9rem; color: var(--dim); background: transparent; border: 0; border-radius: 999px; padding: .3rem .5rem; cursor: pointer; } #lang:focus-visible { outline: 2px solid var(--text, #111); outline-offset: 2px; } #lang option { color: #111; background: #fff; }
+  #lang { -webkit-appearance: none; appearance: none; font: inherit; font-size: .9rem; color: var(--dim); background: transparent; border: 0; border-radius: 999px; padding: .3rem .5rem; cursor: pointer; } #lang:focus-visible { outline: 2px solid var(--text, #111); outline-offset: 2px; } #lang option { color: #111; background: #fff; }
   @media (max-width: 600px) { #customBox, #historyBox { width: 94vw; padding: 1rem; } .home span { display: none; } .corner { top: 8px; } }
   #stage { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; max-width: 100%; }
   h1 { font-size: 1rem; font-weight: 600; letter-spacing: .02em; margin: 0; color: var(--dim); }
@@ -65,7 +65,15 @@
   }
   nav button[aria-pressed="true"] { color: var(--text, #111); background: var(--bg2, #eee); }
   nav button:focus-visible { outline: 2px solid var(--text, #111); outline-offset: 2px; }
-  nav span { color: var(--border, #ddd); padding: .3rem .2rem; }
+  nav span { display: inline-flex; align-items: center; color: var(--border, #ddd); padding: .3rem .2rem; }
+  nav span .ic { color: var(--dim); opacity: .7; }
+  nav button { display: inline-flex; align-items: center; justify-content: center; min-width: 1.4rem; min-height: 1.6rem; }
+  .ic { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ic.fill, .ic .half { fill: currentColor; } .ic.fill { stroke: none; }
+  #theme .ic { display: none; } #theme[data-cur="auto"] .t-auto, #theme[data-cur="light"] .t-light, #theme[data-cur="dark"] .t-dark { display: block; }
+  .langpick { position: relative; display: inline-flex; align-items: center; padding: .3rem .7rem; color: var(--dim); }
+  .langpick select { position: absolute; inset: 0; width: 100%; opacity: 0; }
+  .langpick:focus-within { outline: 2px solid var(--text, #111); outline-offset: 2px; border-radius: 999px; }
   #words {
     max-width: 52rem; font-size: 1.75rem; line-height: 1.6; height: calc(1.6em * 3); overflow: hidden;
     display: flex; flex-wrap: wrap; gap: 0 .55em; position: relative; cursor: text;
@@ -107,39 +115,47 @@
   input#sink { position: absolute; opacity: 0; pointer-events: none; }
   .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   @media (prefers-reduced-motion: reduce) { #caret { animation: none; transition: none; } #words { transition: none; } }
+  @media (max-width: 600px) { #modes > span[aria-hidden] { display: none; } } /* a wrapped bar would start a row with a divider */
   @media (max-width: 600px) { #words { font-size: 1.3rem; } #result .big { font-size: 3rem; } #result dl { gap: 1rem; } }
 </style>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<script>if (parent !== window) document.documentElement.classList.add('embed')</script>
+<style>
+  /* on the landing the test is a short demo: fewer controls, no corner links */
+  .embed .corner, .embed .langpick, .embed :is([data-mode="drill"], [data-mode="lesson"], [data-mode="custom"], #list, #zen, #blind, #stopErr, #sound, #history, #theme, #lang) { display: none !important; }
+  .embed body { padding: 2rem 1rem; justify-content: flex-start; }
+</style>
 </head>
 <body>
-<a class="corner home" href="/" aria-label="Keyrate home"><img src="/icon.svg?v=4" alt="" width="28" height="28"><span>Keyrate</span></a>
-<a class="corner acct" href="/account/" id="acct">Log in</a>
-<script>/* signed in on this browser: Account instead of Log in */try{const s=JSON.parse(localStorage.getItem("sb-spark-auth-token"));if(s&&s.user)document.getElementById("acct").textContent="Account"}catch(e){}</script>
+<a class="corner home" href="/" aria-label="Keyrate home"><img src="/icon.svg?v=6" alt="" width="28" height="28"></a>
+<a class="corner acct" href="/account/" id="acct" aria-label="Log in" title="Log in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></a>
+<script>/* signed in on this browser: Account instead of Log in */try{const s=JSON.parse(localStorage.getItem("sb-spark-auth-token"));if(s&&s.user)for(const k of ["aria-label","title"])document.getElementById("acct").setAttribute(k,"Account")}catch(e){}</script>
 <main id="stage">
   <h1 class="sr">Keyrate</h1>
   <nav id="modes" aria-label="Test mode">
+    <span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
     <button data-mode="time" data-n="15">15</button>
     <button data-mode="time" data-n="30">30</button>
     <button data-mode="time" data-n="60" aria-pressed="true">60</button>
+    <span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+    <button data-mode="words" data-n="25" data-t="words" data-i aria-label="25 words">25</button>
+    <button data-mode="words" data-n="50" data-t="words" data-i aria-label="50 words">50</button>
+    <button data-mode="quote" data-n="1" data-t="quote" data-i aria-label="quote"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6.5C6.5 7.5 5 10 5 13.5v4h5.5V12H8c0-1.8.8-3 2.5-3.8zM19 6.5c-3.5 1-5 3.500-5 7v4h5.500V12H17c0-1.8.8-3 2.500-3.8z"/></svg></button>
+    <button data-t="drill" data-tt="tDrill" data-mode="drill" data-n="25" title="25 words built from the keys you miss most" data-i aria-label="drill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></button>
+    <button data-t="lesson" data-tt="tLesson" data-mode="lesson" data-n="25" title="Learn the keys: home row, then top row, then bottom row, with a finger guide" data-i aria-label="lesson"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5zM7 11.500V16c2.500 2.300 7.500 2.300 10 0v-4.500"/></svg></button>
+    <button data-t="custom" data-tt="tCustom" data-mode="custom" data-n="1" title="Practise on your own text. It never sets a best" data-i aria-label="custom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4L16 5l3 3L8 19z"/></svg></button>
     <span aria-hidden="true">|</span>
-    <button data-mode="words" data-n="25" data-t="words">25 words</button>
-    <button data-mode="words" data-n="50" data-t="words">50 words</button>
-    <button data-mode="quote" data-n="1" data-t="quote">quote</button>
-    <button data-t="drill" data-tt="tDrill" data-mode="drill" data-n="25" title="25 words built from the keys you miss most">drill</button>
-    <button data-t="lesson" data-tt="tLesson" data-mode="lesson" data-n="25" title="Learn the keys: home row, then top row, then bottom row, with a finger guide">lesson</button>
-    <button data-t="custom" data-tt="tCustom" data-mode="custom" data-n="1" title="Practise on your own text. It never sets a best">custom</button>
+    <button id="punct" data-t="punct" data-tt="tPunct" data-i aria-label="punct" aria-pressed="false" title="Punctuation and numbers">.,?</button>
+    <button id="list" data-tt="tList" title="How many of the most common words to draw from">1k</button>
     <span aria-hidden="true">|</span>
-    <button id="punct" data-t="punct" data-tt="tPunct" aria-pressed="false" title="Punctuation and numbers">punct</button>
-    <button id="list" data-tt="tList" title="How many of the most common words to draw from">1k list</button>
-    <span aria-hidden="true">|</span>
-    <button id="zen" data-opt="zen" data-t="zen" data-tt="tZen" aria-pressed="false" title="Hide the timer and counter while you type">zen</button>
-    <button id="blind" data-opt="blind" data-t="blind" data-tt="tBlind" aria-pressed="false" title="Hide which letters are wrong until the run ends">blind</button>
-    <button id="stopErr" data-opt="stopErr" data-t="stopErr" data-tt="tStopErr" aria-pressed="false" title="A wrong key does not move on. The run does not count toward your best">stop on error</button>
-    <button id="sound" data-opt="sound" data-t="sound" data-tt="tSound" aria-pressed="false" title="A soft click on every key">sound</button>
-    <button id="history" data-t="history" data-tt="tHistory" title="Your last 20 runs and the keys you miss across them">history</button>
-    <button id="restart" data-t="restart">restart</button>
-    <button id="theme" data-tt="tTheme" title="Appearance: auto, light or dark" aria-label="Appearance: auto, light or dark">auto</button>
-    <select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option></select>
+    <button id="zen" data-opt="zen" data-t="zen" data-tt="tZen" aria-pressed="false" title="Hide the timer and counter while you type" data-i aria-label="zen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 9A8 8 0 1 1 15 4.600"/></svg></button>
+    <button id="blind" data-opt="blind" data-t="blind" data-tt="tBlind" aria-pressed="false" title="Hide which letters are wrong until the run ends" data-i aria-label="blind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM4.500 4.500l15 15"/></svg></button>
+    <button id="stopErr" data-opt="stopErr" data-t="stopErr" data-tt="tStopErr" aria-pressed="false" title="A wrong key does not move on. The run does not count toward your best" data-i aria-label="stop on error"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 3.500h7l5 5v7l-5 5h-7l-5-5v-7zM12 8v5M12 16.200v.100"/></svg></button>
+    <button id="sound" data-opt="sound" data-t="sound" data-tt="tSound" aria-pressed="false" title="A soft click on every key" data-i aria-label="sound"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4.500 4.500 0 0 1 0 6"/></svg></button>
+    <button id="history" data-t="history" data-tt="tHistory" title="Your last 20 runs and the keys you miss across them" data-i aria-label="history"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.200-5.300M4.500 4v4h4M12 8v4l3 2"/></svg></button>
+    <button id="restart" data-t="restart" data-i aria-label="restart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300M19.500 4v4h-4"/></svg></button>
+    <button id="theme" data-tt="tTheme" data-cur="auto" title="Appearance: auto, light or dark" aria-label="Appearance: auto, light or dark"><svg class="ic t-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="half" d="M12 4a8 8 0 0 1 0 16z"/></svg><svg class="ic t-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></svg><svg class="ic t-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg></button>
+    <label class="langpick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c-5 4.800-5 12.200 0 17 5-4.800 5-12.200 0-17"/></svg><select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option></select></label>
   </nav>
   <div id="live" aria-hidden="true">&nbsp;</div>
   <div id="words" aria-hidden="true"><span id="caret"></span></div>
@@ -184,6 +200,9 @@ import { LANGS, UI, fill } from '../lang.js'
 
 const $ = s => document.querySelector(s)
 const wordsEl = $('#words'), caret = $('#caret'), live = $('#live'), sink = $('#sink'), result = $('#result'), hint = $('#hint')
+// embedded on the landing, the test takes the keyboard only once it is used, so it never traps the page's keys
+let touched = parent === window
+for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { if (!touched) { touched = true; hint.innerHTML = tr('hint', KEYS) } }, true)
 const KEYS = { tab: '<kbd>Tab</kbd>', esc: '<kbd>Esc</kbd>', enter: '<kbd>Enter</kbd>' }
 // the language you type in is the language you read: the words, the proverbs and every label
 let lang = 'en', bank = { words: WORDS, quotes: QUOTES }, loading = 0
@@ -208,14 +227,14 @@ async function load() { // fetches what the language and list size need; offline
 }
 function label() { // every label on the page, in the language picked
   document.documentElement.lang = lang
-  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = tr(e.dataset.t, { n: e.dataset.n }) })
+  document.querySelectorAll('[data-t]').forEach(e => { const t = tr(e.dataset.t, { n: e.dataset.n }); if (!e.hasAttribute('data-i')) return e.textContent = t; e.setAttribute('aria-label', t); if (!e.dataset.tt) e.title = t })
   document.querySelectorAll('[data-tt]').forEach(e => { e.title = tr(e.dataset.tt) })
   $('#modes').setAttribute('aria-label', tr('modes')); sink.setAttribute('aria-label', tr('sink')); $('#lang')?.setAttribute('aria-label', tr('language')); $('#theme').setAttribute('aria-label', tr('tTheme'))
   $('#curve').setAttribute('aria-label', tr('curve')); $('#hist').setAttribute('aria-label', tr('recent'))
   if ($('#lang')) $('#lang').value = lang
-  $('#list').textContent = tr('list', { n: SIZES[list] })
-  const acct = $('#acct'); if (acct) { let on; try { on = JSON.parse(localStorage.getItem('sb-spark-auth-token'))?.user } catch {} acct.textContent = tr(on ? 'account' : 'login') }
-  $('#theme').textContent = tr(document.documentElement.dataset.theme || 'auto')
+  $('#list').textContent = SIZES[list]; $('#list').setAttribute('aria-label', tr('list', { n: SIZES[list] }))
+  const acct = $('#acct'); if (acct) { let on; try { on = JSON.parse(localStorage.getItem('sb-spark-auth-token'))?.user } catch {} acct.title = tr(on ? 'account' : 'login'); acct.setAttribute('aria-label', acct.title) }
+  $('#theme').dataset.cur = document.documentElement.dataset.theme || 'auto'
 }
 const missLine = top => top.length ? tr('missed', { keys: top.map(([k, n]) => `${k === ' ' ? tr('space') : k} ${Math.round(n)}`).join(' · ') }) : tr('none')
 // the keyboard the result, the lesson and the history draw; `lit` holds the keys to colour
@@ -260,10 +279,10 @@ function reset() {
     : new Session({ kind, n, punct, possessive: lang === 'en', words: words(), quotes: bank.quotes, avoid: lastQuote })
   if (kind === 'quote') lastQuote = session.target.join(' ')
   result.classList.remove('show'); wordsEl.classList.remove('blur'); document.body.classList.remove('typing')
-  $('#srResult').textContent = ''; hint.innerHTML = tr('hint', KEYS)
+  $('#srResult').textContent = ''; hint.innerHTML = touched ? tr('hint', KEYS) : tr('click')
   const guide = $('#guide'); guide.hidden = $('#guideText').hidden = kind !== 'lesson'
   if (kind === 'lesson') drawKeys(guide, new Set())
-  counter(); sink.value = ''; shown = 0; render(); sink.focus({ preventScroll: true })
+  counter(); sink.value = ''; shown = 0; render(); if (touched) sink.focus({ preventScroll: true })
 }
 
 const counter = () => { live.textContent = kind === 'time' ? session.remaining(Date.now()) : `${Math.min(session.typed.length - 1, session.total)}/${session.total}` }
@@ -459,7 +478,7 @@ $('#restart').addEventListener('click', reset)
 {
   const order = ['auto', 'light', 'dark'], btn = $('#theme')
   let cur = document.documentElement.dataset.theme || 'auto'
-  const show = () => { btn.textContent = tr(cur); btn.setAttribute('aria-pressed', cur === 'auto' ? 'false' : 'true') }
+  const show = () => { btn.dataset.cur = cur; btn.setAttribute('aria-label', `${tr('tTheme')}: ${tr(cur)}`); btn.setAttribute('aria-pressed', cur === 'auto' ? 'false' : 'true') }
   show()
   btn.addEventListener('click', () => {
     cur = order[(order.indexOf(cur) + 1) % order.length]
