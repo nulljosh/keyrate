@@ -94,14 +94,21 @@ struct ProgressScreen: View {
         Text(text).font(.subheadline).foregroundStyle(p.dim).frame(maxWidth: .infinity, minHeight: 60)
     }
 
+    // One mark each, with the types spelled out: in one expression the compiler gives up on them.
+    private func area(_ run: Int, _ low: Double, _ wpm: Double) -> AreaMark {
+        AreaMark(x: .value("Run", run), yStart: .value("Low", low), yEnd: .value("Words per minute", wpm))
+    }
+    private func line(_ run: Int, _ wpm: Double) -> LineMark { LineMark(x: .value("Run", run), y: .value("Words per minute", wpm)) }
+    private func dot(_ run: Int, _ wpm: Double) -> PointMark { PointMark(x: .value("Run", run), y: .value("Words per minute", wpm)) }
+
     /// The last runs as a system chart; the newest run is the dot.
     private func trend(_ r: [Int]) -> some View {
         let low = Double(r.min() ?? 0) * 0.85, high = Double(max(r.max() ?? 1, 1))
-        return Chart(Array(r.enumerated()), id: \.offset) { i, v in
-            AreaMark(x: .value("Run", i + 1), yStart: .value("Low", low), yEnd: .value("Words per minute", v))
-                .foregroundStyle(LinearGradient(colors: [p.bad.opacity(0.22), p.bad.opacity(0)], startPoint: .top, endPoint: .bottom))
-            LineMark(x: .value("Run", i + 1), y: .value("Words per minute", v)).foregroundStyle(p.bad)
-            if i == r.count - 1 { PointMark(x: .value("Run", i + 1), y: .value("Words per minute", v)).foregroundStyle(p.bad) }
+        let fade = LinearGradient(colors: [p.bad.opacity(0.22), p.bad.opacity(0)], startPoint: .top, endPoint: .bottom)
+        return Chart {
+            ForEach(r.indices, id: \.self) { (i: Int) in area(i + 1, low, Double(r[i])).foregroundStyle(fade) }
+            ForEach(r.indices, id: \.self) { (i: Int) in line(i + 1, Double(r[i])).foregroundStyle(p.bad) }
+            if let last = r.last { dot(r.count, Double(last)).foregroundStyle(p.bad) }
         }
         .chartYScale(domain: low...max(high, low + 1))
         .chartXScale(domain: 1...max(r.count, 2))
@@ -118,10 +125,12 @@ struct ProgressScreen: View {
                 HStack(spacing: 6) {
                     ForEach(row.map(String.init), id: \.self) { key in
                         let n = misses[key] ?? 0, hot = worst.contains(key)
+                        let ink: Color = hot ? .white : n > 0 ? p.text : p.dim
+                        let fill: Color = hot ? p.bad : n > 0 ? p.bad.opacity(0.1 + 0.35 * Double(n) / most) : p.chip
                         Text(key).font(.system(size: k * 0.38, weight: hot ? .semibold : .regular))
-                            .foregroundStyle(hot ? Color.white : n > 0 ? p.text : p.dim)
+                            .foregroundStyle(ink)
                             .frame(width: k, height: k)
-                            .background(hot ? p.bad : n > 0 ? p.bad.opacity(0.1 + 0.35 * Double(n) / most) : p.chip, in: RoundedRectangle(cornerRadius: k * 0.18, style: .continuous))
+                            .background(fill, in: RoundedRectangle(cornerRadius: k * 0.18, style: .continuous))
                     }
                 }
             }

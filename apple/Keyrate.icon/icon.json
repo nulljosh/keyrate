@@ -3,8 +3,8 @@
     {
       "value": {
         "linear-gradient": [
-          "extended-srgb:0.086,0.408,0.722,1.0",
-          "extended-srgb:0.0,0.122,0.247,1.0"
+          "extended-srgb:0.169,0.157,0.145,1.0",
+          "extended-srgb:0.078,0.071,0.063,1.0"
         ]
       }
     }
@@ -14,17 +14,15 @@
       "layers": [
         {
           "glass": false,
-          "image-name": "glyph.png",
-          "name": "Keyrate"
+          "image-name": "icon.png",
+          "name": "icon"
         }
       ],
-      "lighting": "individual",
-      "name": "Keyrate",
       "shadow": {
-        "kind": "neutral",
-        "opacity": 0.3
+        "kind": "none",
+        "opacity": 0
       },
-      "specular": true,
+      "specular": false,
       "translucency": {
         "enabled": false,
         "value": 0
